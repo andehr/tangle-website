@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery · Tangle</title>
+<meta name="description" content="Networks drawn by Tangle from the demos that ship with it.">
+<link rel="icon" href="assets/img/tangle-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="in">
+  <nav class="top" aria-label="Site" data-shared="nav">
+    <a class="brand" href="index.html"><img src="assets/img/tangle-mark.svg" alt="">Tangle</a>
+    <ul>
+      <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+      <li><a href="analyse.html">Analyse</a></li>
+      <li><a href="layouts.html">Layouts</a></li>
+      <li><a href="docs.html">Docs</a></li>
+      <li><a class="dl" href="index.html#download">Download</a></li>
+    </ul>
+  </nav>
+  <div class="page-head">
+    <div><div class="eyebrow">Gallery</div><h1>From the demos that ship with Tangle</h1></div>
+    <div><p>Every picture here is Tangle's own export, not an illustration. Each demo opens from the Open dialog with a recipe that rebuilds it step by step. Hover a plate to play its video export.</p></div>
+  </div>
+</header>
+
+<main>
+  <section class="sec in" aria-label="Plates">
+    <div class="plates big">
+      <figure id="hero"><div class="p"><img src="assets/img/hero.jpg" alt="A network of 500,000 nodes drawn as glowing coloured clusters on a night-blue ground." loading="lazy"></div><figcaption><span>PLATE I · PLANTED COMMUNITIES</span><i>500,000 nodes and 2.4 million edges</i><p>A benchmark network with communities planted in it. Leiden finds them again, ForceAtlas2 with Tighter clusters pulls them apart, and the Constellation look makes each one glow. With the edges hidden, every community reads as a clean orb.</p><small>LFR benchmark · Leiden · ForceAtlas2 · Constellation look</small></figcaption></figure>
+      <figure id="routes"><div class="p" data-video="assets/img/routes.mp4" data-poster="assets/img/routes-still.jpg"><img src="assets/img/routes.jpg" alt="Reply network with edges bundled into glowing routes between six communities" loading="lazy"></div><figcaption><span>PLATE II · REPLY FLOWS</span><i>Who replies to whom, bundled into routes</i><p>A reply network from the social media sample. Leiden finds the communities, and the Routes look bundles the replies between them into shared routes. In the video export, particles run along each route in the direction of the replies.</p><small>Leiden · ForceAtlas2 · Routes look · video export</small></figcaption></figure>
+      <figure id="constellation"><div class="p" data-video="assets/img/settle.mp4" data-poster="assets/img/settle-still.jpg" data-restart="1"><img src="assets/img/constellation.jpg" alt="Social network as ten glowing community clusters" loading="lazy"></div><figcaption><span>PLATE III · CONSTELLATION</span><i>Ten communities in one conversation</i><p>The giant component of a conversation network, coloured by Leiden community in the Constellation look. The video shows ForceAtlas2 settling from its starting positions.</p><small>Giant component · Leiden · Constellation look</small></figcaption></figure>
+      <figure id="soil"><div class="p" data-video="assets/img/soil.mp4" data-poster="assets/img/soil-still.jpg"><img src="assets/img/soil.jpg" alt="Soil microbes linked when they rise and fall together, coloured by community, with keystone taxa as triangles and squares" loading="lazy"></div><figcaption><span>PLATE IV · FIELD SOIL</span><i>Which microbes live together</i><p>Soil samples from the Earth Microbiome Project. Microbes are linked when their abundances rise and fall together, coloured by community, with keystone taxa drawn as triangles and squares. The video sweeps the correlation cut-off up and back down.</p><small>Spearman links · Leiden · Zi-Pi keystone roles</small></figcaption></figure>
+      <figure id="heat"><div class="p" data-video="assets/img/heat.mp4" data-poster="assets/img/heat-still.jpg"><img src="assets/img/heat.jpg" alt="Communities with a coloured heat map beneath them" loading="lazy"></div><figcaption><span>PLATE V · HEAT MAP</span><i>Where each community gathers</i><p>A group heat map lays each community's colour on the ground beneath it, with nodes sized by PageRank. The video lights each community's ground in turn.</p><small>Group heat map · PageRank · Leiden</small></figcaption></figure>
+      <figure id="lesmis"><div class="p" data-video="assets/img/lesmis.mp4" data-poster="assets/img/lesmis-still.jpg" data-restart="1"><img src="assets/img/lesmis.jpg" alt="Les Misérables character network with community outlines" loading="lazy"></div><figcaption><span>PLATE VI · LES MISÉRABLES</span><i>Characters, outlined by community</i><p>Victor Hugo's characters, linked when they appear together, sized by betweenness and outlined by community. The video shows the layout untangling.</p><small>Betweenness · concave outlines · ForceAtlas2</small></figcaption></figure>
+      <figure id="digits"><div class="p"><img src="assets/img/digits.jpg" alt="Handwritten digits as clusters of coloured points" loading="lazy"></div><figcaption><span>PLATE VII · DIGITS</span><i>Handwritten digits, joined to their nearest neighbours</i><p>Each point is an image of a handwritten digit. Point cloud mode draws data without a network, and Connect nearest neighbours turns it into one, so images of the same digit gather together.</p><small>Point cloud · nearest neighbours</small></figcaption></figure>
+    </div>
+  </section>
+
+</main>
+
+<div class="in"><footer data-shared="footer"><span>Tangle · free for non-commercial use</span><span><a href="gallery.html">Gallery</a> · <a href="analyse.html">Analyse</a> · <a href="layouts.html">Layouts</a> · <a href="docs.html">Docs</a></span></footer></div>
+<script src="assets/site.js"></script>
+</body>
+</html>

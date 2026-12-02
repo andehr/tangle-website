@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tangle · network analysis and visualisation</title>
+<meta name="description" content="Tangle is a desktop app for macOS and Windows, with a Python library underneath, for laying out, analysing and publishing large networks.">
+<link rel="icon" href="assets/img/tangle-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="in" id="top">
+  <nav class="top" aria-label="Site" data-shared="nav">
+    <a class="brand" href="index.html"><img src="assets/img/tangle-mark.svg" alt="">Tangle</a>
+    <ul>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="analyse.html">Analyse</a></li>
+      <li><a href="layouts.html">Layouts</a></li>
+      <li><a href="docs.html">Docs</a></li>
+      <li><a class="dl" href="index.html#download">Download</a></li>
+    </ul>
+  </nav>
+  <div class="hero-head" id="download">
+    <h1><em>Powerful</em> and <em>intuitive</em> network analysis and visualisation</h1>
+    <div>
+      <p class="lede">Tangle is a desktop app for macOS and Windows, with a Python library underneath, for laying out, analysing and publishing networks of up to ten million nodes.</p>
+      <div class="btns"><a class="btn fill" href="#download">Download for macOS</a><a class="btn" href="#download">Download for Windows</a></div>
+      <div class="terms"><b>Free for non-commercial use.</b> Using it at work? A commercial licence keeps it going.</div>
+    </div>
+  </div>
+</header>
+
+<div class="in plate-wrap">
+  <figure style="margin:0">
+    <div class="plate" id="hero">
+      <img src="assets/img/hero.jpg" alt="A network of 500,000 nodes drawn as glowing coloured clusters on a night-blue ground.">
+    </div>
+    <figcaption class="cap"><span>PLATE I</span><i>Planted communities, 500,000 nodes and 2.4 million edges: ForceAtlas2 with Tighter clusters, Leiden communities, the Constellation look, edges hidden</i><span>Exported from Tangle</span></figcaption>
+  </figure>
+</div>
+
+<main>
+  <section class="sec in" id="features" aria-labelledby="h-ten">
+    <div class="sec-head">
+      <div><div class="eyebrow">Why Tangle</div><h2 id="h-ten">Network analysis must-haves in Tangle</h2></div>
+      <p>Every button in the app is an operation in the Python library. That one decision is behind most of this list: the same work can be clicked, scripted, saved as a recipe, undone or handed to an assistant.</p>
+    </div>
+    <ol class="ten">
+      <li><h3>Undo anything, all the way back</h3><p>Statistics, filters, styling, layouts, table edits and imports are steps in one history, saved with the project. Each step says who made it: you, or your assistant.</p><div class="proof">⌘Z across everything · history kept in the .tangle file</div></li>
+      <li><h3>Analysis and style as recipes</h3><p>Save what you did as a recipe with named inputs and run it on next month's data. Steps that go out of date are marked and re-run in order.</p><div class="proof">Community map · Influence map · Coordinated network · .tanglerecipe files</div></li>
+      <li><h3>Python underneath, not bolted on</h3><p>Show as Python writes your session as code. Open in Jupyter turns it into a notebook, one cell per stage, and <code>tg.show()</code> puts the same canvas in the notebook.</p><div class="proof">import tangle as tg · the app runs the same library</div></li>
+      <li><h3>Fully controllable by your agent</h3><p>Claude and other assistants can drive the whole app over MCP: every statistic, layout, style, filter, recipe, import and export, in the window you're looking at. Their steps undo like yours.</p><div class="proof">Allow, Ask or Never for each kind of action · approval cards with a preview</div></li>
+      <li><h3>Built for ten million nodes</h3><p>Loading, filtering, styling, layout, the table and Publish all run at 10 million nodes and 50 million edges, on an ordinary laptop.</p><div class="proof">10M-row table sorts in under a second · Leiden on 40M edges in under a minute on 4 cores</div></li>
+      <li><h3>ForceAtlas2 on your graphics card</h3><p>ForceAtlas2 in Rust takes advantage of your GPU over Metal, DirectX 12 or Vulkan when that's faster.</p><div class="proof">about 50 iterations a second at a million nodes (M4 Pro)</div></li>
+      <li><h3>Exports that match the canvas</h3><p>Glow, heat maps, bundled edges and labels come out exactly as they look on screen, because the canvas and every export share one computation. PNG at any size, SVG and PDF with real text, interactive HTML and video.</p><div class="proof">SVG and PDF open editable in Figma and Illustrator</div></li>
+      <li><h3>Beautiful in one click</h3><p>Looks restyle the whole map at once: Constellation for glowing clusters, Routes for bundled flows, Print for papers. Every part stays adjustable.</p><div class="proof">one undo step · carried by recipes</div></li>
+      <li><h3>Easy data importing</h3><p>Open CSV, Excel, Parquet, Arrow, JSON and JSON Lines, graph files from GEXF and GraphML to Pajek and DOT. Query PostgreSQL, or search OpenAlex directly for papers by topic, author, institution or DOI. Tangle finds the node lists, edge lists and matrices across every sheet, reads messy dates, decimal commas and codes like 007, and shows problems before import, each with a one-click fix.</p><div class="proof">several files at once · merge by key · Import as Python</div></li>
+      <li><h3>From raw tables to networks</h3><p>Guided builders turn tables that aren't networks yet into ones that are: posts into coordinated accounts, microbe counts into co-occurrence networks, papers into co-authorship and citation maps, lists inside JSON into who-mentioned-whom, two-sided tables into projections, point clouds into nearest neighbours.</p><div class="proof">social media posts · abundance tables · OpenAlex, Scopus, Web of Science</div></li>
+    </ol>
+    <div class="also"><b>Also inside:</b> networks over time with community tracking · audiences and influencers · keystone taxa · backbones that keep the edges that matter · a network summary for papers.</div>
+  </section>
+
+  <section class="sec in" id="gallery" aria-labelledby="h-gal">
+    <div class="sec-head">
+      <div><div class="eyebrow">Gallery</div><h2 id="h-gal">From the demos that ship with Tangle</h2></div>
+      <p>Each plate is a demo you can open from the Open dialog, with a recipe that rebuilds the picture step by step. The images below are Tangle's own exports.</p>
+    </div>
+    <div class="plates">
+      <figure class="w3"><div class="p" data-video="assets/img/routes.mp4" data-poster="assets/img/routes-still.jpg"><img src="assets/img/routes.jpg" alt="Reply network with edges bundled into glowing routes between six communities" loading="lazy"></div><figcaption><span>PLATE II · REPLY FLOWS</span><i>Who replies to whom, bundled into routes</i><small>Leiden, ForceAtlas2, the Routes look</small></figcaption></figure>
+      <figure class="w3"><div class="p" data-video="assets/img/settle.mp4" data-poster="assets/img/settle-still.jpg" data-restart="1"><img src="assets/img/constellation.jpg" alt="Social network as ten glowing community clusters" loading="lazy"></div><figcaption><span>PLATE III · CONSTELLATION</span><i>Ten communities in one conversation</i><small>Giant component, Leiden, the Constellation look</small></figcaption></figure>
+      
+      <figure class="w2"><div class="p" data-video="assets/img/soil.mp4" data-poster="assets/img/soil-still.jpg"><img src="assets/img/soil.jpg" alt="Soil microbes linked when they rise and fall together, coloured by community, with keystone taxa as triangles and squares" loading="lazy"></div><figcaption><span>PLATE IV · FIELD SOIL</span><i>Which microbes live together</i><small>Earth Microbiome Project soil, Spearman links, Leiden, keystone roles</small></figcaption></figure>
+      <figure class="w2"><div class="p" data-video="assets/img/heat.mp4" data-poster="assets/img/heat-still.jpg"><img src="assets/img/heat.jpg" alt="Communities with a coloured heat map beneath them" loading="lazy"></div><figcaption><span>PLATE V · HEAT MAP</span><i>Where each community gathers</i><small>Group heat map, sized by PageRank</small></figcaption></figure>
+      <figure class="w2"><div class="p" data-video="assets/img/lesmis.mp4" data-poster="assets/img/lesmis-still.jpg" data-restart="1"><img src="assets/img/lesmis.jpg" alt="Les Misérables character network with community outlines" loading="lazy"></div><figcaption><span>PLATE VI · LES MISÉRABLES</span><i>Characters, outlined by community</i><small>Sized by betweenness, concave outlines</small></figcaption></figure>
+    </div>
+    <div class="more"><a href="gallery.html">All plates in the gallery →</a></div>
+  </section>
+
+  <section class="sec in" id="analyse" aria-labelledby="h-an">
+    <div class="sec-head">
+      <div><div class="eyebrow">Analyse</div><h2 id="h-an">Questions, not just algorithms</h2></div>
+      <p>The Analyse page has a section for each kind of question, with what every method answers, when to use it, its cost, and what it's checked against.</p>
+    </div>
+    <div class="areas">
+      <div><small>Importance</small><h3>Who matters?</h3><p>Influence, brokerage and reach, each explained in a sentence.</p><ul><li>Degree</li><li>PageRank</li><li>Betweenness</li><li>Closeness</li><li>Eigenvector</li><li>Katz</li><li>HITS</li><li>Burt's constraint</li></ul></div>
+      <div><small>Communities</small><h3>What groups are there?</h3><p>With a stability check and a comparison against random networks.</p><ul><li>Leiden</li><li>Louvain</li><li>Infomap</li><li>Label propagation</li><li>Overlapping LFM</li><li>Seeded</li></ul></div>
+      <div><small>Structure</small><h3>How is it held together?</h3><p>Cores, bridges and the shape of the whole.</p><ul><li>Components</li><li>k-core</li><li>Bridges</li><li>Clustering</li><li>Motifs</li><li>Rich club</li><li>Assortativity</li><li>Polarisation</li></ul></div>
+      <div><small>Paths and summary</small><h3>How far apart, overall?</h3><p>Distances, plus Network summary: a paper's whole-network table, copied as Word, LaTeX or Markdown.</p><ul><li>Shortest paths</li><li>Diameter</li><li>Density</li><li>Small-world</li></ul></div>
+      <div><small>Over time</small><h3>How does it change?</h3><p>Any statistic over time, and communities tracked as they're born, merge, split and end.</p><ul><li>Timeline</li><li>Community tracking</li><li>Bake for video</li></ul></div>
+      <div><small>Backbones</small><h3>Which edges matter?</h3><p>Remove the noise and keep the structure, with live counts of edges kept.</p><ul><li>Noise-corrected</li><li>Disparity</li><li>Simmelian</li><li>Local degree</li></ul></div>
+      <div><small>Social media</small><h3>Who acts together?</h3><p>Coordinated sharing from a table of posts, with each link tested against chance.</p><ul><li>Coordinated sharing</li><li>Co-action</li><li>Projection</li></ul></div>
+      <div><small>Audiences</small><h3>Who listens to whom?</h3><p>Audiences and their influencers from a reply or citation network.</p><ul><li>AudClus</li><li>Lift</li><li>Audience map</li></ul></div>
+      <div><small>Research and biology</small><h3>Papers and microbes</h3><p>Co-authorship and citation maps from OpenAlex, and microbe co-occurrence from abundance tables.</p><ul><li>OpenAlex</li><li>Fractional counting</li><li>Association strength</li><li>SparCC</li><li>Zi-Pi roles</li></ul></div>
+    </div>
+    <div class="more"><a href="analyse.html">Everything on the Analyse page →</a></div>
+  </section>
+
+  <section class="sec in" id="layouts" aria-labelledby="h-lay">
+    <div class="sec-head">
+      <div><div class="eyebrow">Layouts</div><h2 id="h-lay">Placed for a reason</h2></div>
+      <p>Grouped as they are in the app. Each layout on the Layouts page has a small picture, when to use it, its key settings and what it's checked against.</p>
+    </div>
+    <div class="lay">
+      <div><h3>Force-directed</h3><p>Links pull, nodes push, and the picture emerges.</p><ul><li><b>ForceAtlas2</b><span>Communities separate; the usual first layout</span></li><li><b>Yifan Hu</b><span>Fast multilevel first look</span></li><li><b>Fruchterman-Reingold</b><span>Even, rounded pictures of small graphs</span></li></ul></div>
+      <div><h3>Distance-based</h3><p>Distances on screen follow distances in the network.</p><ul><li><b>PivotMDS</b><span>A million nodes in seconds</span></li><li><b>MaxentStress</b><span>Faithful distances</span></li><li><b>Spectral</b><span>The overall shape at once</span></li><li><b>By shared values</b><span>Alike nodes sit together</span></li></ul></div>
+      <div><h3>Structured</h3><p>Placed by rules, so the picture is the same every time.</p><ul><li><b>Group-in-a-Box</b><span>Each community its own area</span></li><li><b>Rings and Hive plot</b><span>By distance or by kind</span></li><li><b>Tree and Layers</b><span>Hierarchies and replies</span></li></ul></div>
+      <div><h3>Overlap removal</h3><p>Tidy an existing picture.</p><ul><li><b>Noverlap</b><span>Nodes stop overlapping</span></li><li><b>Label Adjust</b><span>Labels stop overlapping</span></li></ul></div>
+      <div><h3>Geometric</h3><p>Coordinates you already have.</p><ul><li><b>Geographic</b><span>Latitude and longitude</span></li><li><b>Columns as X and Y</b><span>UMAP, t-SNE, any embedding</span></li></ul></div>
+      <div><h3>Settings that matter</h3><p>Shared by every layout.</p><ul><li><b>Apply to</b><span>Everything, the selection, or nodes where a condition holds</span></li><li><b>Compare</b><span>A ghost of the previous positions</span></li></ul></div>
+    </div>
+    <div class="more"><a href="layouts.html">Every layout on the Layouts page →</a></div>
+  </section>
+
+  <section class="sec in" id="docs" aria-labelledby="h-docs">
+    <div class="docs">
+      <div>
+        <div class="eyebrow">Docs</div><h2 id="h-docs">The Python docs, for every version</h2>
+        <ul>
+          <li><b>Getting started</b>Install the library, load a demo, run your first recipe.</li>
+          <li><b>Every operation</b>Each statistic, layout and style with its settings, written from the same help the app's tooltips show.</li>
+          <li><b>Examples</b>One script per demo, each tested on every release.</li>
+        </ul>
+      </div>
+      <pre aria-label="Python example"><span class="k">import</span> tangle <span class="k">as</span> tg
+
+g = tg.demos.load(<span class="s">"constellation"</span>)
+giant = g.filter(tg.filters.GiantComponent())
+
+tg.stats.modularity(giant)          <span class="c"># Leiden communities</span>
+tg.appearance.color_by(g, tg.stats.modularity.COMMUNITY)
+tg.layout.forceatlas2(giant, iterations=<span class="s">600</span>)
+tg.appearance.apply_look(g, tg.appearance.Look.CONSTELLATION)
+
+tg.publish.export(g, <span class="s">"constellation.png"</span>)   <span class="c"># what the canvas shows</span>
+tg.show(g)                          <span class="c"># or the canvas, in Jupyter</span></pre>
+    </div>
+    <div class="more"><a href="docs.html">Start with the Python docs →</a></div>
+  </section>
+
+  <section class="sec in" id="support" aria-labelledby="h-don">
+    <div class="donate">
+      <img src="assets/img/tangle-icon.svg" alt="">
+      <div><h2 id="h-don">Free for non-commercial use</h2><p>Research, teaching, journalism and personal projects use Tangle free, with no account and no licence key. If it saves you time, a donation on Ko-fi pays for the next release. Companies can buy a commercial licence.</p></div>
+      <div class="btns"><a class="btn fill" href="#support">Support on Ko-fi</a><a class="btn" href="#support">Commercial licence</a></div>
+    </div>
+  </section>
+</main>
+
+<div class="in"><footer data-shared="footer"><span>Tangle · free for non-commercial use</span><span><a href="gallery.html">Gallery</a> · <a href="analyse.html">Analyse</a> · <a href="layouts.html">Layouts</a> · <a href="docs.html">Docs</a></span></footer></div>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs · Tangle</title>
+<meta name="description" content="The Tangle Python library: load, analyse, lay out, style and publish networks in code.">
+<link rel="icon" href="assets/img/tangle-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="in">
+  <nav class="top" aria-label="Site" data-shared="nav">
+    <a class="brand" href="index.html"><img src="assets/img/tangle-mark.svg" alt="">Tangle</a>
+    <ul>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="analyse.html">Analyse</a></li>
+      <li><a href="layouts.html">Layouts</a></li>
+      <li><a href="docs.html" aria-current="page">Docs</a></li>
+      <li><a class="dl" href="index.html#download">Download</a></li>
+    </ul>
+  </nav>
+  <div class="page-head">
+    <div><div class="eyebrow">Docs</div><h1>The library underneath the app</h1></div>
+    <div><p><code>import tangle as tg</code> gives you everything the app does: the same statistics, layouts, styles and exports, on the same engine.</p></div>
+  </div>
+</header>
+
+<main>
+  <section class="sec in" id="start" aria-labelledby="h-start">
+    <div class="sec-head">
+      <div><div class="eyebrow">Getting started</div><h2 id="h-start">A first script</h2></div>
+      <p>The app runs the same library, so anything you can do on the canvas you can do in code.</p>
+    </div>
+    <div class="doc-steps">
+      <div class="doc-step" id="load"><div><h3>Load a network</h3><p>Open a demo, read tables, or read a graph file. Every reader the app uses is here too.</p></div><pre><span class="k">import</span> tangle <span class="k">as</span> tg
+
+tg.demos.list()  <span class="c"># generated demos and real datasets</span>
+g = tg.demos.load(<span class="s">&quot;lfr&quot;</span>, n=100_000, mixing=0.3)
+g = tg.read_tables(nodes=<span class="s">&quot;people.csv&quot;</span>, edges=<span class="s">&quot;links.csv&quot;</span>,
+                   source=<span class="s">&quot;from&quot;</span>, target=<span class="s">&quot;to&quot;</span>)
+g = tg.read_gexf(<span class="s">&quot;network.gexf&quot;</span>)
+print(g.summary())</pre></div>
+      <div class="doc-step" id="analyse"><div><h3>Analyse, filter, lay out</h3><p>Statistics write columns, filters make views without copying anything, and layouts write positions. Each statistic names its result columns, so you never type them as strings.</p></div><pre><span class="k">from</span> tangle <span class="k">import</span> filters <span class="k">as</span> F
+
+tg.stats.pagerank(g)
+tg.stats.modularity(g)
+g.nodes[tg.stats.modularity.COMMUNITY]  <span class="c"># each statistic names its columns</span>
+
+view = g.filter(F.GiantComponent(), F.DegreeRange(min=3))
+tg.stats.betweenness(view)  <span class="c"># statistics and layouts run on views</span>
+
+tg.layout.forceatlas2(g, iterations=300, lin_log=True)
+tg.layout.noverlap(g)</pre></div>
+      <div class="doc-step" id="style"><div><h3>Style, save and publish</h3><p>Colour and size by any column, save a project the app opens with its history, and export exactly what the canvas shows.</p></div><pre>tg.appearance.color_by(g, tg.stats.modularity.COMMUNITY)
+tg.appearance.size_by(g, tg.stats.pagerank.PAGERANK, 2, 40)
+
+tg.save_project(<span class="s">&quot;network.tangle&quot;</span>, g)  <span class="c"># opens in the app</span>
+tg.publish.export(g, <span class="s">&quot;map.svg&quot;</span>)  <span class="c"># also .png, .pdf and .html</span></pre></div>
+      <div class="doc-step" id="app"><div><h3>From the app to code, and back</h3><p>Show as Python writes what you did on the canvas as code. File ▸ Open in Jupyter turns your session into a notebook, one cell per stage, and the same canvas runs inside the notebook.</p></div><pre>tg.show(g)  <span class="c"># the Tangle canvas, in Jupyter</span></pre></div>
+    </div>
+  </section>
+
+  <section class="sec in" id="reference" aria-labelledby="h-reference">
+    <div class="sec-head">
+      <div><div class="eyebrow">Reference</div><h2 id="h-reference">The full docs</h2></div>
+      <p>The complete reference is published for each version.</p>
+    </div>
+    <div class="areas">
+      <div><small>Reference</small><h3>Every operation</h3><p>Each statistic, layout, filter and style with its settings and result columns, written from the same help the app's tooltips show.</p></div>
+      <div><small>Examples</small><h3>One script per demo</h3><p>Every demo has a script that rebuilds it, and every script runs on each release.</p></div>
+      <div><small>Inside the app</small><h3>View ▸ Python Docs</h3><p>The full reference for your version ships with the app and opens without a connection.</p></div>
+    </div>
+  </section>
+
+</main>
+
+<div class="in"><footer data-shared="footer"><span>Tangle · free for non-commercial use</span><span><a href="gallery.html">Gallery</a> · <a href="analyse.html">Analyse</a> · <a href="layouts.html">Layouts</a> · <a href="docs.html">Docs</a></span></footer></div>
+<script src="assets/site.js"></script>
+</body>
+</html>
