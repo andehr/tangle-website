@@ -1,0 +1,2217 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Python-first network analysis and layout for large graphs.">
+      
+      
+      
+      
+      
+      
+        <link rel="prev" href="../install/">
+      
+      
+        <link rel="next" href="../demo-examples/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/tangle-icon.svg">
+      <meta name="generator" content="zensical-0.1.3">
+    
+    
+      
+        <title>Basic examples - Tangle 0.19.0 Python docs</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.e2cf241e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/tangle.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Tangle 0.19.0 Python docs" class="md-header__button md-logo" aria-label="Tangle 0.19.0 Python docs" data-md-component="logo">
+      
+  <img src="../assets/tangle-icon.svg" alt="Tangle 0.19.0 Python docs">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Tangle 0.19.0 Python docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Basic examples
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Tangle 0.19.0 Python docs" class="md-nav__button md-logo" aria-label="Tangle 0.19.0 Python docs" data-md-component="logo">
+      
+  <img src="../assets/tangle-icon.svg" alt="Tangle 0.19.0 Python docs">
+
+    </a>
+    Tangle 0.19.0 Python docs
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting started
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Install
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Basic examples
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Basic examples
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#community-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Community map
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#influence-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Influence map
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bridges-between-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bridges between groups
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#coordinated-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Coordinated network
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spectral-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Spectral overview
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#link-sharing-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Link-sharing map
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reply-timeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reply timeline
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#typed-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Typed layers
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#core-rings" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Core rings
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#type-hive" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Type hive
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#community-boxes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Community boxes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#radial-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Radial tree
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reply-cascades" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reply cascades
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#research-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Research map
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#co-occurrence-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Co-occurrence network
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#keystone-taxa" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Keystone taxa
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo-examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Demo examples
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../notebooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notebooks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../operations/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operations
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Operations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/statistic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Layouts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Filters
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/appearance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Appearance rules
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/generator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Generators
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../api/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  API reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/tangle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/names/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.names
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/io/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.io
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.stats
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.layout
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/filters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.filters
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/appearance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.appearance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/recipes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.recipes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/coordination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.coordination
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/bibliometrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.bibliometrics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/temporal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.temporal
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/points/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.points
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.animation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/notebook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.notebook
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/publish/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.publish
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/generators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.generators
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/demos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.demos
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.backends
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.ops
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#community-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Community map
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#influence-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Influence map
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bridges-between-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bridges between groups
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#coordinated-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Coordinated network
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spectral-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Spectral overview
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#link-sharing-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Link-sharing map
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reply-timeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reply timeline
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#typed-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Typed layers
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#core-rings" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Core rings
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#type-hive" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Type hive
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#community-boxes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Community boxes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#radial-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Radial tree
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reply-cascades" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reply cascades
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#research-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Research map
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#co-occurrence-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Co-occurrence network
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#keystone-taxa" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Keystone taxa
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="basic-examples">Basic examples<a class="headerlink" href="#basic-examples" title="Permanent link">&para;</a></h1>
+<p>The app's built-in recipes, written out as Python: the same code the Recipe panel's <strong>Show as Python</strong> gives. Replace the first line with your own graph, or try a demo such as <code>g = tg.demos.load("les_miserables")</code>.</p>
+<h2 id="community-map">Community map<a class="headerlink" href="#community-map" title="Permanent link">&para;</a></h2>
+<p>Finds communities with Leiden, colours the ten largest by community (the rest grey), sizes nodes by degree and lays the graph out with ForceAtlas2 in LinLog mode, which pulls each community into its own clump.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tangle</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tg</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">g</span> <span class="o">=</span> <span class="n">tg</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"my_graph.gexf"</span><span class="p">)</span>  <span class="c1"># load your graph here</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1"># Statistics</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">modularity</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">algorithm</span><span class="o">=</span><span class="s2">"leiden"</span><span class="p">)</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="c1"># Styling</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">NODE_COLOR</span><span class="p">,</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Partition</span><span class="p">(</span><span class="n">attribute</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">modularity</span><span class="o">.</span><span class="n">COMMUNITY</span><span class="p">),</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="p">)</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">NODE_SIZE</span><span class="p">,</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Ranking</span><span class="p">(</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>        <span class="n">attribute</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">Attribute</span><span class="o">.</span><span class="n">DEGREE</span><span class="p">,</span> <span class="n">max_size</span><span class="o">=</span><span class="mf">16.0</span><span class="p">,</span> <span class="n">curve</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Curve</span><span class="o">.</span><span class="n">SQRT</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    <span class="p">),</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="p">)</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">EDGE_COLOR</span><span class="p">,</span> <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">FromNodes</span><span class="p">())</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="c1"># Layout</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">forceatlas2</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">lin_log</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="influence-map">Influence map<a class="headerlink" href="#influence-map" title="Permanent link">&para;</a></h2>
+<p>Ranks nodes with PageRank, sizes and colours them by it, labels the most influential and lays the graph out with ForceAtlas2.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tangle</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tg</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">g</span> <span class="o">=</span> <span class="n">tg</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"my_graph.gexf"</span><span class="p">)</span>  <span class="c1"># load your graph here</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="c1"># Statistics</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">pagerank</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="c1"># Styling</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">NODE_SIZE</span><span class="p">,</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Ranking</span><span class="p">(</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>        <span class="n">attribute</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">pagerank</span><span class="o">.</span><span class="n">PAGERANK</span><span class="p">,</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>        <span class="n">max_size</span><span class="o">=</span><span class="mf">24.0</span><span class="p">,</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>        <span class="n">curve</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Curve</span><span class="o">.</span><span class="n">SQRT</span><span class="p">,</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    <span class="p">),</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="p">)</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">NODE_COLOR</span><span class="p">,</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Ranking</span><span class="p">(</span><span class="n">attribute</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">pagerank</span><span class="o">.</span><span class="n">PAGERANK</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="s2">"viridis"</span><span class="p">),</span>
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="p">)</span>
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">labels</span> <span class="o">=</span> <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Labels</span><span class="p">(</span><span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">max_labels</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>
+<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="c1"># Layout</span>
+<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">forceatlas2</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">scaling</span><span class="o">=</span><span class="mf">4.0</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="bridges-between-groups">Bridges between groups<a class="headerlink" href="#bridges-between-groups" title="Permanent link">&para;</a></h2>
+<p>Colours nodes by a group column, sizes them by betweenness and keeps only the edges between groups, greying the rest, so the brokers stand out.</p>
+<p>Columns it uses:</p>
+<ul>
+<li><code>community</code>: Group column (categories)</li>
+</ul>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tangle</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tg</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">g</span> <span class="o">=</span> <span class="n">tg</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"my_graph.gexf"</span><span class="p">)</span>  <span class="c1"># load your graph here</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c1"># Statistics</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">betweenness</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="c1"># Filters</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">view</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">tg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">InterEdges</span><span class="p">(</span><span class="n">attribute</span><span class="o">=</span><span class="s2">"community"</span><span class="p">))</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="c1"># The app greys out what the filters leave out; `view` is what they keep,</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="c1"># and the statistics and layout below run on it.</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="c1"># Styling</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">NODE_COLOR</span><span class="p">,</span> <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Partition</span><span class="p">(</span><span class="n">attribute</span><span class="o">=</span><span class="s2">"community"</span><span class="p">))</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">NODE_SIZE</span><span class="p">,</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Ranking</span><span class="p">(</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>        <span class="n">attribute</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">betweenness</span><span class="o">.</span><span class="n">BETWEENNESS</span><span class="p">,</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>        <span class="n">max_size</span><span class="o">=</span><span class="mf">22.0</span><span class="p">,</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>        <span class="n">curve</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Curve</span><span class="o">.</span><span class="n">SQRT</span><span class="p">,</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>    <span class="p">),</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="p">)</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">labels</span> <span class="o">=</span> <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Labels</span><span class="p">(</span><span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">max_labels</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="c1"># Layout</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">forceatlas2</span><span class="p">(</span><span class="n">view</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">400</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="coordinated-network">Coordinated network<a class="headerlink" href="#coordinated-network" title="Permanent link">&para;</a></h2>
+<p>For a network of accounts that acted together (Find coordinated accounts, or any projection with p-values): finds groups with Leiden, colours them, sizes accounts by how many others they are linked to, greys out the links whose p-value is above 0.05 and lays the network out with ForceAtlas2 in LinLog mode.</p>
+<p>Columns it uses:</p>
+<ul>
+<li><code>p_value</code>: Edge p-value</li>
+</ul>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tangle</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tg</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">g</span> <span class="o">=</span> <span class="n">tg</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"my_graph.gexf"</span><span class="p">)</span>  <span class="c1"># load your graph here</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="c1"># Statistics</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">modularity</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">algorithm</span><span class="o">=</span><span class="s2">"leiden"</span><span class="p">)</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="c1"># Filters</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="n">view</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">Range</span><span class="p">(</span><span class="n">element</span><span class="o">=</span><span class="s2">"edge"</span><span class="p">,</span> <span class="n">attribute</span><span class="o">=</span><span class="s2">"p_value"</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">exclusive_max</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="p">)</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="c1"># The app greys out what the filters leave out; `view` is what they keep,</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="c1"># and the statistics and layout below run on it.</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="c1"># Styling</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">NODE_COLOR</span><span class="p">,</span>
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Partition</span><span class="p">(</span><span class="n">attribute</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">modularity</span><span class="o">.</span><span class="n">COMMUNITY</span><span class="p">),</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="p">)</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">NODE_SIZE</span><span class="p">,</span>
+<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Ranking</span><span class="p">(</span>
+<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>        <span class="n">attribute</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">Attribute</span><span class="o">.</span><span class="n">DEGREE</span><span class="p">,</span>
+<a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a>        <span class="n">min_size</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span>
+<a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a>        <span class="n">max_size</span><span class="o">=</span><span class="mf">18.0</span><span class="p">,</span>
+<a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a>        <span class="n">curve</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Curve</span><span class="o">.</span><span class="n">SQRT</span><span class="p">,</span>
+<a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a>    <span class="p">),</span>
+<a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a><span class="p">)</span>
+<a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">EDGE_COLOR</span><span class="p">,</span> <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">FromNodes</span><span class="p">())</span>
+<a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">labels</span> <span class="o">=</span> <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Labels</span><span class="p">(</span><span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">max_labels</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a>
+<a id="__codelineno-3-32" name="__codelineno-3-32" href="#__codelineno-3-32"></a><span class="c1"># Layout</span>
+<a id="__codelineno-3-33" name="__codelineno-3-33" href="#__codelineno-3-33"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">forceatlas2</span><span class="p">(</span><span class="n">view</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">lin_log</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="spectral-overview">Spectral overview<a class="headerlink" href="#spectral-overview" title="Permanent link">&para;</a></h2>
+<p>Sizes nodes by degree and lays the graph out with Spectral, which shows its overall shape in one step. Meshes, grids and road networks come out almost flat; for social networks, follow it with ForceAtlas2.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tangle</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tg</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">g</span> <span class="o">=</span> <span class="n">tg</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"my_graph.gexf"</span><span class="p">)</span>  <span class="c1"># load your graph here</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="c1"># Styling</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">NODE_SIZE</span><span class="p">,</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Ranking</span><span class="p">(</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>        <span class="n">attribute</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">Attribute</span><span class="o">.</span><span class="n">DEGREE</span><span class="p">,</span> <span class="n">max_size</span><span class="o">=</span><span class="mf">12.0</span><span class="p">,</span> <span class="n">curve</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Curve</span><span class="o">.</span><span class="n">SQRT</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    <span class="p">),</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="p">)</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="c1"># Layout</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">Spectral</span><span class="p">()</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="link-sharing-map">Link-sharing map<a class="headerlink" href="#link-sharing-map" title="Permanent link">&para;</a></h2>
+<p>For accounts and the links they shared: colours by type, sizes by degree, places the rarer kind first (Anchor by type: the links, with those sharing an audience close together) and gathers every account round the links it shared, then separates overlapping nodes with Noverlap.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tangle</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tg</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">g</span> <span class="o">=</span> <span class="n">tg</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"my_graph.gexf"</span><span class="p">)</span>  <span class="c1"># load your graph here</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># Styling</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">NODE_COLOR</span><span class="p">,</span> <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Partition</span><span class="p">(</span><span class="n">attribute</span><span class="o">=</span><span class="s2">"type"</span><span class="p">))</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">NODE_SIZE</span><span class="p">,</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Ranking</span><span class="p">(</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>        <span class="n">attribute</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">Attribute</span><span class="o">.</span><span class="n">DEGREE</span><span class="p">,</span> <span class="n">max_size</span><span class="o">=</span><span class="mf">12.0</span><span class="p">,</span> <span class="n">curve</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Curve</span><span class="o">.</span><span class="n">SQRT</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>    <span class="p">),</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="p">)</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="c1"># Layout</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">AnchorByType</span><span class="p">()</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">noverlap</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="reply-timeline">Reply timeline<a class="headerlink" href="#reply-timeline" title="Permanent link">&para;</a></h2>
+<p>Places nodes left to right by a time column (ForceAtlas2 with <code>Fix X to</code> and a weak, steady pull to the middle), finds communities and colours by them, and sizes by degree. Only up and down is laid out, so the picture reads as a timeline.</p>
+<p>Columns it uses:</p>
+<ul>
+<li><code>first_seen</code>: Time</li>
+</ul>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tangle</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tg</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">g</span> <span class="o">=</span> <span class="n">tg</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"my_graph.gexf"</span><span class="p">)</span>  <span class="c1"># load your graph here</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="c1"># Statistics</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">modularity</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">algorithm</span><span class="o">=</span><span class="s2">"leiden"</span><span class="p">)</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="c1"># Styling</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">NODE_COLOR</span><span class="p">,</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Partition</span><span class="p">(</span><span class="n">attribute</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">modularity</span><span class="o">.</span><span class="n">COMMUNITY</span><span class="p">),</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="p">)</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">NODE_SIZE</span><span class="p">,</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Ranking</span><span class="p">(</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>        <span class="n">attribute</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">Attribute</span><span class="o">.</span><span class="n">DEGREE</span><span class="p">,</span> <span class="n">max_size</span><span class="o">=</span><span class="mf">12.0</span><span class="p">,</span> <span class="n">curve</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Curve</span><span class="o">.</span><span class="n">SQRT</span>
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>    <span class="p">),</span>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="p">)</span>
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>
+<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a><span class="c1"># Layout</span>
+<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">forceatlas2</span><span class="p">(</span>
+<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>    <span class="n">g</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">x_column</span><span class="o">=</span><span class="s2">"first_seen"</span><span class="p">,</span> <span class="n">strong_gravity</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">gravity</span><span class="o">=</span><span class="mf">0.03</span>
+<a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a><span class="p">)</span>
+</code></pre></div>
+<h2 id="typed-layers">Typed layers<a class="headerlink" href="#typed-layers" title="Permanent link">&para;</a></h2>
+<p>Puts each kind of node on its own line (Layers), ordered so links between neighbouring lines cross as little as possible, then colours by kind and sizes by degree.</p>
+<p>Columns it uses:</p>
+<ul>
+<li><code>type</code>: Layer by</li>
+</ul>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tangle</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tg</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">g</span> <span class="o">=</span> <span class="n">tg</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"my_graph.gexf"</span><span class="p">)</span>  <span class="c1"># load your graph here</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="c1"># Styling</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">NODE_COLOR</span><span class="p">,</span> <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Partition</span><span class="p">(</span><span class="n">attribute</span><span class="o">=</span><span class="s2">"type"</span><span class="p">))</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">NODE_SIZE</span><span class="p">,</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Ranking</span><span class="p">(</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>        <span class="n">attribute</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">Attribute</span><span class="o">.</span><span class="n">DEGREE</span><span class="p">,</span> <span class="n">max_size</span><span class="o">=</span><span class="mf">12.0</span><span class="p">,</span> <span class="n">curve</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Curve</span><span class="o">.</span><span class="n">SQRT</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>    <span class="p">),</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="p">)</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="c1"># Layout</span>
+<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">Layers</span><span class="p">()</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="core-rings">Core rings<a class="headerlink" href="#core-rings" title="Permanent link">&para;</a></h2>
+<p>Finds each node's k-core (how deep in the dense core it sits), colours by it and places one ring per core number with Rings: the core in the middle, the periphery on the rim.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tangle</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tg</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">g</span> <span class="o">=</span> <span class="n">tg</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"my_graph.gexf"</span><span class="p">)</span>  <span class="c1"># load your graph here</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="c1"># Statistics</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">kcore</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="c1"># Styling</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">NODE_COLOR</span><span class="p">,</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Ranking</span><span class="p">(</span><span class="n">attribute</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">kcore</span><span class="o">.</span><span class="n">CORE_NUMBER</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="s2">"viridis"</span><span class="p">),</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="p">)</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">NODE_SIZE</span><span class="p">,</span>
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Ranking</span><span class="p">(</span>
+<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>        <span class="n">attribute</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">Attribute</span><span class="o">.</span><span class="n">DEGREE</span><span class="p">,</span> <span class="n">max_size</span><span class="o">=</span><span class="mf">12.0</span><span class="p">,</span> <span class="n">curve</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Curve</span><span class="o">.</span><span class="n">SQRT</span>
+<a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>    <span class="p">),</span>
+<a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a><span class="p">)</span>
+<a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a>
+<a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a><span class="c1"># Layout</span>
+<a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">Rings</span><span class="p">(</span><span class="n">ring_by</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">kcore</span><span class="o">.</span><span class="n">CORE_NUMBER</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="type-hive">Type hive<a class="headerlink" href="#type-hive" title="Permanent link">&para;</a></h2>
+<p>Puts each kind of node on its own axis from the centre (Hive plot), with busy nodes far out, colours by kind and sizes by degree.</p>
+<p>Columns it uses:</p>
+<ul>
+<li><code>type</code>: Axes from</li>
+</ul>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tangle</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tg</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">g</span> <span class="o">=</span> <span class="n">tg</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"my_graph.gexf"</span><span class="p">)</span>  <span class="c1"># load your graph here</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="c1"># Styling</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">NODE_COLOR</span><span class="p">,</span> <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Partition</span><span class="p">(</span><span class="n">attribute</span><span class="o">=</span><span class="s2">"type"</span><span class="p">))</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">NODE_SIZE</span><span class="p">,</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Ranking</span><span class="p">(</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>        <span class="n">attribute</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">Attribute</span><span class="o">.</span><span class="n">DEGREE</span><span class="p">,</span> <span class="n">max_size</span><span class="o">=</span><span class="mf">12.0</span><span class="p">,</span> <span class="n">curve</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Curve</span><span class="o">.</span><span class="n">SQRT</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>    <span class="p">),</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="p">)</span>
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="c1"># Layout</span>
+<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">HivePlot</span><span class="p">()</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="community-boxes">Community boxes<a class="headerlink" href="#community-boxes" title="Permanent link">&para;</a></h2>
+<p>Finds communities (Leiden), colours by them, sizes by degree, and gives each community its own box with Group-in-a-Box: boxes of linked communities side by side, ForceAtlas2 inside each, each box outlined and named.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tangle</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tg</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">g</span> <span class="o">=</span> <span class="n">tg</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"my_graph.gexf"</span><span class="p">)</span>  <span class="c1"># load your graph here</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="c1"># Statistics</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">modularity</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">algorithm</span><span class="o">=</span><span class="s2">"leiden"</span><span class="p">)</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="c1"># Styling</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">NODE_COLOR</span><span class="p">,</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Partition</span><span class="p">(</span><span class="n">attribute</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">modularity</span><span class="o">.</span><span class="n">COMMUNITY</span><span class="p">),</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="p">)</span>
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">NODE_SIZE</span><span class="p">,</span>
+<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Ranking</span><span class="p">(</span>
+<a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a>        <span class="n">attribute</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">Attribute</span><span class="o">.</span><span class="n">DEGREE</span><span class="p">,</span> <span class="n">max_size</span><span class="o">=</span><span class="mf">12.0</span><span class="p">,</span> <span class="n">curve</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Curve</span><span class="o">.</span><span class="n">SQRT</span>
+<a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a>    <span class="p">),</span>
+<a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a><span class="p">)</span>
+<a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a><span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">label_options</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">hulls</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">outline_shape</span><span class="o">=</span><span class="s2">"box"</span><span class="p">)</span>
+<a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a>
+<a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a><span class="c1"># Layout</span>
+<a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">GroupInABox</span><span class="p">(</span><span class="n">arrange</span><span class="o">=</span><span class="s2">"by_links"</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="radial-tree">Radial tree<a class="headerlink" href="#radial-tree" title="Permanent link">&para;</a></h2>
+<p>Draws the graph as a tree grown from the middle of each piece (Tree, radial): every level a ring, each branch its own wedge; sizes by degree.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tangle</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tg</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">g</span> <span class="o">=</span> <span class="n">tg</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"my_graph.gexf"</span><span class="p">)</span>  <span class="c1"># load your graph here</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="c1"># Styling</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">NODE_SIZE</span><span class="p">,</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Ranking</span><span class="p">(</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>        <span class="n">attribute</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">Attribute</span><span class="o">.</span><span class="n">DEGREE</span><span class="p">,</span> <span class="n">max_size</span><span class="o">=</span><span class="mf">12.0</span><span class="p">,</span> <span class="n">curve</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Curve</span><span class="o">.</span><span class="n">SQRT</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>    <span class="p">),</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="p">)</span>
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="c1"># Layout</span>
+<a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">Tree</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="s2">"radial"</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="reply-cascades">Reply cascades<a class="headerlink" href="#reply-cascades" title="Permanent link">&para;</a></h2>
+<p>Draws every reply thread as its own tree (Tree, following edge direction from each thread's first post, replies in time order), coloured by community and sized by degree.</p>
+<p>Columns it uses:</p>
+<ul>
+<li><code>first_seen</code>: Time</li>
+</ul>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tangle</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tg</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="n">g</span> <span class="o">=</span> <span class="n">tg</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"my_graph.gexf"</span><span class="p">)</span>  <span class="c1"># load your graph here</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="c1"># Statistics</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">modularity</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">algorithm</span><span class="o">=</span><span class="s2">"leiden"</span><span class="p">)</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="c1"># Styling</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">NODE_COLOR</span><span class="p">,</span>
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Partition</span><span class="p">(</span><span class="n">attribute</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">modularity</span><span class="o">.</span><span class="n">COMMUNITY</span><span class="p">),</span>
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="p">)</span>
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">NODE_SIZE</span><span class="p">,</span>
+<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Ranking</span><span class="p">(</span>
+<a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a>        <span class="n">attribute</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">Attribute</span><span class="o">.</span><span class="n">DEGREE</span><span class="p">,</span> <span class="n">max_size</span><span class="o">=</span><span class="mf">12.0</span><span class="p">,</span> <span class="n">curve</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Curve</span><span class="o">.</span><span class="n">SQRT</span>
+<a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a>    <span class="p">),</span>
+<a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a><span class="p">)</span>
+<a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a>
+<a id="__codelineno-12-20" name="__codelineno-12-20" href="#__codelineno-12-20"></a><span class="c1"># Layout</span>
+<a id="__codelineno-12-21" name="__codelineno-12-21" href="#__codelineno-12-21"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">Tree</span><span class="p">(</span>
+<a id="__codelineno-12-22" name="__codelineno-12-22" href="#__codelineno-12-22"></a>    <span class="n">follow</span><span class="o">=</span><span class="s2">"edge_direction"</span><span class="p">,</span>
+<a id="__codelineno-12-23" name="__codelineno-12-23" href="#__codelineno-12-23"></a>    <span class="n">root</span><span class="o">=</span><span class="s2">"earliest"</span><span class="p">,</span>
+<a id="__codelineno-12-24" name="__codelineno-12-24" href="#__codelineno-12-24"></a>    <span class="n">earliest_by</span><span class="o">=</span><span class="s2">"first_seen"</span><span class="p">,</span>
+<a id="__codelineno-12-25" name="__codelineno-12-25" href="#__codelineno-12-25"></a>    <span class="n">order_children</span><span class="o">=</span><span class="s2">"first_seen"</span><span class="p">,</span>
+<a id="__codelineno-12-26" name="__codelineno-12-26" href="#__codelineno-12-26"></a><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="research-map">Research map<a class="headerlink" href="#research-map" title="Permanent link">&para;</a></h2>
+<p>For a network of authors, papers, references or keywords (Build a research network): finds communities with Leiden, colours them, sizes nodes by how many papers they have (or times cited), labels the 30 biggest by name and lays the network out with ForceAtlas2 in LinLog mode, as VOSviewer-style science maps do.</p>
+<p>Columns it uses:</p>
+<ul>
+<li><code>papers</code>: Size by</li>
+<li><code>label</code>: Node name</li>
+</ul>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tangle</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tg</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="n">g</span> <span class="o">=</span> <span class="n">tg</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"my_graph.gexf"</span><span class="p">)</span>  <span class="c1"># load your graph here</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="c1"># Statistics</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">modularity</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">algorithm</span><span class="o">=</span><span class="s2">"leiden"</span><span class="p">)</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="c1"># Styling</span>
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">NODE_COLOR</span><span class="p">,</span>
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Partition</span><span class="p">(</span><span class="n">attribute</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">modularity</span><span class="o">.</span><span class="n">COMMUNITY</span><span class="p">),</span>
+<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="p">)</span>
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">NODE_SIZE</span><span class="p">,</span>
+<a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Ranking</span><span class="p">(</span>
+<a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a>        <span class="n">attribute</span><span class="o">=</span><span class="s2">"papers"</span><span class="p">,</span> <span class="n">min_size</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">max_size</span><span class="o">=</span><span class="mf">20.0</span><span class="p">,</span> <span class="n">curve</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Curve</span><span class="o">.</span><span class="n">SQRT</span>
+<a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a>    <span class="p">),</span>
+<a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a><span class="p">)</span>
+<a id="__codelineno-13-19" name="__codelineno-13-19" href="#__codelineno-13-19"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">EDGE_COLOR</span><span class="p">,</span> <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">FromNodes</span><span class="p">())</span>
+<a id="__codelineno-13-20" name="__codelineno-13-20" href="#__codelineno-13-20"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">labels</span> <span class="o">=</span> <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Labels</span><span class="p">(</span><span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">attribute</span><span class="o">=</span><span class="s2">"label"</span><span class="p">,</span> <span class="n">max_labels</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<a id="__codelineno-13-21" name="__codelineno-13-21" href="#__codelineno-13-21"></a>
+<a id="__codelineno-13-22" name="__codelineno-13-22" href="#__codelineno-13-22"></a><span class="c1"># Layout</span>
+<a id="__codelineno-13-23" name="__codelineno-13-23" href="#__codelineno-13-23"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">forceatlas2</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">lin_log</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="co-occurrence-network">Co-occurrence network<a class="headerlink" href="#co-occurrence-network" title="Permanent link">&para;</a></h2>
+<p>For a network of taxa built from an abundance table (Build co-occurrence network): keeps links with an absolute correlation of at least 0.6 and a corrected p-value under 0.05, colours taxa by phylum, sizes them by how many others they are linked to, draws positive links blue and negative links red, and lays the network out with ForceAtlas2.</p>
+<p>Columns it uses:</p>
+<ul>
+<li><code>weight</code>: Link strength</li>
+<li><code>q_value</code>: Corrected p-value</li>
+<li><code>sign</code>: Link sign</li>
+<li><code>phylum</code>: Phylum</li>
+<li><code>label</code>: Taxon name</li>
+</ul>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tangle</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tg</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">g</span> <span class="o">=</span> <span class="n">tg</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"my_graph.gexf"</span><span class="p">)</span>  <span class="c1"># load your graph here</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="c1"># Filters</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="n">view</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">Range</span><span class="p">(</span><span class="n">element</span><span class="o">=</span><span class="s2">"edge"</span><span class="p">,</span> <span class="n">attribute</span><span class="o">=</span><span class="s2">"weight"</span><span class="p">,</span> <span class="nb">min</span><span class="o">=</span><span class="mf">0.6</span><span class="p">),</span>
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">Range</span><span class="p">(</span><span class="n">element</span><span class="o">=</span><span class="s2">"edge"</span><span class="p">,</span> <span class="n">attribute</span><span class="o">=</span><span class="s2">"q_value"</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">exclusive_max</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="p">)</span>
+<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>
+<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="c1"># Styling</span>
+<a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">NODE_COLOR</span><span class="p">,</span> <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Partition</span><span class="p">(</span><span class="n">attribute</span><span class="o">=</span><span class="s2">"phylum"</span><span class="p">))</span>
+<a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+<a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">NODE_SIZE</span><span class="p">,</span>
+<a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Ranking</span><span class="p">(</span>
+<a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a>        <span class="n">attribute</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">Attribute</span><span class="o">.</span><span class="n">DEGREE</span><span class="p">,</span>
+<a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a>        <span class="n">min_size</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span>
+<a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a>        <span class="n">max_size</span><span class="o">=</span><span class="mf">18.0</span><span class="p">,</span>
+<a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a>        <span class="n">curve</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Curve</span><span class="o">.</span><span class="n">SQRT</span><span class="p">,</span>
+<a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a>    <span class="p">),</span>
+<a id="__codelineno-14-21" name="__codelineno-14-21" href="#__codelineno-14-21"></a><span class="p">)</span>
+<a id="__codelineno-14-22" name="__codelineno-14-22" href="#__codelineno-14-22"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+<a id="__codelineno-14-23" name="__codelineno-14-23" href="#__codelineno-14-23"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">EDGE_COLOR</span><span class="p">,</span>
+<a id="__codelineno-14-24" name="__codelineno-14-24" href="#__codelineno-14-24"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Partition</span><span class="p">(</span>
+<a id="__codelineno-14-25" name="__codelineno-14-25" href="#__codelineno-14-25"></a>        <span class="n">attribute</span><span class="o">=</span><span class="s2">"sign"</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="p">{</span><span class="s2">"positive"</span><span class="p">:</span> <span class="s2">"#2b6cb0"</span><span class="p">,</span> <span class="s2">"negative"</span><span class="p">:</span> <span class="s2">"#d1495b"</span><span class="p">}</span>
+<a id="__codelineno-14-26" name="__codelineno-14-26" href="#__codelineno-14-26"></a>    <span class="p">),</span>
+<a id="__codelineno-14-27" name="__codelineno-14-27" href="#__codelineno-14-27"></a><span class="p">)</span>
+<a id="__codelineno-14-28" name="__codelineno-14-28" href="#__codelineno-14-28"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">labels</span> <span class="o">=</span> <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Labels</span><span class="p">(</span><span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">attribute</span><span class="o">=</span><span class="s2">"label"</span><span class="p">,</span> <span class="n">max_labels</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<a id="__codelineno-14-29" name="__codelineno-14-29" href="#__codelineno-14-29"></a>
+<a id="__codelineno-14-30" name="__codelineno-14-30" href="#__codelineno-14-30"></a><span class="c1"># Layout</span>
+<a id="__codelineno-14-31" name="__codelineno-14-31" href="#__codelineno-14-31"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">forceatlas2</span><span class="p">(</span><span class="n">view</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">400</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="keystone-taxa">Keystone taxa<a class="headerlink" href="#keystone-taxa" title="Permanent link">&para;</a></h2>
+<p>Finds keystone candidates the way microbial ecology papers do: keeps the strong, significant positive links, finds communities among them with Leiden, works out each taxon's role (Keystone roles (Zi-Pi): peripheral, connector, module hub or network hub), colours by community, gives each role its own shape, sizes taxa by within-module degree and labels the hubs.</p>
+<p>Columns it uses:</p>
+<ul>
+<li><code>weight</code>: Link strength</li>
+<li><code>q_value</code>: Corrected p-value</li>
+<li><code>sign</code>: Link sign</li>
+<li><code>label</code>: Taxon name</li>
+</ul>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">tangle</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tg</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="n">g</span> <span class="o">=</span> <span class="n">tg</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"my_graph.gexf"</span><span class="p">)</span>  <span class="c1"># load your graph here</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="c1"># Filters</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="n">view</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">Range</span><span class="p">(</span><span class="n">element</span><span class="o">=</span><span class="s2">"edge"</span><span class="p">,</span> <span class="n">attribute</span><span class="o">=</span><span class="s2">"weight"</span><span class="p">,</span> <span class="nb">min</span><span class="o">=</span><span class="mf">0.6</span><span class="p">),</span>
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">Range</span><span class="p">(</span><span class="n">element</span><span class="o">=</span><span class="s2">"edge"</span><span class="p">,</span> <span class="n">attribute</span><span class="o">=</span><span class="s2">"q_value"</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">exclusive_max</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">Partition</span><span class="p">(</span><span class="n">element</span><span class="o">=</span><span class="s2">"edge"</span><span class="p">,</span> <span class="n">attribute</span><span class="o">=</span><span class="s2">"sign"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="p">[</span><span class="s2">"positive"</span><span class="p">]),</span>
+<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="p">)</span>
+<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>
+<a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="c1"># Statistics on the filtered graph</span>
+<a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">modularity</span><span class="p">(</span><span class="n">view</span><span class="p">,</span> <span class="n">algorithm</span><span class="o">=</span><span class="s2">"leiden"</span><span class="p">)</span>
+<a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">zi_pi</span><span class="p">(</span><span class="n">view</span><span class="p">)</span>
+<a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a>
+<a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a><span class="c1"># Styling</span>
+<a id="__codelineno-15-17" name="__codelineno-15-17" href="#__codelineno-15-17"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+<a id="__codelineno-15-18" name="__codelineno-15-18" href="#__codelineno-15-18"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">NODE_COLOR</span><span class="p">,</span>
+<a id="__codelineno-15-19" name="__codelineno-15-19" href="#__codelineno-15-19"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Partition</span><span class="p">(</span><span class="n">attribute</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">modularity</span><span class="o">.</span><span class="n">COMMUNITY</span><span class="p">),</span>
+<a id="__codelineno-15-20" name="__codelineno-15-20" href="#__codelineno-15-20"></a><span class="p">)</span>
+<a id="__codelineno-15-21" name="__codelineno-15-21" href="#__codelineno-15-21"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+<a id="__codelineno-15-22" name="__codelineno-15-22" href="#__codelineno-15-22"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">NODE_SHAPE</span><span class="p">,</span>
+<a id="__codelineno-15-23" name="__codelineno-15-23" href="#__codelineno-15-23"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Partition</span><span class="p">(</span><span class="n">attribute</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">zi_pi</span><span class="o">.</span><span class="n">KEYSTONE_ROLE</span><span class="p">),</span>
+<a id="__codelineno-15-24" name="__codelineno-15-24" href="#__codelineno-15-24"></a><span class="p">)</span>
+<a id="__codelineno-15-25" name="__codelineno-15-25" href="#__codelineno-15-25"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+<a id="__codelineno-15-26" name="__codelineno-15-26" href="#__codelineno-15-26"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">Channel</span><span class="o">.</span><span class="n">NODE_SIZE</span><span class="p">,</span>
+<a id="__codelineno-15-27" name="__codelineno-15-27" href="#__codelineno-15-27"></a>    <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Ranking</span><span class="p">(</span>
+<a id="__codelineno-15-28" name="__codelineno-15-28" href="#__codelineno-15-28"></a>        <span class="n">attribute</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">zi_pi</span><span class="o">.</span><span class="n">WITHIN_MODULE_DEGREE</span><span class="p">,</span>
+<a id="__codelineno-15-29" name="__codelineno-15-29" href="#__codelineno-15-29"></a>        <span class="n">min_size</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span>
+<a id="__codelineno-15-30" name="__codelineno-15-30" href="#__codelineno-15-30"></a>        <span class="n">max_size</span><span class="o">=</span><span class="mf">18.0</span><span class="p">,</span>
+<a id="__codelineno-15-31" name="__codelineno-15-31" href="#__codelineno-15-31"></a>        <span class="n">curve</span><span class="o">=</span><span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Curve</span><span class="o">.</span><span class="n">SQRT</span><span class="p">,</span>
+<a id="__codelineno-15-32" name="__codelineno-15-32" href="#__codelineno-15-32"></a>    <span class="p">),</span>
+<a id="__codelineno-15-33" name="__codelineno-15-33" href="#__codelineno-15-33"></a><span class="p">)</span>
+<a id="__codelineno-15-34" name="__codelineno-15-34" href="#__codelineno-15-34"></a><span class="n">g</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">labels</span> <span class="o">=</span> <span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Labels</span><span class="p">(</span><span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">attribute</span><span class="o">=</span><span class="s2">"label"</span><span class="p">,</span> <span class="n">max_labels</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+<a id="__codelineno-15-35" name="__codelineno-15-35" href="#__codelineno-15-35"></a>
+<a id="__codelineno-15-36" name="__codelineno-15-36" href="#__codelineno-15-36"></a><span class="c1"># Layout</span>
+<a id="__codelineno-15-37" name="__codelineno-15-37" href="#__codelineno-15-37"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">forceatlas2</span><span class="p">(</span><span class="n">view</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">400</span><span class="p">)</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../install/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Install">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Install
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../demo-examples/" class="md-footer__link md-footer__link--next" aria-label="Next: Demo examples">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Demo examples
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.9e76c64c.min.js"></script>
+      
+      
+    
+  </body>
+</html>

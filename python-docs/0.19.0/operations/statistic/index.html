@@ -1,0 +1,4045 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Python-first network analysis and layout for large graphs.">
+      
+      
+      
+      
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../layout/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/tangle-icon.svg">
+      <meta name="generator" content="zensical-0.1.3">
+    
+    
+      
+        <title>Statistics - Tangle 0.19.0 Python docs</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.e2cf241e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/tangle.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Tangle 0.19.0 Python docs" class="md-header__button md-logo" aria-label="Tangle 0.19.0 Python docs" data-md-component="logo">
+      
+  <img src="../../assets/tangle-icon.svg" alt="Tangle 0.19.0 Python docs">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Tangle 0.19.0 Python docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Statistics
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Tangle 0.19.0 Python docs" class="md-nav__button md-logo" aria-label="Tangle 0.19.0 Python docs" data-md-component="logo">
+      
+  <img src="../../assets/tangle-icon.svg" alt="Tangle 0.19.0 Python docs">
+
+    </a>
+    Tangle 0.19.0 Python docs
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting started
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Install
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basic-examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Basic examples
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo-examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Demo examples
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notebooks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operations
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Operations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistics
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistics
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#basics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Basics
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Basics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#statistic-degree" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Degree
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-density" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Graph density
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-network_summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Network summary
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-weighted_degree" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Weighted degree
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#centrality" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Centrality
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Centrality">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#statistic-betweenness" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Betweenness centrality
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-closeness" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Closeness centrality
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-eigenvector" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Eigenvector centrality
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-group_centrality" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Group centrality (best team of k)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-harmonic" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Harmonic closeness
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-hits" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        HITS (hubs and authorities)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-katz" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Katz centrality
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-pagerank" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        PageRank
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#community" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Community
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Community">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#statistic-audiences" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Audiences and influencers
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-local_community" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Community around a node
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-infomap" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Infomap (flow communities)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-zi_pi" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Keystone roles (Zi-Pi)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-label_propagation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Label propagation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-modularity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Modularity (communities)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-overlapping_communities" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Overlapping communities (LFM)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-polarisation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Polarisation (EI index, RWC)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#distance" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Distance
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Distance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#statistic-diameter" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Diameter &amp; path lengths
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-eccentricity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Eccentricity
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Structure
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Structure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#statistic-assortativity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assortativity
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-bridges" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bridges &amp; articulation points
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-constraint" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Brokerage (Burt's constraint)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-clustering" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Clustering coefficient
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Connected components
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-kcore" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        k-core
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-motifs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Motifs
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-rich_club" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rich club
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Layouts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Filters
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appearance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Appearance rules
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../generator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Generators
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../api/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  API reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/tangle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/names/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.names
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/io/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.io
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.stats
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.layout
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/filters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.filters
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/appearance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.appearance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/recipes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.recipes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/coordination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.coordination
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/bibliometrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.bibliometrics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/temporal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.temporal
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/points/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.points
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.animation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/notebook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.notebook
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/publish/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.publish
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/generators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.generators
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/demos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.demos
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.backends
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.ops
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#basics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Basics
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Basics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#statistic-degree" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Degree
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-density" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Graph density
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-network_summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Network summary
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-weighted_degree" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Weighted degree
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#centrality" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Centrality
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Centrality">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#statistic-betweenness" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Betweenness centrality
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-closeness" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Closeness centrality
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-eigenvector" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Eigenvector centrality
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-group_centrality" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Group centrality (best team of k)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-harmonic" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Harmonic closeness
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-hits" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        HITS (hubs and authorities)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-katz" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Katz centrality
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-pagerank" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        PageRank
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#community" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Community
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Community">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#statistic-audiences" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Audiences and influencers
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-local_community" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Community around a node
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-infomap" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Infomap (flow communities)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-zi_pi" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Keystone roles (Zi-Pi)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-label_propagation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Label propagation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-modularity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Modularity (communities)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-overlapping_communities" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Overlapping communities (LFM)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-polarisation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Polarisation (EI index, RWC)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#distance" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Distance
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Distance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#statistic-diameter" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Diameter &amp; path lengths
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-eccentricity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Eccentricity
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Structure
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Structure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#statistic-assortativity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assortativity
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-bridges" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bridges &amp; articulation points
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-constraint" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Brokerage (Burt's constraint)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-clustering" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Clustering coefficient
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Connected components
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-kcore" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        k-core
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-motifs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Motifs
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statistic-rich_club" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rich club
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Getting started
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Operations
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="statistics">Statistics<a class="headerlink" href="#statistics" title="Permanent link">&para;</a></h1>
+<p>Each statistic is a one-line function that writes its result as a column (pass <code>write=False</code> to only compute it).</p>
+<h2 id="basics">Basics<a class="headerlink" href="#basics" title="Permanent link">&para;</a></h2>
+<h3 id="statistic-degree">Degree<a class="headerlink" href="#statistic-degree" title="Permanent link">&para;</a></h3>
+<p>How many edges touch each node.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">degree</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>A node's degree is its number of connections. In directed graphs, in-degree counts edges arriving and out-degree edges leaving. Parallel edges each count, and a self-loop counts twice (it touches the node at both ends). The average degree is a quick measure of how dense the network is.</p>
+<p><strong>When to use.</strong> Always a good first look: the degree distribution shows whether a few hubs dominate (a long tail) or connections are spread evenly. Sizing nodes by degree makes hubs stand out.</p>
+<p><strong>When not to use.</strong> Degree only counts direct neighbours. To find nodes that matter because of <em>who</em> they connect to, use PageRank or eigenvector centrality; for brokers between groups, use betweenness.</p>
+<p><strong>Cost.</strong> O(edges): instant, even for millions of nodes.</p>
+<p><strong>Result columns</strong></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>In code</th>
+<th>In the app</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>degree</code></td>
+<td><code>tg.stats.degree.DEGREE</code></td>
+<td>Degree</td>
+<td>Number of edges touching the node.</td>
+</tr>
+<tr>
+<td><code>in_degree</code></td>
+<td><code>tg.stats.degree.IN_DEGREE</code></td>
+<td>In-degree</td>
+<td>Edges arriving at the node. Directed graphs only.</td>
+</tr>
+<tr>
+<td><code>out_degree</code></td>
+<td><code>tg.stats.degree.OUT_DEGREE</code></td>
+<td>Out-degree</td>
+<td>Edges leaving the node. Directed graphs only.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Newman%2C%20M.%20%282018%29.%20Networks%2C%202nd%20ed.%20Oxford%20University%20Press.">Newman, M. (2018). Networks, 2nd ed. Oxford University Press.</a></li>
+</ul>
+<h3 id="statistic-density">Graph density<a class="headerlink" href="#statistic-density" title="Permanent link">&para;</a></h3>
+<p>What fraction of all possible edges exist.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">density</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Density is the number of edges divided by the number that could exist between these nodes: n(n-1)/2 for undirected graphs and n(n-1) for directed ones. Parallel edges count once and self-loops are ignored. A complete graph has density 1.</p>
+<p><strong>When to use.</strong> To compare how tightly knit similar-sized networks are, e.g. two departments' email networks.</p>
+<p><strong>When not to use.</strong> Density falls naturally as networks grow (people don't get more friends just because the world gets bigger), so don't compare graphs of very different sizes. Average degree is often the better comparison.</p>
+<p><strong>Cost.</strong> O(edges): instant.</p>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Wasserman%2C%20S.%20%26%20Faust%2C%20K.%20%281994%29.%20Social%20Network%20Analysis%3A%20Methods%20and%20Applications.%20Cambridge%20University%20Press.">Wasserman, S. &amp; Faust, K. (1994). Social Network Analysis: Methods and Applications. Cambridge University Press.</a></li>
+</ul>
+<h3 id="statistic-network_summary">Network summary<a class="headerlink" href="#statistic-network_summary" title="Permanent link">&para;</a></h3>
+<p>The whole-network numbers a paper's table reports, in one run, ready to copy.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">network_summary</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Runs the statistics that describe a whole network and gathers their numbers into one table: nodes, edges, density, average degree, reciprocity (directed graphs), connected components and the largest one's share, average clustering and transitivity, average path length and diameter, degree assortativity, and the number of communities with their modularity. With <code>Compare with random</code> on, it also measures random networks with exactly the same degrees, so each number sits next to what chance gives (high clustering with short paths is a small world). The table copies as Markdown, LaTeX, CSV or a Word table, with a methods sentence giving every setting and seed. No columns are written.</p>
+<p><strong>When to use.</strong> Describing a network in a paper, report or thesis (the 'network properties' table), comparing networks, or a first look at a new graph.</p>
+<p><strong>When not to use.</strong> Each number is also its own statistic with its own settings (Modularity's resolution, Assortativity by an attribute): run those for anything beyond the standard summary, and to get per-node columns.</p>
+<p><strong>Cost.</strong> The sum of the statistics it runs, once on the graph and once per random network: seconds up to about 100k nodes; path lengths switch to sampling when exact would be slow.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>compare_with_random</code></td>
+<td>bool</td>
+<td><code>True</code></td>
+<td>Add what random networks with the same degrees give, so readers can tell structure from chance. Takes longer, once per network in <code>Random networks</code>.</td>
+</tr>
+<tr>
+<td><code>random_networks</code></td>
+<td>int</td>
+<td><code>3</code></td>
+<td>How many random networks the random column averages. More give a steadier baseline; each costs about as much as the summary itself. (min 1, max 100) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>weighted</code></td>
+<td>bool</td>
+<td><code>True</code></td>
+<td>Let heavier edges count more when finding communities, and add the average strength (total edge weight per node). Off: every edge counts the same.</td>
+</tr>
+<tr>
+<td><code>mode</code></td>
+<td><code>'auto'</code> | <code>'exact'</code> | <code>'approximate'</code></td>
+<td><code>'auto'</code></td>
+<td>Path lengths and diameter: <code>exact</code> searches from every node, <code>approximate</code> from a sample (seconds on huge graphs). <code>auto</code> picks <code>exact</code> when it is quick.</td>
+</tr>
+<tr>
+<td><code>samples</code></td>
+<td>int</td>
+<td><code>1000</code></td>
+<td>Source nodes searched when <code>Accuracy</code> is <code>approximate</code>. Error shrinks with the square root of this: 4× the sample size halves it (and takes 4× longer). (min 10, max 1e+06) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>Seed for communities, sampled path lengths and the random networks: the same seed gives the same table. <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Newman%2C%20M.%20E.%20J.%20%282003%29.%20The%20structure%20and%20function%20of%20complex%20networks.%20SIAM%20Review%2045%282%29.">Newman, M. E. J. (2003). The structure and function of complex networks. SIAM Review 45(2).</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Watts%2C%20D.%20J.%20%26%20Strogatz%2C%20S.%20H.%20%281998%29.%20Collective%20dynamics%20of%20%27small-world%27%20networks.%20Nature%20393.">Watts, D. J. &amp; Strogatz, S. H. (1998). Collective dynamics of 'small-world' networks. Nature 393.</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Humphries%2C%20M.%20D.%20%26%20Gurney%2C%20K.%20%282008%29.%20Network%20%27small-world-ness%27%3A%20a%20quantitative%20method%20for%20determining%20canonical%20network%20equivalence.%20PLoS%20ONE%203%284%29.">Humphries, M. D. &amp; Gurney, K. (2008). Network 'small-world-ness': a quantitative method for determining canonical network equivalence. PLoS ONE 3(4).</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Maslov%2C%20S.%20%26%20Sneppen%2C%20K.%20%282002%29.%20Specificity%20and%20stability%20in%20topology%20of%20protein%20networks.%20Science%20296.">Maslov, S. &amp; Sneppen, K. (2002). Specificity and stability in topology of protein networks. Science 296.</a></li>
+</ul>
+<h3 id="statistic-weighted_degree">Weighted degree<a class="headerlink" href="#statistic-weighted_degree" title="Permanent link">&para;</a></h3>
+<p>The total weight of the edges touching each node (its 'strength').</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">weighted_degree</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Like degree, but each edge counts by its weight. With weights such as message counts or trade volumes, this measures how much activity flows through a node rather than how many partners it has. Directed graphs also get weighted in- and out-degree.</p>
+<p><strong>When to use.</strong> When edges have meaningful weights: who sends the most messages, which airport has the most flights.</p>
+<p><strong>When not to use.</strong> Without edge weights this is identical to degree.</p>
+<p><strong>Cost.</strong> O(edges): instant.</p>
+<p><strong>Result columns</strong></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>In code</th>
+<th>In the app</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>weighted_degree</code></td>
+<td><code>tg.stats.weighted_degree.WEIGHTED_DEGREE</code></td>
+<td>Weighted degree</td>
+<td>Sum of edge weights.</td>
+</tr>
+<tr>
+<td><code>weighted_in_degree</code></td>
+<td><code>tg.stats.weighted_degree.WEIGHTED_IN_DEGREE</code></td>
+<td>Weighted in-degree</td>
+<td>Sum of weights of edges arriving. Directed graphs only.</td>
+</tr>
+<tr>
+<td><code>weighted_out_degree</code></td>
+<td><code>tg.stats.weighted_degree.WEIGHTED_OUT_DEGREE</code></td>
+<td>Weighted out-degree</td>
+<td>Sum of weights of edges leaving. Directed graphs only.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Barrat%2C%20A.%2C%20Barth%C3%A9lemy%2C%20M.%2C%20Pastor-Satorras%2C%20R.%20%26%20Vespignani%2C%20A.%20%282004%29.%20The%20architecture%20of%20complex%20weighted%20networks.%20PNAS%20101%2811%29.">Barrat, A., Barthélemy, M., Pastor-Satorras, R. &amp; Vespignani, A. (2004). The architecture of complex weighted networks. PNAS 101(11).</a></li>
+</ul>
+<h2 id="centrality">Centrality<a class="headerlink" href="#centrality" title="Permanent link">&para;</a></h2>
+<h3 id="statistic-betweenness">Betweenness centrality<a class="headerlink" href="#statistic-betweenness" title="Permanent link">&para;</a></h3>
+<p>How often a node lies on the shortest paths between other nodes.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">betweenness</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>For every pair of nodes, find all shortest paths between them and give each node on those paths a share. A node's betweenness is its total share: high values mark brokers and bottlenecks that connect otherwise separate parts of the network. Normalised scores divide by the number of pairs, so they lie between 0 and 1 and can be compared across graphs. Distances count hops; directed graphs follow edge direction. Approximate mode runs the exact algorithm from a random sample of nodes and scales up, using as many samples as fit in the time budget.</p>
+<p><strong>When to use.</strong> Finding brokers, gatekeepers and bottlenecks: the people who connect two departments, the routers most traffic passes through.</p>
+<p><strong>When not to use.</strong> Exact betweenness is very slow on big graphs. Approximate scores are reliable for the important (high-scoring) nodes but noisy for the many near zero, so use them to rank and highlight brokers rather than to compare small values. Betweenness assumes things travel along shortest paths, which is not always true (gossip wanders).</p>
+<p><strong>Cost.</strong> Exact: O(nodes × edges), minutes for 100k nodes and weeks for 1M. Approximate: you choose the time; each sampled node costs one search of the whole graph (about 0.1 s per sample at 1M nodes), and the error shrinks with the square root of the number of samples.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mode</code></td>
+<td><code>'auto'</code> | <code>'exact'</code> | <code>'approximate'</code></td>
+<td><code>'auto'</code></td>
+<td><code>exact</code> searches from every node: precise, but slow on big graphs (it grows with nodes × edges). <code>approximate</code> searches from a random sample of nodes and estimates the rest: seconds instead of hours, with a small error. <code>auto</code> picks <code>exact</code> when it would take under 20 s.</td>
+</tr>
+<tr>
+<td><code>time_budget</code></td>
+<td>float</td>
+<td><code>30.0</code></td>
+<td>With <code>Accuracy</code> <code>approximate</code>: roughly how long to spend. More time means more sampled nodes and more accurate scores (4× the time halves the error). 30 s ranks the top brokers of a 1M-node graph well. (min 0.1, max 86400, s)</td>
+</tr>
+<tr>
+<td><code>normalized</code></td>
+<td>bool</td>
+<td><code>False</code></td>
+<td>Divide by the number of node pairs so graphs of different sizes compare.</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>Random seed for choosing sample nodes. <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result columns</strong></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>In code</th>
+<th>In the app</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>betweenness</code></td>
+<td><code>tg.stats.betweenness.BETWEENNESS</code></td>
+<td>Betweenness</td>
+<td>Share of shortest paths through.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Freeman%2C%20L.%20C.%20%281977%29.%20A%20set%20of%20measures%20of%20centrality%20based%20on%20betweenness.%20Sociometry%2040%281%29.">Freeman, L. C. (1977). A set of measures of centrality based on betweenness. Sociometry 40(1).</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Brandes%2C%20U.%20%282001%29.%20A%20faster%20algorithm%20for%20betweenness%20centrality.%20Journal%20of%20Mathematical%20Sociology%2025%282%29.">Brandes, U. (2001). A faster algorithm for betweenness centrality. Journal of Mathematical Sociology 25(2).</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Brandes%2C%20U.%20%26%20Pich%2C%20C.%20%282007%29.%20Centrality%20estimation%20in%20large%20networks.%20International%20Journal%20of%20Bifurcation%20and%20Chaos%2017%287%29.">Brandes, U. &amp; Pich, C. (2007). Centrality estimation in large networks. International Journal of Bifurcation and Chaos 17(7).</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Geisberger%2C%20R.%2C%20Sanders%2C%20P.%20%26%20Schultes%2C%20D.%20%282008%29.%20Better%20approximation%20of%20betweenness%20centrality.%20ALENEX%202008.">Geisberger, R., Sanders, P. &amp; Schultes, D. (2008). Better approximation of betweenness centrality. ALENEX 2008.</a></li>
+</ul>
+<h3 id="statistic-closeness">Closeness centrality<a class="headerlink" href="#statistic-closeness" title="Permanent link">&para;</a></h3>
+<p>How close a node is, on average, to everyone it can reach.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">closeness</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Closeness is 1 / (average number of hops from the node to the others). High closeness means a node can reach the rest of the network quickly. On disconnected graphs the default variant averages only over nodes the node can reach, so a node in a tiny component can look very central. The Wasserman-Faust variant (NetworkX's default) also scales by the share of the graph reached, which fixes that. Directed graphs follow edges outwards.</p>
+<p><strong>When to use.</strong> Who can spread information fastest; where to put a facility so it is near everyone. Works best on connected graphs.</p>
+<p><strong>When not to use.</strong> Disconnected graphs (use harmonic closeness, which handles them naturally). Scores of large networks are bunched together, since everything is a few hops away.</p>
+<p><strong>Cost.</strong> Exact: O(nodes × edges), minutes for 100k nodes and days for 1M. Approximate: O(samples × edges), seconds.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mode</code></td>
+<td><code>'auto'</code> | <code>'exact'</code> | <code>'approximate'</code></td>
+<td><code>'auto'</code></td>
+<td><code>exact</code> searches from every node: precise, but slow on big graphs (it grows with nodes × edges). <code>approximate</code> searches from a random sample of nodes and estimates the rest: seconds instead of hours, with a small error. <code>auto</code> picks <code>exact</code> when it would take under 20 s.</td>
+</tr>
+<tr>
+<td><code>samples</code></td>
+<td>int</td>
+<td><code>1000</code></td>
+<td>Source nodes searched when <code>Accuracy</code> is <code>approximate</code>. Error shrinks with the square root of this: 4× the sample size halves it (and takes 4× longer). (min 10, max 1e+06) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>Random seed for choosing sample nodes. <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>variant</code></td>
+<td><code>'component'</code> | <code>'wasserman_faust'</code></td>
+<td><code>'component'</code></td>
+<td><code>component</code>: average over the nodes each node can reach. <code>wasserman faust</code>: also multiply by the share of the graph reached, so small components score low (as in NetworkX).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result columns</strong></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>In code</th>
+<th>In the app</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>closeness</code></td>
+<td><code>tg.stats.closeness.CLOSENESS</code></td>
+<td>Closeness</td>
+<td>1 / average hops to reachable nodes.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Bavelas%2C%20A.%20%281950%29.%20Communication%20patterns%20in%20task-oriented%20groups.%20Journal%20of%20the%20Acoustical%20Society%20of%20America%2022.">Bavelas, A. (1950). Communication patterns in task-oriented groups. Journal of the Acoustical Society of America 22.</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Sabidussi%2C%20G.%20%281966%29.%20The%20centrality%20index%20of%20a%20graph.%20Psychometrika%2031%284%29.">Sabidussi, G. (1966). The centrality index of a graph. Psychometrika 31(4).</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Wasserman%2C%20S.%20%26%20Faust%2C%20K.%20%281994%29.%20Social%20Network%20Analysis%3A%20Methods%20and%20Applications.%20Cambridge%20University%20Press.">Wasserman, S. &amp; Faust, K. (1994). Social Network Analysis: Methods and Applications. Cambridge University Press.</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Eppstein%2C%20D.%20%26%20Wang%2C%20J.%20%282004%29.%20Fast%20approximation%20of%20centrality.%20Journal%20of%20Graph%20Algorithms%20and%20Applications%208%281%29.">Eppstein, D. &amp; Wang, J. (2004). Fast approximation of centrality. Journal of Graph Algorithms and Applications 8(1).</a></li>
+</ul>
+<h3 id="statistic-eigenvector">Eigenvector centrality<a class="headerlink" href="#statistic-eigenvector" title="Permanent link">&para;</a></h3>
+<p>Important nodes are those connected to other important nodes.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">eigenvector</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Each node's score is proportional to the sum of its neighbours' scores, which makes it the leading eigenvector of the adjacency matrix (computed exactly with ARPACK). Unlike degree, a node with a few well-connected friends can outrank one with many peripheral ones. In directed graphs, scores flow along edges, so a node is important when important nodes point to it. Scores are scaled so the top node has 1. Edge weights are ignored.</p>
+<p><strong>When to use.</strong> Influence in undirected social networks; status and prestige.</p>
+<p><strong>When not to use.</strong> Directed graphs with no cycles (e.g. citation trees) give everyone zero, and in disconnected graphs only the largest component gets meaningful scores; use PageRank there, which handles both.</p>
+<p><strong>Cost.</strong> O(iterations × edges): seconds for 1M nodes.</p>
+<p><strong>Result columns</strong></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>In code</th>
+<th>In the app</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>eigenvector</code></td>
+<td><code>tg.stats.eigenvector.EIGENVECTOR</code></td>
+<td>Eigenvector centrality</td>
+<td>Top node = 1.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Bonacich%2C%20P.%20%281972%29.%20Factoring%20and%20weighting%20approaches%20to%20status%20scores%20and%20clique%20identification.%20Journal%20of%20Mathematical%20Sociology%202%281%29.">Bonacich, P. (1972). Factoring and weighting approaches to status scores and clique identification. Journal of Mathematical Sociology 2(1).</a></li>
+</ul>
+<h3 id="statistic-group_centrality">Group centrality (best team of k)<a class="headerlink" href="#statistic-group_centrality" title="Permanent link">&para;</a></h3>
+<p>Picks the k nodes that together reach, or sit between, the most of the network.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">group_centrality</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Ranking nodes one at a time picks hubs that share the same audience. Group centrality instead scores a set of nodes as a team and searches for the best team of size k: group degree counts the nodes adjacent to the team; group closeness how near everyone is to the team; group betweenness how many shortest paths pass through it. Finding the true best team is hard, so a greedy search is used, which is guaranteed to be close to the best.</p>
+<p><strong>When to use.</strong> Influence and seeding questions: which 10 accounts would together reach the most people? Which few nodes would, if removed, cut the most paths?</p>
+<p><strong>When not to use.</strong> When you need a score for every node, use degree, closeness or betweenness. Group closeness and betweenness get slow beyond about 100k nodes.</p>
+<p><strong>Cost.</strong> Group degree: O(k × edges). Closeness and betweenness: much more.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>measure</code></td>
+<td><code>'degree'</code> | <code>'closeness'</code> | <code>'betweenness'</code></td>
+<td><code>'degree'</code></td>
+<td><code>degree</code>: reach the most direct neighbours (fast). <code>closeness</code>: be near everyone. <code>betweenness</code>: sit on the most shortest paths (sampled).</td>
+</tr>
+<tr>
+<td><code>k</code></td>
+<td>int</td>
+<td><code>10</code></td>
+<td>How many nodes to pick. (min 1, max 10000)</td>
+</tr>
+<tr>
+<td><code>epsilon</code></td>
+<td>float</td>
+<td><code>0.1</code></td>
+<td>With <code>Measure</code> <code>betweenness</code>: sampling error bound (smaller is more accurate and slower). (min 0.01, max 0.5) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>Random seed for the closeness search and the betweenness sampling. The same seed gives the same group; with <code>Measure</code> <code>betweenness</code>, on the same number of processor threads. <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result columns</strong></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>In code</th>
+<th>In the app</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>group_member</code></td>
+<td><code>tg.stats.group_centrality.IN_GROUP</code></td>
+<td>In the best group</td>
+<td></td>
+</tr>
+<tr>
+<td><code>group_rank</code></td>
+<td><code>tg.stats.group_centrality.PICK_ORDER</code></td>
+<td>Order picked into the group</td>
+<td>1 is picked first.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Everett%2C%20M.%20G.%20%26%20Borgatti%2C%20S.%20P.%20%281999%29.%20The%20centrality%20of%20groups%20and%20classes.%20Journal%20of%20Mathematical%20Sociology%2023%283%29.">Everett, M. G. &amp; Borgatti, S. P. (1999). The centrality of groups and classes. Journal of Mathematical Sociology 23(3).</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Bergamini%2C%20E.%2C%20Gonser%2C%20T.%20%26%20Meyerhenke%2C%20H.%20%282018%29.%20Scaling%20up%20group%20closeness%20maximization.%20ALENEX%202018.">Bergamini, E., Gonser, T. &amp; Meyerhenke, H. (2018). Scaling up group closeness maximization. ALENEX 2018.</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Angriman%2C%20E.%2C%20van%20der%20Grinten%2C%20A.%20%26%20Meyerhenke%2C%20H.%20%282019%29.%20Local%20search%20for%20group%20closeness%20maximization%20on%20big%20graphs.%20IEEE%20Big%20Data%202019.">Angriman, E., van der Grinten, A. &amp; Meyerhenke, H. (2019). Local search for group closeness maximization on big graphs. IEEE Big Data 2019.</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Mahmoody%2C%20A.%2C%20Tsourakakis%2C%20C.%20E.%20%26%20Upfal%2C%20E.%20%282016%29.%20Scalable%20betweenness%20centrality%20maximization%20via%20sampling.%20KDD%202016.">Mahmoody, A., Tsourakakis, C. E. &amp; Upfal, E. (2016). Scalable betweenness centrality maximization via sampling. KDD 2016.</a></li>
+</ul>
+<h3 id="statistic-harmonic">Harmonic closeness<a class="headerlink" href="#statistic-harmonic" title="Permanent link">&para;</a></h3>
+<p>Closeness that works on disconnected graphs: the average of 1 / distance.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">harmonic</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>For each other node, add 1 / (hops to it), counting unreachable nodes as 0, then divide by n − 1. Nearby nodes count most. Because unreachable nodes add 0 rather than infinity, this behaves well on graphs with many components and directed graphs, where plain closeness breaks down. Directed graphs follow edges outwards.</p>
+<p><strong>When to use.</strong> The default choice for closeness on real-world (often disconnected) data.</p>
+<p><strong>When not to use.</strong> Like closeness, scores of large networks are bunched together.</p>
+<p><strong>Cost.</strong> Exact: O(nodes × edges), minutes for 100k nodes and days for 1M. Approximate: O(samples × edges), seconds.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mode</code></td>
+<td><code>'auto'</code> | <code>'exact'</code> | <code>'approximate'</code></td>
+<td><code>'auto'</code></td>
+<td><code>exact</code> searches from every node: precise, but slow on big graphs (it grows with nodes × edges). <code>approximate</code> searches from a random sample of nodes and estimates the rest: seconds instead of hours, with a small error. <code>auto</code> picks <code>exact</code> when it would take under 20 s.</td>
+</tr>
+<tr>
+<td><code>samples</code></td>
+<td>int</td>
+<td><code>1000</code></td>
+<td>Source nodes searched when <code>Accuracy</code> is <code>approximate</code>. Error shrinks with the square root of this: 4× the sample size halves it (and takes 4× longer). (min 10, max 1e+06) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>Random seed for choosing sample nodes. <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result columns</strong></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>In code</th>
+<th>In the app</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>harmonic</code></td>
+<td><code>tg.stats.harmonic.HARMONIC_CLOSENESS</code></td>
+<td>Harmonic closeness</td>
+<td>Mean of 1 / hops; 0 to 1.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Marchiori%2C%20M.%20%26%20Latora%2C%20V.%20%282000%29.%20Harmony%20in%20the%20small-world.%20Physica%20A%20285.">Marchiori, M. &amp; Latora, V. (2000). Harmony in the small-world. Physica A 285.</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Boldi%2C%20P.%20%26%20Vigna%2C%20S.%20%282014%29.%20Axioms%20for%20centrality.%20Internet%20Mathematics%2010.">Boldi, P. &amp; Vigna, S. (2014). Axioms for centrality. Internet Mathematics 10.</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Eppstein%2C%20D.%20%26%20Wang%2C%20J.%20%282004%29.%20Fast%20approximation%20of%20centrality.%20Journal%20of%20Graph%20Algorithms%20and%20Applications%208%281%29.">Eppstein, D. &amp; Wang, J. (2004). Fast approximation of centrality. Journal of Graph Algorithms and Applications 8(1).</a></li>
+</ul>
+<h3 id="statistic-hits">HITS (hubs and authorities)<a class="headerlink" href="#statistic-hits" title="Permanent link">&para;</a></h3>
+<p>Authorities are pointed to by good hubs; hubs point to good authorities.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">hits</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>HITS gives every node two scores. A good authority is linked to by many good hubs (a trusted source); a good hub links to many good authorities (a well-curated list). The two definitions reinforce each other and are computed together. Both are scaled so the top node has 1. On undirected graphs hubs and authorities are the same and equal eigenvector centrality.</p>
+<p><strong>When to use.</strong> Directed networks with two roles: web pages and link directories, papers and review articles, products and the shoppers who buy many of them.</p>
+<p><strong>When not to use.</strong> Undirected graphs (use eigenvector centrality). HITS can concentrate all its score in one dense cluster and give the rest of the graph zeros.</p>
+<p><strong>Cost.</strong> O(iterations × edges): seconds for 1M nodes.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>weighted</code></td>
+<td>bool</td>
+<td><code>False</code></td>
+<td>Heavier edges count more.</td>
+</tr>
+<tr>
+<td><code>tolerance</code></td>
+<td>float</td>
+<td><code>1e-09</code></td>
+<td>Convergence threshold. (min 1e-15, max 0.01) <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result columns</strong></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>In code</th>
+<th>In the app</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hub</code></td>
+<td><code>tg.stats.hits.HUB_SCORE</code></td>
+<td>Hub score</td>
+<td>Points to good authorities. Top node = 1.</td>
+</tr>
+<tr>
+<td><code>authority</code></td>
+<td><code>tg.stats.hits.AUTHORITY_SCORE</code></td>
+<td>Authority score</td>
+<td>Pointed to by good hubs. Top = 1.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Kleinberg%2C%20J.%20M.%20%281999%29.%20Authoritative%20sources%20in%20a%20hyperlinked%20environment.%20Journal%20of%20the%20ACM%2046%285%29.">Kleinberg, J. M. (1999). Authoritative sources in a hyperlinked environment. Journal of the ACM 46(5).</a></li>
+</ul>
+<h3 id="statistic-katz">Katz centrality<a class="headerlink" href="#statistic-katz" title="Permanent link">&para;</a></h3>
+<p>Counts all walks reaching a node, discounting longer ones.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">katz</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Katz centrality gives every node a baseline score and adds a share (α) of its neighbours' scores, so walks of length k contribute αᵏ. It sits between degree (α near 0) and eigenvector centrality (α near its limit 1/λ, where λ is the largest eigenvalue). Unlike eigenvector centrality it works on directed acyclic graphs and disconnected graphs. Scores are scaled so the top node has 1.</p>
+<p><strong>When to use.</strong> When you want eigenvector-like influence on graphs where eigenvector fails (DAGs, many components), with a dial (α) for how far influence travels.</p>
+<p><strong>When not to use.</strong> If you don't need the α dial, PageRank is the more familiar choice.</p>
+<p><strong>Cost.</strong> O(iterations × edges): seconds for 1M nodes.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alpha_fraction</code></td>
+<td>float</td>
+<td><code>0.5</code></td>
+<td>α as a fraction of its largest valid value 1/λ. Low values keep influence local (close to degree); values near 1 let it travel far (close to eigenvector centrality). 0.5 is a balanced default. (min 0.01, max 0.99)</td>
+</tr>
+<tr>
+<td><code>weighted</code></td>
+<td>bool</td>
+<td><code>True</code></td>
+<td>Heavier edges pass more score.</td>
+</tr>
+<tr>
+<td><code>tolerance</code></td>
+<td>float</td>
+<td><code>1e-09</code></td>
+<td>Convergence threshold. (min 1e-15, max 0.01) <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result columns</strong></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>In code</th>
+<th>In the app</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>katz</code></td>
+<td><code>tg.stats.katz.KATZ</code></td>
+<td>Katz centrality</td>
+<td>Top node = 1.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Katz%2C%20L.%20%281953%29.%20A%20new%20status%20index%20derived%20from%20sociometric%20analysis.%20Psychometrika%2018%281%29.">Katz, L. (1953). A new status index derived from sociometric analysis. Psychometrika 18(1).</a></li>
+</ul>
+<h3 id="statistic-pagerank">PageRank<a class="headerlink" href="#statistic-pagerank" title="Permanent link">&para;</a></h3>
+<p>How likely a random surfer following edges is to be on each node.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">pagerank</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Imagine someone walking the graph: at each step they follow a random edge out of the current node, or (with probability 1 − damping) jump to a random node. PageRank is the share of time they spend at each node in the long run. A node scores highly when many nodes, especially high-scoring ones, link to it. Scores sum to 1. Nodes with no outgoing edges spread their score evenly over everyone.</p>
+<p><strong>When to use.</strong> Finding influential nodes in directed networks where an incoming link is an endorsement: citations, web links, who-follows-whom.</p>
+<p><strong>When not to use.</strong> On undirected graphs PageRank is close to degree, so it adds little. If being a broker between groups matters more than being popular, use betweenness.</p>
+<p><strong>Cost.</strong> O(iterations × edges): a few seconds for 1M nodes.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>damping</code></td>
+<td>float</td>
+<td><code>0.85</code></td>
+<td>Chance that the surfer follows an edge rather than jumping to a random node. Lower values make scores more even; 0.85 is the standard value. (min 0, max 1)</td>
+</tr>
+<tr>
+<td><code>weighted</code></td>
+<td>bool</td>
+<td><code>True</code></td>
+<td>Follow heavier edges more often. Ignored when the graph has no weights.</td>
+</tr>
+<tr>
+<td><code>tolerance</code></td>
+<td>float</td>
+<td><code>1e-09</code></td>
+<td>Stop iterating when scores change by less than this. (min 1e-15, max 0.01) <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result columns</strong></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>In code</th>
+<th>In the app</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pagerank</code></td>
+<td><code>tg.stats.pagerank.PAGERANK</code></td>
+<td>PageRank</td>
+<td>Share of the random surfer's time.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Brin%2C%20S.%20%26%20Page%2C%20L.%20%281998%29.%20The%20anatomy%20of%20a%20large-scale%20hypertextual%20Web%20search%20engine.%20Computer%20Networks%20and%20ISDN%20Systems%2030.">Brin, S. &amp; Page, L. (1998). The anatomy of a large-scale hypertextual Web search engine. Computer Networks and ISDN Systems 30.</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Page%2C%20L.%2C%20Brin%2C%20S.%2C%20Motwani%2C%20R.%20%26%20Winograd%2C%20T.%20%281999%29.%20The%20PageRank%20citation%20ranking%3A%20bringing%20order%20to%20the%20Web.%20Stanford%20InfoLab%20technical%20report.">Page, L., Brin, S., Motwani, R. &amp; Winograd, T. (1999). The PageRank citation ranking: bringing order to the Web. Stanford InfoLab technical report.</a></li>
+</ul>
+<h2 id="community">Community<a class="headerlink" href="#community" title="Permanent link">&para;</a></h2>
+<h3 id="statistic-audiences">Audiences and influencers<a class="headerlink" href="#statistic-audiences" title="Permanent link">&para;</a></h3>
+<p>Groups nodes by the influencers they draw on, and scores each influencer's weight in each audience.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">audiences</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Each edge says one node was influenced by another: a reply, a retweet, a citation. Nodes that draw on the same influencers form an audience group. Every group is a profile, a share of attention for every influencer, and each node goes to the group whose profile best explains its incoming influence edges. So a broad influencer can matter to several audiences, and the influencers that most influence an audience can sit outside it. In Auto, the number of groups is chosen by the integrated completed likelihood (ICL), computed exactly; you can also fix it. AudClus's own score, the likelihood, can't choose how many groups there should be, because every extra group lets some nodes' edges fit a profile tailored to them, so the score keeps rising. The ICL scores a grouping by asking how well it predicts each node's influence edges when the group's profile has to be learned from the edges seen so far, rather than fitted after the fact. A large group whose nodes draw on the same influencers settles into a sharp profile quickly, so most of its edges are well predicted. A small group spends most of its few edges just working out its own profile and gains almost nothing. A new group only raises the score when enough nodes really share a set of influencers, so the penalty for extra groups comes from the scoring itself. Each node gets its main audience group and how clearly it belongs, the group it influences most, how evenly its influence spreads, and one column per group for each side: audience_belong_<group> (how much it belongs to that group; empty for nodes nobody influenced) and audience_influence_<group> (the share of its influence that lands on that group; empty for nodes that influenced nobody). Most nodes have one side only. Shares under one in a million are written as 0.</p>
+<p><strong>When to use.</strong> Reply, retweet, mention or citation networks where you want to know which audiences exist and who most influences each one, rather than who talks to whom.</p>
+<p><strong>When not to use.</strong> Undirected networks (there is no influence direction), or when you want tight communities of nodes that interact with each other: use modularity or Infomap. If you have a table of posts and what each replied to or cited, rather than a graph, File &gt; Find audiences and influencers builds the right graph and runs this for you.</p>
+<p><strong>Cost.</strong> About O(edges x groups) per sweep with several starts: seconds for 100k edges, minutes for millions.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>groups</code></td>
+<td>int or <code>None</code></td>
+<td><code>None</code></td>
+<td>Auto (the usual choice): chosen by the ICL score. A number fixes it, which runs the original AudClus EM. (min 1, max 200)</td>
+</tr>
+<tr>
+<td><code>direction</code></td>
+<td><code>'source_is_influenced'</code> | <code>'source_influences'</code></td>
+<td><code>'source_is_influenced'</code></td>
+<td><code>source is influenced</code>: an edge X→Y means X replied to, cited or retweeted Y (Y influenced X), as most reply and citation data is written. <code>source influences</code>: X→Y means X influenced Y.</td>
+</tr>
+<tr>
+<td><code>max_groups</code></td>
+<td>int</td>
+<td><code>40</code></td>
+<td>Where the Auto search starts: it merges down from this many. Raise it if the result comes close to this number. (min 2, max 200) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>restarts</code></td>
+<td>int</td>
+<td><code>10</code></td>
+<td>Independent starts; the best score is kept and the others show how stable the grouping is. 10 is usually enough. (min 1, max 50) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>Random seed: the same seed gives the same result. <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result columns</strong></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>In code</th>
+<th>In the app</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>audience_group</code></td>
+<td><code>tg.stats.audiences.GROUP</code></td>
+<td>Audience group</td>
+<td>The audience the node belongs to most; 0 is the largest. Empty: nobody influenced this node, so it has no audience data.</td>
+</tr>
+<tr>
+<td><code>audience_confidence</code></td>
+<td><code>tg.stats.audiences.CONFIDENCE</code></td>
+<td>Audience confidence</td>
+<td>How clearly the node belongs to its audience (1: entirely; lower: split between groups).</td>
+</tr>
+<tr>
+<td><code>main_audience</code></td>
+<td><code>tg.stats.audiences.MAIN_AUDIENCE</code></td>
+<td>Main audience it influences</td>
+<td>The group whose members it influenced most; empty if it influenced nobody.</td>
+</tr>
+<tr>
+<td><code>influence_spread</code></td>
+<td><code>tg.stats.audiences.INFLUENCE_SPREAD</code></td>
+<td>Influence spread</td>
+<td>0: all its influence lands on one group; 1: spread evenly over every group.</td>
+</tr>
+<tr>
+<td><code>influence_lift</code></td>
+<td><code>tg.stats.audiences.LIFT</code></td>
+<td>Lift of the target in the source's audience</td>
+<td>Edge column. Per edge X→Y: Y's share of X's audience's attention, divided by Y's share overall. Above 1 means Y matters especially to X's audience.</td>
+</tr>
+<tr>
+<td><code>audience_belong_&lt;group&gt;</code></td>
+<td><code>tg.stats.audiences.BELONGS</code> + <code>"_&lt;group&gt;"</code></td>
+<td>Belongs to audience</td>
+<td>One column per group. How much the node belongs to this audience group; empty for nodes nobody influenced.</td>
+</tr>
+<tr>
+<td><code>audience_influence_&lt;group&gt;</code></td>
+<td><code>tg.stats.audiences.INFLUENCE</code> + <code>"_&lt;group&gt;"</code></td>
+<td>Influence on audience</td>
+<td>One column per group. The share of the node's influence that lands on this audience group; empty for nodes that influenced nobody.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Lin%2C%20S.%2C%20Hu%2C%20Q.%2C%20Zhang%2C%20J.%20%26%20Yu%2C%20P.%20S.%20%282015%29.%20Discovering%20audience%20groups%20and%20group-specific%20influencers.%20ECML%20PKDD%202015.">Lin, S., Hu, Q., Zhang, J. &amp; Yu, P. S. (2015). Discovering audience groups and group-specific influencers. ECML PKDD 2015.</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Biernacki%2C%20C.%2C%20Celeux%2C%20G.%20%26%20Govaert%2C%20G.%20%282000%29.%20Assessing%20a%20mixture%20model%20for%20clustering%20with%20the%20integrated%20completed%20likelihood.%20IEEE%20Transactions%20on%20Pattern%20Analysis%20and%20Machine%20Intelligence%2022%287%29.">Biernacki, C., Celeux, G. &amp; Govaert, G. (2000). Assessing a mixture model for clustering with the integrated completed likelihood. IEEE Transactions on Pattern Analysis and Machine Intelligence 22(7).</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Bertoletti%2C%20M.%2C%20Friel%2C%20N.%20%26%20Rastelli%2C%20R.%20%282015%29.%20Choosing%20the%20number%20of%20clusters%20in%20a%20finite%20mixture%20model%20using%20an%20exact%20integrated%20completed%20likelihood%20criterion.%20METRON%2073%282%29.">Bertoletti, M., Friel, N. &amp; Rastelli, R. (2015). Choosing the number of clusters in a finite mixture model using an exact integrated completed likelihood criterion. METRON 73(2).</a></li>
+<li><a href="https://scholar.google.com/scholar?q=C%C3%B4me%2C%20E.%20%26%20Latouche%2C%20P.%20%282015%29.%20Model%20selection%20and%20clustering%20in%20stochastic%20block%20models%20based%20on%20the%20exact%20integrated%20complete%20data%20likelihood.%20Statistical%20Modelling%2015%286%29.">Côme, E. &amp; Latouche, P. (2015). Model selection and clustering in stochastic block models based on the exact integrated complete data likelihood. Statistical Modelling 15(6).</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Wyse%2C%20J.%2C%20Friel%2C%20N.%20%26%20Latouche%2C%20P.%20%282017%29.%20Inferring%20structure%20in%20bipartite%20networks%20using%20the%20latent%20blockmodel%20and%20exact%20ICL.%20Network%20Science%205%281%29.">Wyse, J., Friel, N. &amp; Latouche, P. (2017). Inferring structure in bipartite networks using the latent blockmodel and exact ICL. Network Science 5(1).</a></li>
+</ul>
+<h3 id="statistic-local_community">Community around a node<a class="headerlink" href="#statistic-local_community" title="Permanent link">&para;</a></h3>
+<p>Finds the community around one or a few seed nodes, without partitioning the whole graph.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">local_community</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Starting from the seed nodes, the method grows outwards and stops where the group is best separated from the rest of the network. Only the neighbourhood is explored, so it answers "who is in this account's community?" in moments even on a huge graph. PageRank-Nibble spreads a random walk from the seeds and cuts where conductance is lowest; LFM adds neighbours while the group becomes more cohesive; GCE grows from the seeds' cliques.</p>
+<p><strong>When to use.</strong> Following one account, paper or topic: "show me the community around @x".</p>
+<p><strong>When not to use.</strong> To colour the whole graph by community, use modularity or Infomap. Results depend on the seeds; try more than one.</p>
+<p><strong>Cost.</strong> Depends on the community's size, not the graph's: usually under a second.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>seeds</code></td>
+<td>list</td>
+<td><code>[]</code></td>
+<td>The nodes to grow a community around: select them on the canvas and press Use selected, or type their ids.</td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td><code>'pagerank_nibble'</code> | <code>'lfm'</code> | <code>'gce'</code></td>
+<td><code>'pagerank_nibble'</code></td>
+<td><code>pagerank nibble</code>: a random walk from the seeds, cut at the best boundary (good default). <code>lfm</code>: grow while the group gets more cohesive. <code>gce</code>: grow from the seeds' cliques (dense groups).</td>
+</tr>
+<tr>
+<td><code>alpha</code></td>
+<td>float</td>
+<td><code>0.1</code></td>
+<td><code>pagerank nibble</code>: the walk's restart chance (higher keeps it closer to the seeds, so smaller communities). <code>lfm</code>: resolution (higher is smaller). <code>gce</code>: unused. (min 0.001, max 5) <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result columns</strong></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>In code</th>
+<th>In the app</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>local_community</code></td>
+<td><code>tg.stats.local_community.IN_COMMUNITY</code></td>
+<td>In the seeds' community</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Andersen%2C%20R.%2C%20Chung%2C%20F.%20%26%20Lang%2C%20K.%20%282006%29.%20Local%20graph%20partitioning%20using%20PageRank%20vectors.%20FOCS%202006.">Andersen, R., Chung, F. &amp; Lang, K. (2006). Local graph partitioning using PageRank vectors. FOCS 2006.</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Lancichinetti%2C%20A.%2C%20Fortunato%2C%20S.%20%26%20Kert%C3%A9sz%2C%20J.%20%282009%29.%20Detecting%20the%20overlapping%20and%20hierarchical%20community%20structure%20in%20complex%20networks.%20New%20Journal%20of%20Physics%2011.">Lancichinetti, A., Fortunato, S. &amp; Kertész, J. (2009). Detecting the overlapping and hierarchical community structure in complex networks. New Journal of Physics 11.</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Lee%2C%20C.%2C%20Reid%2C%20F.%2C%20McDaid%2C%20A.%20%26%20Hurley%2C%20N.%20%282010%29.%20Detecting%20highly%20overlapping%20community%20structure%20by%20greedy%20clique%20expansion.%20SNA-KDD%20Workshop%202010.">Lee, C., Reid, F., McDaid, A. &amp; Hurley, N. (2010). Detecting highly overlapping community structure by greedy clique expansion. SNA-KDD Workshop 2010.</a></li>
+</ul>
+<h3 id="statistic-infomap">Infomap (flow communities)<a class="headerlink" href="#statistic-infomap" title="Permanent link">&para;</a></h3>
+<p>Finds groups where a random walker tends to stay: communities of flow.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">infomap</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Infomap imagines someone wandering the network along its edges and looks for the grouping that describes their path most briefly (the map equation). Groups that trap the walker for a long time get short codes, so the best description picks out regions that information, attention or traffic circulates inside. It doesn't suffer modularity's resolution limit in the same way. The walker moves along edges in both directions. Each node gets a community number (0 is the largest).</p>
+<p><strong>When to use.</strong> Flow-like networks (who retweets whom, citations, web links), or as a second opinion next to modularity: communities both methods agree on are the ones to trust.</p>
+<p><strong>When not to use.</strong> On dense, well-mixed graphs it can return one big community; modularity is then more informative. On sparse networks it finds many small communities; turn on stability runs to see which ones hold.</p>
+<p><strong>Cost.</strong> O(edges) per pass, a few passes and tuning rounds per trial; trials in parallel.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>weighted</code></td>
+<td>bool</td>
+<td><code>True</code></td>
+<td>Heavier edges carry more flow.</td>
+</tr>
+<tr>
+<td><code>trials</code></td>
+<td>int</td>
+<td><code>4</code></td>
+<td>Independent searches, run in parallel; the one that describes the flow most briefly wins. More can find slightly better groups on large, sparse networks. (min 1, max 100) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>Random seed (the node order affects the result). <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>stability_runs</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>Re-run with this many other seeds and compare (0: off). Reports how much the result changes (NMI, adjusted Rand) and writes a per-node stability column, so you can see whether a partition is fragile before reading meaning into it. Each run costs as much as the first; 5 to 10 is usually enough. (min 0, max 50) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>compare_with_random</code></td>
+<td>bool</td>
+<td><code>True</code></td>
+<td>Also groups random copies with the same degrees the same way, so the reading can tell real groups from ones chance alone gives. Adds seconds on large graphs. <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result columns</strong></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>In code</th>
+<th>In the app</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>infomap_class</code></td>
+<td><code>tg.stats.infomap.COMMUNITY</code></td>
+<td>Infomap community</td>
+<td>0 is largest.</td>
+</tr>
+<tr>
+<td><code>infomap_class_stability</code></td>
+<td><code>tg.stats.infomap.COMMUNITY_STABILITY</code></td>
+<td>Infomap stability</td>
+<td>0 to 1: how much of this node's community stays together across seeds. Only written when stability runs are on.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Rosvall%2C%20M.%20%26%20Bergstrom%2C%20C.%20T.%20%282008%29.%20Maps%20of%20random%20walks%20on%20complex%20networks%20reveal%20community%20structure.%20PNAS%20105%284%29.">Rosvall, M. &amp; Bergstrom, C. T. (2008). Maps of random walks on complex networks reveal community structure. PNAS 105(4).</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Rosvall%2C%20M.%20%26%20Bergstrom%2C%20C.%20T.%20%282011%29.%20Multilevel%20compression%20of%20random%20walks%20on%20networks%20reveals%20hierarchical%20organization%20in%20large%20integrated%20systems.%20PLoS%20ONE%206%284%29.">Rosvall, M. &amp; Bergstrom, C. T. (2011). Multilevel compression of random walks on networks reveals hierarchical organization in large integrated systems. PLoS ONE 6(4).</a></li>
+</ul>
+<h3 id="statistic-zi_pi">Keystone roles (Zi-Pi)<a class="headerlink" href="#statistic-zi_pi" title="Permanent link">&para;</a></h3>
+<p>Which nodes hold their community together, and which link communities.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">zi_pi</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Needs communities first (Modularity, for example). Zi is how many more links a node has inside its own community than its community's average, in standard deviations. Pi (participation) is how evenly its links spread over communities: 0 when they all stay in its own, near 1 when they spread over many. With the usual cut-offs (Zi 2.5, Pi 0.62) nodes are peripherals, connectors (high Pi), module hubs (high Zi) or network hubs (both); microbiologists call the last three keystone taxa.</p>
+<p><strong>When to use.</strong> Finding keystone taxa in a microbial co-occurrence network, or hubs and brokers in any network with communities.</p>
+<p><strong>When not to use.</strong> Roles depend on the communities: run the community method first, and on co-occurrence networks keep only positive links for it, as most papers do. Small communities give unstable Zi. A keystone role is a hypothesis to test, not proof that a taxon matters to the community.</p>
+<p><strong>Cost.</strong> O(edges): instant even on large graphs.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>attribute</code></td>
+<td>str or <code>None</code></td>
+<td><code>None</code></td>
+<td>Which community each node is in. Auto: the communities from Modularity, Infomap or Label propagation, whichever ran.</td>
+</tr>
+<tr>
+<td><code>zi_cutoff</code></td>
+<td>float</td>
+<td><code>2.5</code></td>
+<td>Nodes above this many standard deviations are hubs. 2.5 is the usual choice (Guimerà &amp; Amaral; Olesen et al.); lower it to find hubs in small communities. (min 0, max 10)</td>
+</tr>
+<tr>
+<td><code>pi_cutoff</code></td>
+<td>float</td>
+<td><code>0.62</code></td>
+<td>Nodes above this participation are connectors. 0.62 is the usual choice (Olesen et al.). (min 0, max 1)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result columns</strong></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>In code</th>
+<th>In the app</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>within_module_degree</code></td>
+<td><code>tg.stats.zi_pi.WITHIN_MODULE_DEGREE</code></td>
+<td>Within-module degree (Zi)</td>
+<td>How many standard deviations more links this node has inside its own community than the community's average.</td>
+</tr>
+<tr>
+<td><code>participation</code></td>
+<td><code>tg.stats.zi_pi.PARTICIPATION</code></td>
+<td>Participation (Pi)</td>
+<td>0: all its links stay in its own community; near 1: they spread evenly over many communities.</td>
+</tr>
+<tr>
+<td><code>keystone_role</code></td>
+<td><code>tg.stats.zi_pi.KEYSTONE_ROLE</code></td>
+<td>Keystone role</td>
+<td>Peripheral, connector (high Pi), module hub (high Zi) or network hub (both).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Guimer%C3%A0%2C%20R.%20%26%20Amaral%2C%20L.%20A.%20N.%20%282005%29.%20Functional%20cartography%20of%20complex%20metabolic%20networks.%20Nature%20433.">Guimerà, R. &amp; Amaral, L. A. N. (2005). Functional cartography of complex metabolic networks. Nature 433.</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Olesen%2C%20J.%20M.%2C%20Bascompte%2C%20J.%2C%20Dupont%2C%20Y.%20L.%20%26%20Jordano%2C%20P.%20%282007%29.%20The%20modularity%20of%20pollination%20networks.%20PNAS%20104%2850%29.">Olesen, J. M., Bascompte, J., Dupont, Y. L. &amp; Jordano, P. (2007). The modularity of pollination networks. PNAS 104(50).</a></li>
+</ul>
+<h3 id="statistic-label_propagation">Label propagation<a class="headerlink" href="#statistic-label_propagation" title="Permanent link">&para;</a></h3>
+<p>Very fast communities: each node adopts the label most common among its neighbours.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">label_propagation</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Every node starts with its own label. Repeatedly, each node takes the label carried by most of its neighbours (by edge weight, ties broken at random), until every node agrees with its neighbourhood. Dense groups end up sharing a label. Tangle uses the fast, queue-based version (FLPA), which only revisits nodes whose neighbours changed. It optimises nothing in particular, so results are rougher and vary more between runs than modularity's, but it is extremely fast. Edge direction is ignored.</p>
+<p><strong>When to use.</strong> A quick first look at communities on very large graphs.</p>
+<p><strong>When not to use.</strong> When quality matters, use modularity (Leiden). Label propagation can let one label flood the whole graph.</p>
+<p><strong>Cost.</strong> O(edges) per round, a few rounds: a few seconds for 1M nodes.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>weighted</code></td>
+<td>bool</td>
+<td><code>True</code></td>
+<td>Heavier edges count more.</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>Random seed (the update order affects the result). <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>stability_runs</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>Re-run with this many other seeds and compare (0: off). Reports how much the result changes (NMI, adjusted Rand) and writes a per-node stability column, so you can see whether a partition is fragile before reading meaning into it. Each run costs as much as the first; 5 to 10 is usually enough. (min 0, max 50) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>compare_with_random</code></td>
+<td>bool</td>
+<td><code>True</code></td>
+<td>Also groups random copies with the same degrees the same way, so the reading can tell real groups from ones chance alone gives. Adds seconds on large graphs. <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result columns</strong></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>In code</th>
+<th>In the app</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lpa_community</code></td>
+<td><code>tg.stats.label_propagation.COMMUNITY</code></td>
+<td>Label-propagation community</td>
+<td>0 is largest.</td>
+</tr>
+<tr>
+<td><code>lpa_community_stability</code></td>
+<td><code>tg.stats.label_propagation.COMMUNITY_STABILITY</code></td>
+<td>Label-propagation stability</td>
+<td>0 to 1: how much of this node's community stays together across seeds. Only written when stability runs are on.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Raghavan%2C%20U.%20N.%2C%20Albert%2C%20R.%20%26%20Kumara%2C%20S.%20%282007%29.%20Near%20linear%20time%20algorithm%20to%20detect%20community%20structures%20in%20large-scale%20networks.%20Physical%20Review%20E%2076.">Raghavan, U. N., Albert, R. &amp; Kumara, S. (2007). Near linear time algorithm to detect community structures in large-scale networks. Physical Review E 76.</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Traag%2C%20V.%20A.%20%26%20%C5%A0ubelj%2C%20L.%20%282023%29.%20Large%20network%20community%20detection%20by%20fast%20label%20propagation.%20Scientific%20Reports%2013.">Traag, V. A. &amp; Šubelj, L. (2023). Large network community detection by fast label propagation. Scientific Reports 13.</a></li>
+</ul>
+<h3 id="statistic-modularity">Modularity (communities)<a class="headerlink" href="#statistic-modularity" title="Permanent link">&para;</a></h3>
+<p>Finds groups of nodes more densely connected inside than to the rest.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">modularity</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Modularity Q compares the edges inside groups with what you'd expect if edges were wired at random (keeping each node's degree). The algorithm moves nodes between groups to raise Q, then merges groups and repeats. Each node gets a community number (0 is the largest). Q above about 0.3 suggests real community structure. Leiden (the default) improves on Louvain by guaranteeing that every community is internally connected. Edge direction is ignored.</p>
+<p><strong>When to use.</strong> Colouring a network by its natural groups: friend circles, research fields, topic clusters. Run it, then colour by its Community column.</p>
+<p><strong>When not to use.</strong> Modularity has a resolution limit: on big graphs it merges small genuine groups. Raise the resolution to find smaller communities, lower it for fewer, larger ones. Results vary a little between runs (change the seed to see how stable they are); trust communities that persist.</p>
+<p><strong>Cost.</strong> O(edges) per pass, a few passes: seconds for 1M nodes.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>algorithm</code></td>
+<td><code>'auto'</code> | <code>'leiden'</code> | <code>'leiden_parallel'</code> | <code>'louvain'</code> | <code>'louvain_parallel'</code></td>
+<td><code>'auto'</code></td>
+<td><code>auto</code>: <code>leiden</code> up to 5 million edges, <code>leiden parallel</code> above that, where one-threaded Leiden takes minutes (it says so when it switches). <code>leiden</code>: best quality, communities always internally connected (graspologic-native). <code>leiden parallel</code>: the same method, multi-threaded (NetworKit ParallelLeiden); fastest Leiden on huge graphs, but results can change between runs even with the same seed. <code>louvain</code>: the classic method (NetworKit PLM on one thread, so a seed always gives the same result). <code>louvain parallel</code>: multi-threaded Louvain (NetworKit PLM), with the same caveat.</td>
+</tr>
+<tr>
+<td><code>resolution</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>Above 1 finds more, smaller communities; below 1 fewer, larger ones. 1 is standard modularity. (min 0.01, max 100)</td>
+</tr>
+<tr>
+<td><code>weighted</code></td>
+<td>bool</td>
+<td><code>True</code></td>
+<td>Heavier edges pull their ends into the same group.</td>
+</tr>
+<tr>
+<td><code>passes</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>Leiden only: how many rounds of moving and refining. 0 (auto): 2 when nodes have 8 or more connections on average, where 2 is as good as running to convergence; 5 on sparser networks, where more rounds still find better groups. (min 0, max 100) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>Random seed (the node order affects the result). <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>stability_runs</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>Re-run with this many other seeds and compare (0: off). Reports how much the result changes (NMI, adjusted Rand) and writes a per-node stability column, so you can see whether a partition is fragile before reading meaning into it. Each run costs as much as the first; 5 to 10 is usually enough. (min 0, max 50) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>compare_with_random</code></td>
+<td>bool</td>
+<td><code>True</code></td>
+<td>Also groups random copies with the same degrees the same way, so the reading can tell real groups from ones chance alone gives. Adds seconds on large graphs. <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result columns</strong></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>In code</th>
+<th>In the app</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>modularity_class</code></td>
+<td><code>tg.stats.modularity.COMMUNITY</code></td>
+<td>Community</td>
+<td>Community number; 0 is largest.</td>
+</tr>
+<tr>
+<td><code>modularity_class_stability</code></td>
+<td><code>tg.stats.modularity.COMMUNITY_STABILITY</code></td>
+<td>Community stability</td>
+<td>0 to 1: how much of this node's community stays together when re-run with other seeds. Only written when stability runs are on.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Newman%2C%20M.%20E.%20J.%20%26%20Girvan%2C%20M.%20%282004%29.%20Finding%20and%20evaluating%20community%20structure%20in%20networks.%20Physical%20Review%20E%2069.">Newman, M. E. J. &amp; Girvan, M. (2004). Finding and evaluating community structure in networks. Physical Review E 69.</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Blondel%2C%20V.%20D.%2C%20Guillaume%2C%20J.-L.%2C%20Lambiotte%2C%20R.%20%26%20Lefebvre%2C%20E.%20%282008%29.%20Fast%20unfolding%20of%20communities%20in%20large%20networks.%20Journal%20of%20Statistical%20Mechanics%20P10008.">Blondel, V. D., Guillaume, J.-L., Lambiotte, R. &amp; Lefebvre, E. (2008). Fast unfolding of communities in large networks. Journal of Statistical Mechanics P10008.</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Traag%2C%20V.%20A.%2C%20Waltman%2C%20L.%20%26%20van%20Eck%2C%20N.%20J.%20%282019%29.%20From%20Louvain%20to%20Leiden%3A%20guaranteeing%20well-connected%20communities.%20Scientific%20Reports%209.">Traag, V. A., Waltman, L. &amp; van Eck, N. J. (2019). From Louvain to Leiden: guaranteeing well-connected communities. Scientific Reports 9.</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Staudt%2C%20C.%20L.%20%26%20Meyerhenke%2C%20H.%20%282016%29.%20Engineering%20parallel%20algorithms%20for%20community%20detection%20in%20massive%20networks.%20IEEE%20Transactions%20on%20Parallel%20and%20Distributed%20Systems%2027%281%29.">Staudt, C. L. &amp; Meyerhenke, H. (2016). Engineering parallel algorithms for community detection in massive networks. IEEE Transactions on Parallel and Distributed Systems 27(1).</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Fortunato%2C%20S.%20%26%20Barth%C3%A9lemy%2C%20M.%20%282007%29.%20Resolution%20limit%20in%20community%20detection.%20PNAS%20104%281%29.">Fortunato, S. &amp; Barthélemy, M. (2007). Resolution limit in community detection. PNAS 104(1).</a></li>
+</ul>
+<h3 id="statistic-overlapping_communities">Overlapping communities (LFM)<a class="headerlink" href="#statistic-overlapping_communities" title="Permanent link">&para;</a></h3>
+<p>Communities that may share members: a node can belong to several.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">overlapping_communities</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>LFM grows a community around a random seed node, adding the neighbours that make it more cohesive (more edges inside than leading out), then starts again from a node no community has reached yet, until every node is covered. Communities may overlap, so people who bridge two circles belong to both. Each node gets its main community (the largest it belongs to), how many communities it is in, and the full list.</p>
+<p><strong>When to use.</strong> Social networks where people belong to several circles (family, work, a club), or to find the bridge accounts that sit in more than one group.</p>
+<p><strong>When not to use.</strong> When you need one community per node for colouring, modularity or Infomap give cleaner partitions. Slower than modularity on big, dense graphs.</p>
+<p><strong>Cost.</strong> Roughly O(edges × average community size): seconds for 100k nodes.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alpha</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>Higher finds smaller, tighter communities; lower fewer, larger ones. 1 is the usual choice. (min 0.1, max 5)</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>Random seed (which seed nodes are picked). <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result columns</strong></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>In code</th>
+<th>In the app</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lfm_community</code></td>
+<td><code>tg.stats.overlapping_communities.MAIN_COMMUNITY</code></td>
+<td>Main overlapping community</td>
+<td>The largest community the node belongs to; 0 is the largest overall.</td>
+</tr>
+<tr>
+<td><code>lfm_memberships</code></td>
+<td><code>tg.stats.overlapping_communities.MEMBERSHIPS</code></td>
+<td>Communities the node is in</td>
+<td></td>
+</tr>
+<tr>
+<td><code>lfm_communities</code></td>
+<td><code>tg.stats.overlapping_communities.ALL_COMMUNITIES</code></td>
+<td>All communities of the node</td>
+<td>Comma-separated community numbers, largest first.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Lancichinetti%2C%20A.%2C%20Fortunato%2C%20S.%20%26%20Kert%C3%A9sz%2C%20J.%20%282009%29.%20Detecting%20the%20overlapping%20and%20hierarchical%20community%20structure%20in%20complex%20networks.%20New%20Journal%20of%20Physics%2011.">Lancichinetti, A., Fortunato, S. &amp; Kertész, J. (2009). Detecting the overlapping and hierarchical community structure in complex networks. New Journal of Physics 11.</a></li>
+</ul>
+<h3 id="statistic-polarisation">Polarisation (EI index, RWC)<a class="headerlink" href="#statistic-polarisation" title="Permanent link">&para;</a></h3>
+<p>How divided are the groups? The EI index and random-walk controversy.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">polarisation</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Given a grouping of the nodes (communities, or an attribute such as party or stance), the EI index compares edges between groups (E) with edges inside them (I): (E − I) / (E + I), from −1 (every edge stays inside its group) to 1 (every edge crosses). It is reported for the whole graph, per group and per node. Random-walk controversy (RWC) looks at two sides X and Y: a walk starting on one side, stopped at the first well-known account (top-degree node) it reaches, tends to stay on its own side if the network is polarised. RWC = P(XX)·P(YY) − P(XY)·P(YX), near 1 for an echo chamber and near 0 when the sides mix.</p>
+<p><strong>When to use.</strong> Measuring echo chambers in retweet or follow networks, e.g. between two communities found by modularity or two hashtags' audiences.</p>
+<p><strong>When not to use.</strong> The EI index depends on group sizes (big groups have more inside edges by chance). RWC needs exactly two sides; with more groups, pick the two to compare.</p>
+<p><strong>Cost.</strong> EI: O(edges). RWC: a few dozen passes over the edges: seconds for 1M nodes.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>attribute</code></td>
+<td>str or <code>None</code></td>
+<td><code>None</code></td>
+<td>Which group each node is in: communities, or a column of your data such as party or stance. Auto: the communities from a method such as Modularity.</td>
+</tr>
+<tr>
+<td><code>side_a</code></td>
+<td>str or <code>None</code></td>
+<td><code>None</code></td>
+<td>RWC: the group on one side. Auto: the largest group.</td>
+</tr>
+<tr>
+<td><code>side_b</code></td>
+<td>str or <code>None</code></td>
+<td><code>None</code></td>
+<td>RWC: the group on the other side. Auto: the second largest group.</td>
+</tr>
+<tr>
+<td><code>top</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>RWC: walks stop at this many highest-degree nodes on each side. 0 (auto): 10, as Garimella et al. use, or a tenth of the side if that's fewer. (min 0, max 10000) <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result columns</strong></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>In code</th>
+<th>In the app</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ei_index</code></td>
+<td><code>tg.stats.polarisation.EI_INDEX</code></td>
+<td>EI index</td>
+<td>−1: all this node's edges stay in its group; 1: all cross to other groups.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Krackhardt%2C%20D.%20%26%20Stern%2C%20R.%20N.%20%281988%29.%20Informal%20networks%20and%20organizational%20crises%3A%20an%20experimental%20simulation.%20Social%20Psychology%20Quarterly%2051%282%29.">Krackhardt, D. &amp; Stern, R. N. (1988). Informal networks and organizational crises: an experimental simulation. Social Psychology Quarterly 51(2).</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Garimella%2C%20K.%2C%20De%20Francisci%20Morales%2C%20G.%2C%20Gionis%2C%20A.%20%26%20Mathioudakis%2C%20M.%20%282018%29.%20Quantifying%20controversy%20on%20social%20media.%20ACM%20Transactions%20on%20Social%20Computing%201%281%29.">Garimella, K., De Francisci Morales, G., Gionis, A. &amp; Mathioudakis, M. (2018). Quantifying controversy on social media. ACM Transactions on Social Computing 1(1).</a></li>
+</ul>
+<h2 id="distance">Distance<a class="headerlink" href="#distance" title="Permanent link">&para;</a></h2>
+<h3 id="statistic-diameter">Diameter &amp; path lengths<a class="headerlink" href="#statistic-diameter" title="Permanent link">&para;</a></h3>
+<p>The longest shortest path, the radius, and the average path length.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">diameter</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>The diameter is the largest number of hops between any two connected nodes, the radius the smallest eccentricity, and the average path length the mean number of hops over all connected pairs. Together they show how 'small' the world is: most social networks have average paths of 4-7 hops even with millions of nodes. The distribution of path lengths is shown as a chart. Unreachable pairs are left out.</p>
+<p><strong>When to use.</strong> Describing a network's overall shape: is it compact (small world) or stretched out (a road network, a chain)?</p>
+<p><strong>When not to use.</strong> Diameter hinges on a single longest path, so a long tail can dominate it; the average path length is the steadier summary.</p>
+<p><strong>Cost.</strong> Exact: O(nodes × edges), minutes for 100k nodes and days for 1M. Approximate: O(samples × edges), seconds; the diameter comes from 'double sweeps' (search again from the farthest node found), which is usually exact on real networks.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mode</code></td>
+<td><code>'auto'</code> | <code>'exact'</code> | <code>'approximate'</code></td>
+<td><code>'auto'</code></td>
+<td><code>exact</code> searches from every node: precise, but slow on big graphs (it grows with nodes × edges). <code>approximate</code> searches from a random sample of nodes and estimates the rest: seconds instead of hours, with a small error. <code>auto</code> picks <code>exact</code> when it would take under 20 s.</td>
+</tr>
+<tr>
+<td><code>samples</code></td>
+<td>int</td>
+<td><code>1000</code></td>
+<td>Source nodes searched when <code>Accuracy</code> is <code>approximate</code>. Error shrinks with the square root of this: 4× the sample size halves it (and takes 4× longer). (min 10, max 1e+06) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>Random seed for choosing sample nodes. <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Magnien%2C%20C.%2C%20Latapy%2C%20M.%20%26%20Habib%2C%20M.%20%282009%29.%20Fast%20computation%20of%20empirically%20tight%20bounds%20for%20the%20diameter%20of%20massive%20graphs.%20ACM%20Journal%20of%20Experimental%20Algorithmics%2013.">Magnien, C., Latapy, M. &amp; Habib, M. (2009). Fast computation of empirically tight bounds for the diameter of massive graphs. ACM Journal of Experimental Algorithmics 13.</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Watts%2C%20D.%20J.%20%26%20Strogatz%2C%20S.%20H.%20%281998%29.%20Collective%20dynamics%20of%20%27small-world%27%20networks.%20Nature%20393.">Watts, D. J. &amp; Strogatz, S. H. (1998). Collective dynamics of 'small-world' networks. Nature 393.</a></li>
+</ul>
+<h3 id="statistic-eccentricity">Eccentricity<a class="headerlink" href="#statistic-eccentricity" title="Permanent link">&para;</a></h3>
+<p>How far the most distant reachable node is from each node.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">eccentricity</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>A node's eccentricity is the largest number of hops from it to any node it can reach. Central nodes have low eccentricity; the graph's radius is the lowest and its diameter the highest. In approximate mode values are lower bounds (the farthest <em>sampled</em> node), so they may be slightly too small.</p>
+<p><strong>When to use.</strong> Finding the centre and the periphery of a road, power or communication network.</p>
+<p><strong>When not to use.</strong> Eccentricity depends on a single farthest node, so one long tail changes many values. Closeness is a steadier measure of centrality.</p>
+<p><strong>Cost.</strong> Exact: O(nodes × edges), minutes for 100k nodes and days for 1M. Approximate: O(samples × edges), seconds.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mode</code></td>
+<td><code>'auto'</code> | <code>'exact'</code> | <code>'approximate'</code></td>
+<td><code>'auto'</code></td>
+<td><code>exact</code> searches from every node: precise, but slow on big graphs (it grows with nodes × edges). <code>approximate</code> searches from a random sample of nodes and estimates the rest: seconds instead of hours, with a small error. <code>auto</code> picks <code>exact</code> when it would take under 20 s.</td>
+</tr>
+<tr>
+<td><code>samples</code></td>
+<td>int</td>
+<td><code>1000</code></td>
+<td>Source nodes searched when <code>Accuracy</code> is <code>approximate</code>. Error shrinks with the square root of this: 4× the sample size halves it (and takes 4× longer). (min 10, max 1e+06) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>Random seed for choosing sample nodes. <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result columns</strong></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>In code</th>
+<th>In the app</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>eccentricity</code></td>
+<td><code>tg.stats.eccentricity.ECCENTRICITY</code></td>
+<td>Eccentricity</td>
+<td>Hops to the farthest node.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Hage%2C%20P.%20%26%20Harary%2C%20F.%20%281995%29.%20Eccentricity%20and%20centrality%20in%20networks.%20Social%20Networks%2017%281%29.">Hage, P. &amp; Harary, F. (1995). Eccentricity and centrality in networks. Social Networks 17(1).</a></li>
+</ul>
+<h2 id="structure">Structure<a class="headerlink" href="#structure" title="Permanent link">&para;</a></h2>
+<h3 id="statistic-assortativity">Assortativity<a class="headerlink" href="#statistic-assortativity" title="Permanent link">&para;</a></h3>
+<p>Do nodes link to similar nodes (by degree or by an attribute)?</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">assortativity</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Assortativity r is a correlation between the two ends of each edge, from −1 to 1. By degree: r &gt; 0 means hubs link to hubs (typical of social networks), r &lt; 0 that hubs link to low-degree nodes (typical of technological and biological networks). By a categorical attribute it measures homophily: r = 1 if edges only join nodes with the same value. By a numeric attribute it is the Pearson correlation of the values at each edge's ends. For directed graphs, degree assortativity correlates the source's out-degree with the target's in-degree. Parallel edges count once and self-loops are left out (degree here is the number of distinct neighbours), and nodes without a value are left out.</p>
+<p><strong>When to use.</strong> Testing for homophily (do people befriend their own department?) or describing how hubs connect.</p>
+<p><strong>When not to use.</strong> One number for the whole graph can hide groups that mix very differently; check a partition's inter- and intra-group edges too.</p>
+<p><strong>Cost.</strong> O(edges): instant.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>attribute</code></td>
+<td>str or <code>None</code></td>
+<td><code>None</code></td>
+<td>The node attribute to compare across edges. Degree (the default) asks whether well-connected nodes link to each other. Text attributes are treated as categories; numbers as values.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Newman%2C%20M.%20E.%20J.%20%282002%29.%20Assortative%20mixing%20in%20networks.%20Physical%20Review%20Letters%2089.">Newman, M. E. J. (2002). Assortative mixing in networks. Physical Review Letters 89.</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Newman%2C%20M.%20E.%20J.%20%282003%29.%20Mixing%20patterns%20in%20networks.%20Physical%20Review%20E%2067.">Newman, M. E. J. (2003). Mixing patterns in networks. Physical Review E 67.</a></li>
+</ul>
+<h3 id="statistic-bridges">Bridges &amp; articulation points<a class="headerlink" href="#statistic-bridges" title="Permanent link">&para;</a></h3>
+<p>Edges and nodes whose removal would split the network.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">bridges</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>A bridge is an edge that is the only connection between two parts of the graph; an articulation point (cut vertex) is a node whose removal disconnects its component. Both are single points of failure. Edge direction is ignored, and parallel edges are never bridges (the other copy keeps the parts connected).</p>
+<p><strong>When to use.</strong> Spotting fragile links in infrastructure, supply chains or organisations: the one person connecting two teams, the one road into a town.</p>
+<p><strong>When not to use.</strong> In dense networks there may be none. For 'soft' brokers whose removal lengthens paths without cutting them, use betweenness centrality.</p>
+<p><strong>Cost.</strong> O(nodes + edges): seconds for 1M nodes.</p>
+<p><strong>Result columns</strong></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>In code</th>
+<th>In the app</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>articulation_point</code></td>
+<td><code>tg.stats.bridges.ARTICULATION_POINT</code></td>
+<td>Articulation point</td>
+<td>Removing this node would disconnect its component.</td>
+</tr>
+<tr>
+<td><code>bridge</code></td>
+<td><code>tg.stats.bridges.BRIDGE</code></td>
+<td>Bridge</td>
+<td>Edge column. Removing this edge would disconnect its component.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Hopcroft%2C%20J.%20%26%20Tarjan%2C%20R.%20%281973%29.%20Algorithm%20447%3A%20efficient%20algorithms%20for%20graph%20manipulation.%20Communications%20of%20the%20ACM%2016%286%29.">Hopcroft, J. &amp; Tarjan, R. (1973). Algorithm 447: efficient algorithms for graph manipulation. Communications of the ACM 16(6).</a></li>
+</ul>
+<h3 id="statistic-constraint">Brokerage (Burt's constraint)<a class="headerlink" href="#statistic-constraint" title="Permanent link">&para;</a></h3>
+<p>How much a node's contacts are tied to each other: low constraint marks brokers who bridge structural holes.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">constraint</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Burt's constraint adds up, over a node's contacts, how much of its time and energy goes to each contact directly and through mutual contacts. A node whose friends all know each other is highly constrained (close to 1 or above); a node whose contacts are otherwise unconnected spans structural holes and has low constraint. Such brokers see more diverse information and can play groups off against each other. Edge weights count as tie strength.</p>
+<p><strong>When to use.</strong> Finding brokers and gatekeepers: who connects otherwise separate circles? Pair it with betweenness, which looks at the whole graph rather than the neighbourhood.</p>
+<p><strong>When not to use.</strong> Nodes with one contact are maximally constrained by definition; filter out leaves first if they crowd the bottom of the ranking.</p>
+<p><strong>Cost.</strong> O(sum of degree²): seconds for 100k nodes, slow around big hubs.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>weighted</code></td>
+<td>bool</td>
+<td><code>True</code></td>
+<td>Stronger ties constrain more.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result columns</strong></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>In code</th>
+<th>In the app</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>constraint</code></td>
+<td><code>tg.stats.constraint.CONSTRAINT</code></td>
+<td>Constraint</td>
+<td>0 to about 1; lower means the node bridges contacts who aren't connected.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Burt%2C%20R.%20S.%20%281992%29.%20Structural%20Holes%3A%20The%20Social%20Structure%20of%20Competition.%20Harvard%20University%20Press.">Burt, R. S. (1992). Structural Holes: The Social Structure of Competition. Harvard University Press.</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Burt%2C%20R.%20S.%20%282004%29.%20Structural%20holes%20and%20good%20ideas.%20American%20Journal%20of%20Sociology%20110%282%29.">Burt, R. S. (2004). Structural holes and good ideas. American Journal of Sociology 110(2).</a></li>
+</ul>
+<h3 id="statistic-clustering">Clustering coefficient<a class="headerlink" href="#statistic-clustering" title="Permanent link">&para;</a></h3>
+<p>How often a node's neighbours are also connected to each other.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">clustering</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>A node's local clustering coefficient is the fraction of pairs of its neighbours that are themselves linked, i.e. how many of the triangles it could be in actually exist. 1 means its neighbourhood is a clique; 0 means none of its neighbours know each other. The average clustering coefficient summarises the whole graph, and global clustering (transitivity) is the share of all connected triples that close into triangles. Edge direction and weights are ignored.</p>
+<p><strong>When to use.</strong> To measure cliquishness: social networks have high clustering (friends of friends are friends), random graphs low. Nodes with low clustering but high degree are bridging between groups that don't otherwise talk.</p>
+<p><strong>When not to use.</strong> Nodes with fewer than two neighbours get 0, which drags the average down in sparse graphs; global clustering is less sensitive to that.</p>
+<p><strong>Cost.</strong> O(edges × typical degree): seconds for 1M nodes, longer when there are huge hubs. 'Average only' samples instead and is near-instant.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>average_only</code></td>
+<td>bool</td>
+<td><code>False</code></td>
+<td>Skip per-node values and estimate the average clustering coefficient by sampling nodes. Much faster on huge graphs; accurate to about ±0.01 with the default <code>Samples</code>.</td>
+</tr>
+<tr>
+<td><code>samples</code></td>
+<td>int</td>
+<td><code>20000</code></td>
+<td>Nodes sampled when estimating the average. More samples, smaller error. (min 100, max 1e+07) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>Random seed for sampling. <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result columns</strong></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>In code</th>
+<th>In the app</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>clustering</code></td>
+<td><code>tg.stats.clustering.CLUSTERING</code></td>
+<td>Clustering</td>
+<td>Share of neighbour pairs that are linked.</td>
+</tr>
+<tr>
+<td><code>triangles</code></td>
+<td><code>tg.stats.clustering.TRIANGLES</code></td>
+<td>Triangles</td>
+<td>Triangles the node is part of.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Watts%2C%20D.%20J.%20%26%20Strogatz%2C%20S.%20H.%20%281998%29.%20Collective%20dynamics%20of%20%27small-world%27%20networks.%20Nature%20393.">Watts, D. J. &amp; Strogatz, S. H. (1998). Collective dynamics of 'small-world' networks. Nature 393.</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Schank%2C%20T.%20%26%20Wagner%2C%20D.%20%282005%29.%20Approximating%20clustering%20coefficient%20and%20transitivity.%20Journal%20of%20Graph%20Algorithms%20and%20Applications%209%282%29.">Schank, T. &amp; Wagner, D. (2005). Approximating clustering coefficient and transitivity. Journal of Graph Algorithms and Applications 9(2).</a></li>
+</ul>
+<h3 id="statistic-components">Connected components<a class="headerlink" href="#statistic-components" title="Permanent link">&para;</a></h3>
+<p>Splits the graph into separate pieces that have no edges between them.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">components</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Two nodes are in the same component if you can walk from one to the other. Components are numbered by size: 0 is the largest (the 'giant component'). In directed graphs, weak components ignore edge direction, and strong components require a directed path both ways (A reaches B and B reaches A).</p>
+<p><strong>When to use.</strong> Before running distance-based measures (closeness, diameter), which behave differently on disconnected graphs. Filter to component 0 to focus on the main network and drop small islands.</p>
+<p><strong>When not to use.</strong> Components only say whether nodes are connected, not how strongly. For tightly knit groups within a connected graph use modularity (community detection).</p>
+<p><strong>Cost.</strong> O(nodes + edges): about a second for 1M nodes.</p>
+<p><strong>Result columns</strong></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>In code</th>
+<th>In the app</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>component</code></td>
+<td><code>tg.stats.components.COMPONENT</code></td>
+<td>Component</td>
+<td>Component number; 0 is the largest.</td>
+</tr>
+<tr>
+<td><code>strong_component</code></td>
+<td><code>tg.stats.components.STRONG_COMPONENT</code></td>
+<td>Strong component</td>
+<td>Strongly connected component number; 0 is the largest. Directed graphs only.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Tarjan%2C%20R.%20%281972%29.%20Depth-first%20search%20and%20linear%20graph%20algorithms.%20SIAM%20Journal%20on%20Computing%201%282%29.">Tarjan, R. (1972). Depth-first search and linear graph algorithms. SIAM Journal on Computing 1(2).</a></li>
+</ul>
+<h3 id="statistic-kcore">k-core<a class="headerlink" href="#statistic-kcore" title="Permanent link">&para;</a></h3>
+<p>How deep in the graph's dense core each node sits.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">kcore</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>The k-core is what remains after repeatedly removing every node with fewer than k neighbours. A node's core number is the largest k whose core still contains it. Peripheral nodes have low core numbers; the innermost, most interconnected group has the highest (the graph's 'degeneracy'). Edge direction is ignored.</p>
+<p><strong>When to use.</strong> To peel away the periphery of a hairball and reveal its dense centre (filter to core number ≥ k), or to find influential spreaders, who tend to sit in high cores.</p>
+<p><strong>When not to use.</strong> Core numbers are coarse: many nodes share each value. A single dense clique on the edge of the graph can have a high core number without being central.</p>
+<p><strong>Cost.</strong> O(edges): seconds for 1M nodes.</p>
+<p><strong>Result columns</strong></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>In code</th>
+<th>In the app</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kcore</code></td>
+<td><code>tg.stats.kcore.CORE_NUMBER</code></td>
+<td>Core number</td>
+<td>Largest k whose k-core has the node.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Seidman%2C%20S.%20B.%20%281983%29.%20Network%20structure%20and%20minimum%20degree.%20Social%20Networks%205%283%29.">Seidman, S. B. (1983). Network structure and minimum degree. Social Networks 5(3).</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Batagelj%2C%20V.%20%26%20Zaversnik%2C%20M.%20%282003%29.%20An%20O%28m%29%20algorithm%20for%20cores%20decomposition%20of%20networks.%20arXiv%3Acs%2F0310049.">Batagelj, V. &amp; Zaversnik, M. (2003). An O(m) algorithm for cores decomposition of networks. arXiv:cs/0310049.</a></li>
+</ul>
+<h3 id="statistic-motifs">Motifs<a class="headerlink" href="#statistic-motifs" title="Permanent link">&para;</a></h3>
+<p>Counts small patterns (triangles, stars, feed-forward loops) and compares them with random graphs of the same degrees.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">motifs</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>A motif is a small pattern of connections between three or four nodes. Counting each pattern and comparing with randomised copies of the graph (same degrees, edges shuffled) shows which patterns are over- or under-represented: z above 2 means far more than chance. Directed graphs use the 16 triad types (e.g. '030T', the feed-forward loop; '300', three mutual ties); undirected graphs count connected shapes of 3 or 4 nodes.</p>
+<p><strong>When to use.</strong> Characterising how a network is wired at the smallest scale: lots of closed triangles suggests cliques, lots of feed-forward loops suggests hierarchy, many mutual dyads suggests reciprocity.</p>
+<p><strong>When not to use.</strong> Size-4 motifs on large graphs: counting is slow, so a sample is used and the counts are estimates, rough ones when a few hubs hold most of the edges. Size 3 is always exact.</p>
+<p><strong>Cost.</strong> O(sum of degree²) for size 3; much more for size 4. Sampled above 100k edges.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>size</code></td>
+<td><code>3</code> | <code>4</code></td>
+<td><code>3</code></td>
+<td>Nodes per motif. 4 is undirected only, and slower.</td>
+</tr>
+<tr>
+<td><code>random_graphs</code></td>
+<td>int</td>
+<td><code>10</code></td>
+<td>Degree-preserving randomised copies to compare with (0: counts only). (min 0, max 100)</td>
+</tr>
+<tr>
+<td><code>sample</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>4-node motifs: share of the search to explore (1: everything). Below 1, counts are scaled-up estimates; large graphs sample automatically. Undirected 3-node counts are always exact. (min 0.01, max 1) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>Random seed for sampling and randomisation. <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Holland%2C%20P.%20W.%20%26%20Leinhardt%2C%20S.%20%281976%29.%20Local%20structure%20in%20social%20networks.%20Sociological%20Methodology%207.">Holland, P. W. &amp; Leinhardt, S. (1976). Local structure in social networks. Sociological Methodology 7.</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Batagelj%2C%20V.%20%26%20Mrvar%2C%20A.%20%282001%29.%20A%20subquadratic%20triad%20census%20algorithm%20for%20large%20sparse%20networks%20with%20small%20maximum%20degree.%20Social%20Networks%2023%283%29.">Batagelj, V. &amp; Mrvar, A. (2001). A subquadratic triad census algorithm for large sparse networks with small maximum degree. Social Networks 23(3).</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Milo%2C%20R.%2C%20Shen-Orr%2C%20S.%2C%20Itzkovitz%2C%20S.%2C%20Kashtan%2C%20N.%2C%20Chklovskii%2C%20D.%20%26%20Alon%2C%20U.%20%282002%29.%20Network%20motifs%3A%20simple%20building%20blocks%20of%20complex%20networks.%20Science%20298.">Milo, R., Shen-Orr, S., Itzkovitz, S., Kashtan, N., Chklovskii, D. &amp; Alon, U. (2002). Network motifs: simple building blocks of complex networks. Science 298.</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Wernicke%2C%20S.%20%282006%29.%20Efficient%20detection%20of%20network%20motifs.%20IEEE%2FACM%20Transactions%20on%20Computational%20Biology%20and%20Bioinformatics%203%284%29.">Wernicke, S. (2006). Efficient detection of network motifs. IEEE/ACM Transactions on Computational Biology and Bioinformatics 3(4).</a></li>
+</ul>
+<h3 id="statistic-rich_club">Rich club<a class="headerlink" href="#statistic-rich_club" title="Permanent link">&para;</a></h3>
+<p>Do the best-connected nodes link to each other more than chance predicts?</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">rich_club</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>For each degree k, the rich-club coefficient φ(k) is the density among nodes with degree above k: the share of possible edges between them that exist. Hubs naturally connect more, so φ is divided by the same coefficient on randomised copies of the graph (same degrees). A normalised value above 1 for high k means the elite form a club: the top accounts, papers or airports favour each other.</p>
+<p><strong>When to use.</strong> Asking whether influential accounts form a tight core (an elite that amplifies itself) or each sit at the centre of their own audience.</p>
+<p><strong>When not to use.</strong> Directed graphs are treated as undirected. Small graphs have few nodes at high degree, so the curve is noisy at the top.</p>
+<p><strong>Cost.</strong> O(edges) plus one randomisation per random graph: seconds for 1M nodes.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>random_graphs</code></td>
+<td>int</td>
+<td><code>5</code></td>
+<td>Degree-preserving randomised copies to normalise by (0: raw coefficient). (min 0, max 50)</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>Random seed for the randomisation. <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Zhou%2C%20S.%20%26%20Mondrag%C3%B3n%2C%20R.%20J.%20%282004%29.%20The%20rich-club%20phenomenon%20in%20the%20Internet%20topology.%20IEEE%20Communications%20Letters%208%283%29.">Zhou, S. &amp; Mondragón, R. J. (2004). The rich-club phenomenon in the Internet topology. IEEE Communications Letters 8(3).</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Colizza%2C%20V.%2C%20Flammini%2C%20A.%2C%20Serrano%2C%20M.%20%C3%81.%20%26%20Vespignani%2C%20A.%20%282006%29.%20Detecting%20rich-club%20ordering%20in%20complex%20networks.%20Nature%20Physics%202.">Colizza, V., Flammini, A., Serrano, M. Á. &amp; Vespignani, A. (2006). Detecting rich-club ordering in complex networks. Nature Physics 2.</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Operations">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Operations
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../layout/" class="md-footer__link md-footer__link--next" aria-label="Next: Layouts">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Layouts
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.9e76c64c.min.js"></script>
+      
+      
+    
+  </body>
+</html>
