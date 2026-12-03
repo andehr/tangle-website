@@ -1,0 +1,2957 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Python-first network analysis and layout for large graphs.">
+      
+      
+      
+      
+      
+      
+        <link rel="prev" href="../appearance/">
+      
+      
+        <link rel="next" href="../../api/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/tangle-icon.svg">
+      <meta name="generator" content="zensical-0.1.3">
+    
+    
+      
+        <title>Generators - Tangle 0.21.0 Python docs</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.e2cf241e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/tangle.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Tangle 0.21.0 Python docs" class="md-header__button md-logo" aria-label="Tangle 0.21.0 Python docs" data-md-component="logo">
+      
+  <img src="../../assets/tangle-icon.svg" alt="Tangle 0.21.0 Python docs">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Tangle 0.21.0 Python docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Generators
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Tangle 0.21.0 Python docs" class="md-nav__button md-logo" aria-label="Tangle 0.21.0 Python docs" data-md-component="logo">
+      
+  <img src="../../assets/tangle-icon.svg" alt="Tangle 0.21.0 Python docs">
+
+    </a>
+    Tangle 0.21.0 Python docs
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting started
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Install
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basic-examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Basic examples
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo-examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Demo examples
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notebooks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operations
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Operations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statistic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Layouts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Filters
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appearance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Appearance rules
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Generators
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Generators
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#communities" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Communities
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Communities">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#generator-conversation_groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Conversation groups with drive-by replies
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generator-lfr" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Planted communities (LFR benchmark)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generator-sbm" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Stochastic block model
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#heterogeneous" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Heterogeneous
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Heterogeneous">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#generator-academic" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Academic (authors, papers, venues)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generator-organisation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Organisation (people, teams, projects, skills)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generator-social_media" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Social media sample (timestamped)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#random" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Random
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Random">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#generator-hyperbolic" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Hyperbolic random graph
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generator-rmat" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        R-MAT (web-like)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generator-erdos_renyi" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Random (Erdős–Rényi)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generator-barabasi_albert" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scale-free (Barabási–Albert)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generator-watts_strogatz" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Small world (Watts–Strogatz)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spatial" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Spatial
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Spatial">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#generator-random_geometric" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Random geometric
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#structured" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Structured
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Structured">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#generator-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Balanced tree
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generator-grid" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Grid / torus
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generator-ring_of_cliques" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ring of cliques
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#temporal" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Temporal
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Temporal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#generator-evolving_communities" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Evolving communities (timestamped)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generator-growth" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Growing network (timestamped)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generator-school_contacts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        School day contacts (timestamped)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../api/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  API reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/tangle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/names/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.names
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/io/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.io
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.stats
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.layout
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/filters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.filters
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/appearance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.appearance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/recipes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.recipes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/coordination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.coordination
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/bibliometrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.bibliometrics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/temporal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.temporal
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/points/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.points
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.animation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/notebook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.notebook
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/publish/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.publish
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/generators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.generators
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/demos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.demos
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.backends
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.ops
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#communities" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Communities
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Communities">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#generator-conversation_groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Conversation groups with drive-by replies
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generator-lfr" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Planted communities (LFR benchmark)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generator-sbm" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Stochastic block model
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#heterogeneous" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Heterogeneous
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Heterogeneous">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#generator-academic" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Academic (authors, papers, venues)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generator-organisation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Organisation (people, teams, projects, skills)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generator-social_media" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Social media sample (timestamped)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#random" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Random
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Random">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#generator-hyperbolic" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Hyperbolic random graph
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generator-rmat" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        R-MAT (web-like)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generator-erdos_renyi" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Random (Erdős–Rényi)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generator-barabasi_albert" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scale-free (Barabási–Albert)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generator-watts_strogatz" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Small world (Watts–Strogatz)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spatial" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Spatial
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Spatial">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#generator-random_geometric" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Random geometric
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#structured" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Structured
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Structured">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#generator-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Balanced tree
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generator-grid" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Grid / torus
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generator-ring_of_cliques" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ring of cliques
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#temporal" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Temporal
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Temporal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#generator-evolving_communities" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Evolving communities (timestamped)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generator-growth" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Growing network (timestamped)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generator-school_contacts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        School day contacts (timestamped)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Getting started
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Operations
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="generators">Generators<a class="headerlink" href="#generators" title="Permanent link">&para;</a></h1>
+<p>Generators make synthetic graphs for demos, tests and benchmarks.</p>
+<h2 id="communities">Communities<a class="headerlink" href="#communities" title="Permanent link">&para;</a></h2>
+<h3 id="generator-conversation_groups">Conversation groups with drive-by replies<a class="headerlink" href="#generator-conversation_groups" title="Permanent link">&para;</a></h3>
+<p>Groups of accounts that reply among themselves, plus drive-by accounts that reply into several groups and are never answered.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">generators</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="s2">"conversation_groups"</span><span class="p">)</span>
+</code></pre></div>
+<p>Each member replies to members of its own group; each drive-by account replies to members of several different groups, and nobody replies to it. Edges point from the replier to the account it answered. Ignoring direction, the drive-by replies tie the groups together; following it, flow that enters a group stays there. Each member's group is stored in 'group' (empty for drive-by accounts), and 'type' says member or drive_by.</p>
+<p><strong>When to use.</strong> Seeing why <code>Follow edge direction</code> matters for Infomap: on this network it finds the groups and two-way walks or Modularity don't.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>groups</code></td>
+<td>int</td>
+<td><code>8</code></td>
+<td>Number of conversation groups. (min 1, max 1000)</td>
+</tr>
+<tr>
+<td><code>group_size</code></td>
+<td>int</td>
+<td><code>50</code></td>
+<td>Members in each group. (min 2, max 100000)</td>
+</tr>
+<tr>
+<td><code>replies_per_member</code></td>
+<td>int</td>
+<td><code>4</code></td>
+<td>Replies each member sends to members of its own group. (min 1, max 100)</td>
+</tr>
+<tr>
+<td><code>drive_by</code></td>
+<td>int</td>
+<td><code>1500</code></td>
+<td>Accounts that only reply into groups and are never answered. (min 0, max 1e+07)</td>
+</tr>
+<tr>
+<td><code>drive_by_groups</code></td>
+<td>int</td>
+<td><code>4</code></td>
+<td>Each drive-by account replies once to a member of this many different groups (at most <code>Groups</code>). (min 1, max 1000)</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>42</code></td>
+<td>Random seed. The same seed and parameters give the same graph. (min 0)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="generator-lfr">Planted communities (LFR benchmark)<a class="headerlink" href="#generator-lfr" title="Permanent link">&para;</a></h3>
+<p>Realistic graph with known communities: the standard test for community detection.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">generators</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="s2">"lfr"</span><span class="p">)</span>
+</code></pre></div>
+<p>Both node degrees and community sizes follow power laws, as in real networks. Each node keeps a chosen fraction (mixing μ) of its edges inside its own community. The true community of every node is stored in the 'community' attribute, so you can check how well Modularity or Leiden recovers it.</p>
+<p><strong>When to use.</strong> Judging community detection, and seeing how ForceAtlas2 separates groups as mixing increases.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n</code></td>
+<td>int</td>
+<td><code>10000</code></td>
+<td>Number of nodes. (min 50, max 1e+07)</td>
+</tr>
+<tr>
+<td><code>avg_degree</code></td>
+<td>float</td>
+<td><code>15.0</code></td>
+<td>Mean connections per node. (min 2)</td>
+</tr>
+<tr>
+<td><code>max_degree</code></td>
+<td>int</td>
+<td><code>50</code></td>
+<td>Largest allowed degree (size of the biggest hubs). (min 3)</td>
+</tr>
+<tr>
+<td><code>degree_exponent</code></td>
+<td>float</td>
+<td><code>2.5</code></td>
+<td>Power-law exponent of the degree distribution. (min 1.01, max 5) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>min_community</code></td>
+<td>int</td>
+<td><code>20</code></td>
+<td>Smallest community size. (min 2)</td>
+</tr>
+<tr>
+<td><code>max_community</code></td>
+<td>int</td>
+<td><code>200</code></td>
+<td>Largest community size. (min 3)</td>
+</tr>
+<tr>
+<td><code>community_exponent</code></td>
+<td>float</td>
+<td><code>1.5</code></td>
+<td>Power-law exponent of community sizes. (min 1.01, max 5) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>mixing</code></td>
+<td>float</td>
+<td><code>0.3</code></td>
+<td>Fraction of each node's edges that leave its community. 0 = isolated communities, 0.5 = as many edges outside as inside (hard to detect), above ~0.6 = barely any structure. (min 0, max 1)</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>42</code></td>
+<td>Random seed. The same seed and parameters give the same graph. (min 0)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Lancichinetti%2C%20A.%2C%20Fortunato%2C%20S.%20%26%20Radicchi%2C%20F.%20%282008%29.%20Benchmark%20graphs%20for%20testing%20community%20detection%20algorithms.%20Physical%20Review%20E%2078.">Lancichinetti, A., Fortunato, S. &amp; Radicchi, F. (2008). Benchmark graphs for testing community detection algorithms. Physical Review E 78.</a></li>
+</ul>
+<h3 id="generator-sbm">Stochastic block model<a class="headerlink" href="#generator-sbm" title="Permanent link">&para;</a></h3>
+<p>Nodes split into equal-sized blocks; edges are likelier inside a block than between blocks.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">generators</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="s2">"sbm"</span><span class="p">)</span>
+</code></pre></div>
+<p>A planted-partition stochastic block model: the cleanest possible community structure, with no hubs. Each node's true block is stored in the 'block' attribute. Compare with LFR, which adds realistic hubs and uneven sizes.</p>
+<p><strong>When to use.</strong> Seeing community detection succeed or fail as mixing rises, and testing partition colouring.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n</code></td>
+<td>int</td>
+<td><code>10000</code></td>
+<td>Number of nodes. (min 2, max 5e+07)</td>
+</tr>
+<tr>
+<td><code>blocks</code></td>
+<td>int</td>
+<td><code>10</code></td>
+<td>Number of communities (blocks). (min 1)</td>
+</tr>
+<tr>
+<td><code>avg_degree</code></td>
+<td>float</td>
+<td><code>10.0</code></td>
+<td>Mean connections per node. (min 0.1)</td>
+</tr>
+<tr>
+<td><code>mixing</code></td>
+<td>float</td>
+<td><code>0.2</code></td>
+<td>Fraction of each node's edges that leave its community. 0 = isolated communities, 0.5 = as many edges outside as inside (hard to detect), above ~0.6 = barely any structure. (min 0, max 1)</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>42</code></td>
+<td>Random seed. The same seed and parameters give the same graph. (min 0)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Holland%2C%20P.%20W.%2C%20Laskey%2C%20K.%20B.%20%26%20Leinhardt%2C%20S.%20%281983%29.%20Stochastic%20blockmodels%3A%20first%20steps.%20Social%20Networks%205%282%29.">Holland, P. W., Laskey, K. B. &amp; Leinhardt, S. (1983). Stochastic blockmodels: first steps. Social Networks 5(2).</a></li>
+</ul>
+<h2 id="heterogeneous">Heterogeneous<a class="headerlink" href="#heterogeneous" title="Permanent link">&para;</a></h2>
+<h3 id="generator-academic">Academic (authors, papers, venues)<a class="headerlink" href="#generator-academic" title="Permanent link">&para;</a></h3>
+<p>A synthetic research field: authors write papers, papers cite papers and appear in venues.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">generators</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="s2">"academic"</span><span class="p">)</span>
+</code></pre></div>
+<p>Three node types (author, paper, venue) and three edge types: wrote (author→paper, with author position), cites (paper→paper, only to earlier papers, with 'rich get richer' citation patterns) and published_in (paper→venue). Papers have a year and field. Projecting 'wrote' onto authors gives a co-authorship network; 'cites' alone is a classic directed citation graph.</p>
+<p><strong>When to use.</strong> Bipartite projections, directed statistics (PageRank, HITS) on citations, and comparing fields.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>authors</code></td>
+<td>int</td>
+<td><code>1000</code></td>
+<td>Number of authors. (min 2, max 500000)</td>
+</tr>
+<tr>
+<td><code>papers</code></td>
+<td>int</td>
+<td><code>3000</code></td>
+<td>Number of papers. (min 2, max 500000)</td>
+</tr>
+<tr>
+<td><code>venues</code></td>
+<td>int</td>
+<td><code>20</code></td>
+<td>Number of journals/conferences. (min 1, max 10000)</td>
+</tr>
+<tr>
+<td><code>references_per_paper</code></td>
+<td>float</td>
+<td><code>8.0</code></td>
+<td>Average number of earlier papers each paper cites. (min 0, max 100)</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>42</code></td>
+<td>Random seed. The same seed and parameters give the same graph. (min 0)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Price%2C%20D.%20de%20S.%20%281976%29.%20A%20general%20theory%20of%20bibliometric%20and%20other%20cumulative%20advantage%20processes.%20Journal%20of%20the%20American%20Society%20for%20Information%20Science%2027%285%29.">Price, D. de S. (1976). A general theory of bibliometric and other cumulative advantage processes. Journal of the American Society for Information Science 27(5).</a></li>
+</ul>
+<h3 id="generator-organisation">Organisation (people, teams, projects, skills)<a class="headerlink" href="#generator-organisation" title="Permanent link">&para;</a></h3>
+<p>A synthetic company: people in teams, working on projects, with skills.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">generators</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="s2">"organisation"</span><span class="p">)</span>
+</code></pre></div>
+<p>Four node types (person, team, project, skill) and five edge types: member_of, reports_to, works_on (weighted by hours per week), has_skill (weighted by proficiency 1-5) and knows. A manager and their report are often linked by both 'reports_to' and 'knows', so the graph has parallel edges of different types. Person attributes: name, role, seniority and avatar (a small generated picture, for trying node images; graphs over 20,000 people have none); projects have a budget.</p>
+<p><strong>When to use.</strong> Trying heterogeneous features: per-type styling and filters, choosing which edge types a statistic or layout uses, and projections like 'people who share a project'.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>people</code></td>
+<td>int</td>
+<td><code>500</code></td>
+<td>Number of people in the organisation. (min 4, max 500000)</td>
+</tr>
+<tr>
+<td><code>team_size</code></td>
+<td>int</td>
+<td><code>10</code></td>
+<td>Average people per team. (min 2, max 200)</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>42</code></td>
+<td>Random seed. The same seed and parameters give the same graph. (min 0)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="generator-social_media">Social media sample (timestamped)<a class="headerlink" href="#generator-social_media" title="Permanent link">&para;</a></h3>
+<p>Accounts posting, replying, sharing links and hashtags over a few weeks, with planted communities and coordinated groups.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">generators</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="s2">"social_media"</span><span class="p">)</span>
+</code></pre></div>
+<p>Four node types: account, post, url and hashtag. Edges: an account 'posted' a post; a post 'replies_to' another post; an account 'replied_to' another account (the reply network); a post 'links' a url and 'tags' a hashtag. 'Graph' picks a smaller network instead: the reply network, accounts and the links (or hashtags) they 'shared' (or 'used'), or reply threads between posts. Every post and edge has a 'time', and every node a 'first_seen' (the first post that made or mentioned it), so the timeline works. Accounts mostly reply within their planted 'community' and share that community's links and hashtags; replies pile onto posts that already have replies, so a few threads grow into big cascades. Small 'coordinated' groups post the same new link within minutes of each other, again and again.</p>
+<p><strong>When to use.</strong> Trying layouts and analyses for social media data: reply networks, account and link (or hashtag) maps, reply threads, timelines, and finding coordinated accounts. Node types make it a heterogeneous graph to filter and style by type.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>accounts</code></td>
+<td>int</td>
+<td><code>2000</code></td>
+<td>Number of accounts. Posts, links and hashtags grow with it. (min 50, max 1e+06)</td>
+</tr>
+<tr>
+<td><code>communities</code></td>
+<td>int</td>
+<td><code>6</code></td>
+<td>Planted communities that mostly talk among themselves. (min 1, max 100)</td>
+</tr>
+<tr>
+<td><code>posts_per_account</code></td>
+<td>float</td>
+<td><code>4.0</code></td>
+<td>Average posts each account writes, replies included. (min 0.5, max 50)</td>
+</tr>
+<tr>
+<td><code>reply_share</code></td>
+<td>float</td>
+<td><code>0.6</code></td>
+<td>Share of posts that reply to another post. More replies make bigger threads. (min 0, max 0.95)</td>
+</tr>
+<tr>
+<td><code>mixing</code></td>
+<td>float</td>
+<td><code>0.1</code></td>
+<td>Share of replies and links that cross into another community. (min 0, max 0.9)</td>
+</tr>
+<tr>
+<td><code>coordinated_groups</code></td>
+<td>int</td>
+<td><code>3</code></td>
+<td>Groups of accounts that post the same link within minutes, many times. Try finding them with Find coordinated accounts. (min 0, max 200)</td>
+</tr>
+<tr>
+<td><code>graph</code></td>
+<td><code>'everything'</code> | <code>'replies'</code> | <code>'links'</code> | <code>'hashtags'</code> | <code>'threads'</code> | <code>'co_shares'</code></td>
+<td><code>'everything'</code></td>
+<td>Which network: <code>replies</code> (who replied to whom), <code>links</code> or <code>hashtags</code> (accounts and what they shared), <code>threads</code> (posts and replies), <code>co shares</code> (accounts sharing links, to try backbones) or <code>everything</code>.</td>
+</tr>
+<tr>
+<td><code>days</code></td>
+<td>int</td>
+<td><code>21</code></td>
+<td>How many days the sample covers. (min 1, max 365)</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>42</code></td>
+<td>Random seed. The same seed and parameters give the same graph. (min 0)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="random">Random<a class="headerlink" href="#random" title="Permanent link">&para;</a></h2>
+<h3 id="generator-hyperbolic">Hyperbolic random graph<a class="headerlink" href="#generator-hyperbolic" title="Permanent link">&para;</a></h3>
+<p>Realistic large networks with hubs, clustering and hierarchy, generated very fast.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">generators</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="s2">"hyperbolic"</span><span class="p">)</span>
+</code></pre></div>
+<p>Nodes are scattered in hyperbolic space and linked when close. This naturally produces the features of real-world networks at once: a power-law degree distribution, high clustering and a hidden hierarchy. NetworKit's generator makes a million nodes in well under a second, so this is Tangle's main scale benchmark.</p>
+<p><strong>When to use.</strong> Stress-testing layouts, rendering and statistics at 1M+ nodes.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n</code></td>
+<td>int</td>
+<td><code>100000</code></td>
+<td>Number of nodes. Large graphs (100k+) are where Tangle's speed matters. (min 10, max 1e+08)</td>
+</tr>
+<tr>
+<td><code>avg_degree</code></td>
+<td>float</td>
+<td><code>8.0</code></td>
+<td>Mean connections per node. (min 1)</td>
+</tr>
+<tr>
+<td><code>exponent</code></td>
+<td>float</td>
+<td><code>3.0</code></td>
+<td>Shape of the degree distribution. Closer to 2 = bigger hubs; larger = more even. (min 2.1, max 10)</td>
+</tr>
+<tr>
+<td><code>temperature</code></td>
+<td>float</td>
+<td><code>0.0</code></td>
+<td>Randomness of linking. 0 links strictly by distance (most clustered); higher values add random long links and reduce clustering. (min 0, max 0.99) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>42</code></td>
+<td>Random seed. The same seed and parameters give the same graph. (min 0)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Krioukov%2C%20D.%2C%20Papadopoulos%2C%20F.%2C%20Kitsak%2C%20M.%2C%20Vahdat%2C%20A.%20%26%20Bogu%C3%B1%C3%A1%2C%20M.%20%282010%29.%20Hyperbolic%20geometry%20of%20complex%20networks.%20Physical%20Review%20E%2082.">Krioukov, D., Papadopoulos, F., Kitsak, M., Vahdat, A. &amp; Boguñá, M. (2010). Hyperbolic geometry of complex networks. Physical Review E 82.</a></li>
+<li><a href="https://scholar.google.com/scholar?q=von%20Looz%2C%20M.%2C%20Meyerhenke%2C%20H.%20%26%20Prutkin%2C%20R.%20%282015%29.%20Generating%20random%20hyperbolic%20graphs%20in%20subquadratic%20time.%20ISAAC%202015.">von Looz, M., Meyerhenke, H. &amp; Prutkin, R. (2015). Generating random hyperbolic graphs in subquadratic time. ISAAC 2015.</a></li>
+</ul>
+<h3 id="generator-rmat">R-MAT (web-like)<a class="headerlink" href="#generator-rmat" title="Permanent link">&para;</a></h3>
+<p>Recursive matrix model producing skewed, web- and social-like graphs.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">generators</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="s2">"rmat"</span><span class="p">)</span>
+</code></pre></div>
+<p>Edges are dropped into the adjacency matrix by recursively choosing one of four quadrants with fixed probabilities. Unequal probabilities give heavy-tailed degrees and self-similar community structure. Used by the Graph500 benchmark.</p>
+<p><strong>When to use.</strong> Benchmarking on graphs with extreme hubs and many isolated nodes.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scale</code></td>
+<td>int</td>
+<td><code>14</code></td>
+<td>The graph has 2^<code>Scale</code> nodes (14 → 16,384; 20 → ~1M). (min 2, max 26)</td>
+</tr>
+<tr>
+<td><code>edge_factor</code></td>
+<td>int</td>
+<td><code>8</code></td>
+<td>Edges per node (before removing duplicates). (min 1, max 64)</td>
+</tr>
+<tr>
+<td><code>a</code></td>
+<td>float</td>
+<td><code>0.57</code></td>
+<td>Top-left quadrant probability. (min 0, max 1) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>b</code></td>
+<td>float</td>
+<td><code>0.19</code></td>
+<td>Top-right quadrant probability. (min 0, max 1) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>c</code></td>
+<td>float</td>
+<td><code>0.19</code></td>
+<td>Bottom-left quadrant probability. (min 0, max 1) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>42</code></td>
+<td>Random seed. The same seed and parameters give the same graph. (min 0)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Chakrabarti%2C%20D.%2C%20Zhan%2C%20Y.%20%26%20Faloutsos%2C%20C.%20%282004%29.%20R-MAT%3A%20a%20recursive%20model%20for%20graph%20mining.%20SDM%202004.">Chakrabarti, D., Zhan, Y. &amp; Faloutsos, C. (2004). R-MAT: a recursive model for graph mining. SDM 2004.</a></li>
+</ul>
+<h3 id="generator-erdos_renyi">Random (Erdős–Rényi)<a class="headerlink" href="#generator-erdos_renyi" title="Permanent link">&para;</a></h3>
+<p>Every pair of nodes is connected independently with the same probability.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">generators</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="s2">"erdos_renyi"</span><span class="p">)</span>
+</code></pre></div>
+<p>The simplest random graph: no hubs, no communities, no structure at all. Degrees follow a narrow (Poisson) distribution around the average.</p>
+<p><strong>When to use.</strong> As a baseline: if a measurement on your real network looks the same as on a random graph of the same size and density, it isn't telling you much.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n</code></td>
+<td>int</td>
+<td><code>10000</code></td>
+<td>Number of nodes. Large graphs (100k+) are where Tangle's speed matters. (min 1, max 5e+07)</td>
+</tr>
+<tr>
+<td><code>avg_degree</code></td>
+<td>float</td>
+<td><code>8.0</code></td>
+<td>Mean number of connections per node. (min 0)</td>
+</tr>
+<tr>
+<td><code>directed</code></td>
+<td>bool</td>
+<td><code>False</code></td>
+<td>Create directed edges.</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>42</code></td>
+<td>Random seed. The same seed and parameters give the same graph. (min 0)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Erd%C5%91s%2C%20P.%20%26%20R%C3%A9nyi%2C%20A.%20%281959%29.%20On%20random%20graphs%20I.%20Publicationes%20Mathematicae%20Debrecen%206.">Erdős, P. &amp; Rényi, A. (1959). On random graphs I. Publicationes Mathematicae Debrecen 6.</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Gilbert%2C%20E.%20N.%20%281959%29.%20Random%20graphs.%20Annals%20of%20Mathematical%20Statistics%2030%284%29.">Gilbert, E. N. (1959). Random graphs. Annals of Mathematical Statistics 30(4).</a></li>
+</ul>
+<h3 id="generator-barabasi_albert">Scale-free (Barabási–Albert)<a class="headerlink" href="#generator-barabasi_albert" title="Permanent link">&para;</a></h3>
+<p>Nodes arrive one by one and prefer to connect to already well-connected nodes.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">generators</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="s2">"barabasi_albert"</span><span class="p">)</span>
+</code></pre></div>
+<p>'Rich get richer' growth produces a few very large hubs and many small nodes, with a power-law degree distribution like many real networks (the web, citations). This is the model behind Gephi's 'scale-free' generator. Every new node links to popular nodes anywhere in the graph, so there are no communities: ForceAtlas2 draws a single round shape with the hubs in the middle, at any size. Turning on <code>Tighter clusters</code> and <code>Push hubs outward</code> moves the hubs to the rim, each with a fan of edges, but it can't form clusters that aren't there.</p>
+<p><strong>When to use.</strong> Testing how methods cope with hubs, e.g. degree-based sizing or ForceAtlas2's <code>Push hubs outward</code>.</p>
+<p><strong>When not to use.</strong> It has almost no clustering or community structure, so layouts show one blob. For a large map with clusters, use Planted communities (LFR benchmark), which has similar hubs plus real communities.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n</code></td>
+<td>int</td>
+<td><code>10000</code></td>
+<td>Number of nodes. Large graphs (100k+) are where Tangle's speed matters. (min 2, max 5e+07)</td>
+</tr>
+<tr>
+<td><code>edges_per_node</code></td>
+<td>int</td>
+<td><code>3</code></td>
+<td>How many links each newly arriving node makes. (min 1, max 100)</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>42</code></td>
+<td>Random seed. The same seed and parameters give the same graph. (min 0)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Barab%C3%A1si%2C%20A.-L.%20%26%20Albert%2C%20R.%20%281999%29.%20Emergence%20of%20scaling%20in%20random%20networks.%20Science%20286.">Barabási, A.-L. &amp; Albert, R. (1999). Emergence of scaling in random networks. Science 286.</a></li>
+</ul>
+<h3 id="generator-watts_strogatz">Small world (Watts–Strogatz)<a class="headerlink" href="#generator-watts_strogatz" title="Permanent link">&para;</a></h3>
+<p>A ring lattice with a few random 'shortcut' edges.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">generators</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="s2">"watts_strogatz"</span><span class="p">)</span>
+</code></pre></div>
+<p>Starting from a ring where each node links to its nearest neighbours, each edge is rewired at random with a small probability. A handful of shortcuts make all nodes close to each other while neighbourhoods stay highly clustered: the 'small world' effect.</p>
+<p><strong>When to use.</strong> Exploring clustering coefficient and average path length together.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n</code></td>
+<td>int</td>
+<td><code>10000</code></td>
+<td>Number of nodes. Large graphs (100k+) are where Tangle's speed matters. (min 3, max 5e+07)</td>
+</tr>
+<tr>
+<td><code>neighbours</code></td>
+<td>int</td>
+<td><code>3</code></td>
+<td>Neighbours on <em>each</em> side in the starting ring (degree = 2×this). (min 1, max 100)</td>
+</tr>
+<tr>
+<td><code>rewire</code></td>
+<td>float</td>
+<td><code>0.05</code></td>
+<td>Chance each edge is moved to a random node. 0 = pure ring, 1 = fully random. Small-world behaviour appears around 0.01-0.1. (min 0, max 1)</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>42</code></td>
+<td>Random seed. The same seed and parameters give the same graph. (min 0)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Watts%2C%20D.%20J.%20%26%20Strogatz%2C%20S.%20H.%20%281998%29.%20Collective%20dynamics%20of%20%27small-world%27%20networks.%20Nature%20393.">Watts, D. J. &amp; Strogatz, S. H. (1998). Collective dynamics of 'small-world' networks. Nature 393.</a></li>
+</ul>
+<h2 id="spatial">Spatial<a class="headerlink" href="#spatial" title="Permanent link">&para;</a></h2>
+<h3 id="generator-random_geometric">Random geometric<a class="headerlink" href="#generator-random_geometric" title="Permanent link">&para;</a></h3>
+<p>Points scattered in a square, linked when they are close together.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">generators</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="s2">"random_geometric"</span><span class="p">)</span>
+</code></pre></div>
+<p>Models spatial networks such as sensor networks or neighbourhoods. Each node has real x/y coordinates (stored as attributes), so a good layout should look like the original scatter.</p>
+<p><strong>When to use.</strong> Checking that a layout recovers known geometry, and for geographic layouts.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n</code></td>
+<td>int</td>
+<td><code>10000</code></td>
+<td>Number of nodes. Large graphs (100k+) are where Tangle's speed matters. (min 2, max 1e+07)</td>
+</tr>
+<tr>
+<td><code>avg_degree</code></td>
+<td>float</td>
+<td><code>8.0</code></td>
+<td>Mean connections per node. (min 0.1)</td>
+</tr>
+<tr>
+<td><code>with_positions</code></td>
+<td>bool</td>
+<td><code>False</code></td>
+<td>Use the true coordinates as the initial layout (otherwise only attributes).</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>42</code></td>
+<td>Random seed. The same seed and parameters give the same graph. (min 0)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Penrose%2C%20M.%20%282003%29.%20Random%20Geometric%20Graphs.%20Oxford%20University%20Press.">Penrose, M. (2003). Random Geometric Graphs. Oxford University Press.</a></li>
+</ul>
+<h2 id="structured">Structured<a class="headerlink" href="#structured" title="Permanent link">&para;</a></h2>
+<h3 id="generator-tree">Balanced tree<a class="headerlink" href="#generator-tree" title="Permanent link">&para;</a></h3>
+<p>A tree where every internal node has the same number of children.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">generators</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="s2">"tree"</span><span class="p">)</span>
+</code></pre></div>
+<p>Hierarchies are hard for force-directed layouts: the many leaves at the bottom crowd together. The 'depth' attribute records each node's level.</p>
+<p><strong>When to use.</strong> Comparing layouts on hierarchical data.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>branching</code></td>
+<td>int</td>
+<td><code>3</code></td>
+<td>Children per internal node. (min 1, max 100)</td>
+</tr>
+<tr>
+<td><code>depth</code></td>
+<td>int</td>
+<td><code>7</code></td>
+<td>Levels below the root. (min 0, max 30)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="generator-grid">Grid / torus<a class="headerlink" href="#generator-grid" title="Permanent link">&para;</a></h3>
+<p>A rectangular lattice, optionally wrapped into a torus.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">generators</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="s2">"grid"</span><span class="p">)</span>
+</code></pre></div>
+<p>Every node links to its neighbours left, right, above and below. A correct layout should show a flat grid (or a 'doughnut' for the torus). The 'row' and 'column' attributes record each node's true place.</p>
+<p><strong>When to use.</strong> Sanity-checking layouts: distortions are easy to see on a grid.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rows</code></td>
+<td>int</td>
+<td><code>50</code></td>
+<td>Number of rows. (min 1, max 10000)</td>
+</tr>
+<tr>
+<td><code>columns</code></td>
+<td>int</td>
+<td><code>50</code></td>
+<td>Number of columns. (min 1, max 10000)</td>
+</tr>
+<tr>
+<td><code>torus</code></td>
+<td>bool</td>
+<td><code>False</code></td>
+<td>Wrap edges around so the last row/column connects back to the first.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="generator-ring_of_cliques">Ring of cliques<a class="headerlink" href="#generator-ring_of_cliques" title="Permanent link">&para;</a></h3>
+<p>Fully connected groups joined in a ring by single edges.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">generators</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="s2">"ring_of_cliques"</span><span class="p">)</span>
+</code></pre></div>
+<p>The textbook example of obvious communities. It is also where Modularity's 'resolution limit' shows up: with many small cliques, modularity can wrongly merge neighbours. The 'clique' attribute records the true group.</p>
+<p><strong>When to use.</strong> Teaching and testing community detection, including the resolution limit.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cliques</code></td>
+<td>int</td>
+<td><code>20</code></td>
+<td>Number of cliques in the ring. (min 1, max 100000)</td>
+</tr>
+<tr>
+<td><code>clique_size</code></td>
+<td>int</td>
+<td><code>8</code></td>
+<td>Nodes per clique. (min 2, max 500)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Fortunato%2C%20S.%20%26%20Barth%C3%A9lemy%2C%20M.%20%282007%29.%20Resolution%20limit%20in%20community%20detection.%20PNAS%20104%281%29.">Fortunato, S. &amp; Barthélemy, M. (2007). Resolution limit in community detection. PNAS 104(1).</a></li>
+</ul>
+<h2 id="temporal">Temporal<a class="headerlink" href="#temporal" title="Permanent link">&para;</a></h2>
+<h3 id="generator-evolving_communities">Evolving communities (timestamped)<a class="headerlink" href="#generator-evolving_communities" title="Permanent link">&para;</a></h3>
+<p>Groups that are born, merge, split and end over time: a test bed for community tracking.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">generators</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="s2">"evolving_communities"</span><span class="p">)</span>
+</code></pre></div>
+<p>Interactions between people over a number of steps. Each step, members of a group mostly interact with each other ('mixing' of their interactions go to anyone present). Six groups exist from the start, and four things happen on the way: a new group forms 30% of the way through (new people join), the second and third groups merge at 40%, the fourth splits in two at 60%, and the fifth ends at 70% (its people leave). Each edge is one interaction at one step ('time'); people exist from 'joined' until 'left'. The dynamic node attribute 'planted' says which group each person is in at each moment, to compare with what community tracking finds.</p>
+<p><strong>When to use.</strong> Trying community tracking over time (run Modularity over time, then look at the strip over the timeline), polarisation over time, and stable layouts while the timeline plays.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>people</code></td>
+<td>int</td>
+<td><code>1400</code></td>
+<td>People in the six starting groups. (min 80, max 1e+06)</td>
+</tr>
+<tr>
+<td><code>steps</code></td>
+<td>int</td>
+<td><code>100</code></td>
+<td>Number of time steps. (min 10, max 10000)</td>
+</tr>
+<tr>
+<td><code>interactions</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>Interactions each person starts per step, on average. (min 0.1, max 50)</td>
+</tr>
+<tr>
+<td><code>mixing</code></td>
+<td>float</td>
+<td><code>0.1</code></td>
+<td>Share of interactions that go outside the person's group. (min 0, max 0.9)</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>42</code></td>
+<td>Random seed. The same seed and parameters give the same graph. (min 0)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Greene%2C%20D.%2C%20Doyle%2C%20D.%20%26%20Cunningham%2C%20P.%20%282010%29.%20Tracking%20the%20evolution%20of%20communities%20in%20dynamic%20social%20networks.%20ASONAM%202010.">Greene, D., Doyle, D. &amp; Cunningham, P. (2010). Tracking the evolution of communities in dynamic social networks. ASONAM 2010.</a></li>
+</ul>
+<h3 id="generator-growth">Growing network (timestamped)<a class="headerlink" href="#generator-growth" title="Permanent link">&para;</a></h3>
+<p>A scale-free network where every node and edge records when it appeared.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">generators</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="s2">"growth"</span><span class="p">)</span>
+</code></pre></div>
+<p>Preferential-attachment growth with timestamps: node attribute 'joined' and edge attribute 'time' (both in steps). Older nodes become the hubs. The graph is dynamic: each node and edge exists from the step it appeared.</p>
+<p><strong>When to use.</strong> Seeing how age relates to centrality; trying the timeline and time filters.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n</code></td>
+<td>int</td>
+<td><code>10000</code></td>
+<td>Number of nodes. (min 2, max 1e+07)</td>
+</tr>
+<tr>
+<td><code>edges_per_node</code></td>
+<td>int</td>
+<td><code>2</code></td>
+<td>Links made by each arriving node. (min 1, max 50)</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>42</code></td>
+<td>Random seed. The same seed and parameters give the same graph. (min 0)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Barab%C3%A1si%2C%20A.-L.%20%26%20Albert%2C%20R.%20%281999%29.%20Emergence%20of%20scaling%20in%20random%20networks.%20Science%20286.">Barabási, A.-L. &amp; Albert, R. (1999). Emergence of scaling in random networks. Science 286.</a></li>
+</ul>
+<h3 id="generator-school_contacts">School day contacts (timestamped)<a class="headerlink" href="#generator-school_contacts" title="Permanent link">&para;</a></h3>
+<p>Face-to-face contacts between pupils over a school week: pupils come and go each day, and classes mix at lunch.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">generators</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="s2">"school_contacts"</span><span class="p">)</span>
+</code></pre></div>
+<p>Pupils in classes of about 25, two classes per year group. Each school day every pupil is present from about 8:30 until about 15:30, unless absent that day, so a pupil exists in several separate spells rather than one interval. Contacts are moments ('time') between two pupils present at that moment: mostly classmates during lessons, the same year group at break, and anyone at lunch. Nodes record their 'class' and 'year'. Modelled on the SocioPatterns primary school study.</p>
+<p><strong>When to use.</strong> Trying the timeline on data with a daily rhythm (nodes appear and disappear each day), time filters on dates and times, and statistics over time: communities match classes in lessons and blur at lunch.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pupils</code></td>
+<td>int</td>
+<td><code>500</code></td>
+<td>Number of pupils. (min 40, max 200000)</td>
+</tr>
+<tr>
+<td><code>days</code></td>
+<td>int</td>
+<td><code>5</code></td>
+<td>School days (weekdays from a Monday). (min 1, max 200)</td>
+</tr>
+<tr>
+<td><code>contacts</code></td>
+<td>float</td>
+<td><code>2.0</code></td>
+<td>Contacts each pupil starts per hour, on average. (min 0.1, max 30)</td>
+</tr>
+<tr>
+<td><code>absence</code></td>
+<td>float</td>
+<td><code>0.06</code></td>
+<td>Chance that a pupil is absent on a given day. (min 0, max 0.9)</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>42</code></td>
+<td>Random seed. The same seed and parameters give the same graph. (min 0)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Stehl%C3%A9%2C%20J.%2C%20Voirin%2C%20N.%2C%20Barrat%2C%20A.%20et%20al.%20%282011%29.%20High-resolution%20measurements%20of%20face-to-face%20contact%20patterns%20in%20a%20primary%20school.%20PLoS%20ONE%206%288%29.">Stehlé, J., Voirin, N., Barrat, A. et al. (2011). High-resolution measurements of face-to-face contact patterns in a primary school. PLoS ONE 6(8).</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../appearance/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Appearance rules">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Appearance rules
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../api/" class="md-footer__link md-footer__link--next" aria-label="Next: API reference">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                API reference
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.9e76c64c.min.js"></script>
+      
+      
+    
+  </body>
+</html>
