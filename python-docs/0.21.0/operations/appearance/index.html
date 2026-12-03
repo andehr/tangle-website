@@ -1,0 +1,2019 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Python-first network analysis and layout for large graphs.">
+      
+      
+      
+      
+      
+      
+        <link rel="prev" href="../filter/">
+      
+      
+        <link rel="next" href="../generator/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/tangle-icon.svg">
+      <meta name="generator" content="zensical-0.1.3">
+    
+    
+      
+        <title>Appearance rules - Tangle 0.21.0 Python docs</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.e2cf241e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/tangle.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Tangle 0.21.0 Python docs" class="md-header__button md-logo" aria-label="Tangle 0.21.0 Python docs" data-md-component="logo">
+      
+  <img src="../../assets/tangle-icon.svg" alt="Tangle 0.21.0 Python docs">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Tangle 0.21.0 Python docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Appearance rules
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Tangle 0.21.0 Python docs" class="md-nav__button md-logo" aria-label="Tangle 0.21.0 Python docs" data-md-component="logo">
+      
+  <img src="../../assets/tangle-icon.svg" alt="Tangle 0.21.0 Python docs">
+
+    </a>
+    Tangle 0.21.0 Python docs
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting started
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Install
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basic-examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Basic examples
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo-examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Demo examples
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notebooks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operations
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Operations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statistic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Layouts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Filters
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Appearance rules
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Appearance rules
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rules
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Rules">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#appearance-column" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From data
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#appearance-from_nodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From nodes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#appearance-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Image
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#appearance-none" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        None
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#appearance-partition" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Partition
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#appearance-pie" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pie chart
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#appearance-ranking" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ranking
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#appearance-unique" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Unique
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../generator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Generators
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../api/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  API reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/tangle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/names/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.names
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/io/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.io
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.stats
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.layout
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/filters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.filters
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/appearance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.appearance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/recipes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.recipes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/coordination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.coordination
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/bibliometrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.bibliometrics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/temporal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.temporal
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/points/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.points
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.animation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/notebook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.notebook
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/publish/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.publish
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/generators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.generators
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/demos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.demos
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.backends
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.ops
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rules
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Rules">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#appearance-column" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From data
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#appearance-from_nodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From nodes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#appearance-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Image
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#appearance-none" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        None
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#appearance-partition" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Partition
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#appearance-pie" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pie chart
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#appearance-ranking" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ranking
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#appearance-unique" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Unique
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Getting started
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Operations
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="appearance-rules">Appearance rules<a class="headerlink" href="#appearance-rules" title="Permanent link">&para;</a></h1>
+<p>Rules map data to a visual channel: <code>g.appearance.set(tg.Channel.NODE_COLOR, tg.appearance.Partition(attribute="group"))</code>. The channels are listed under <a class="autorefs autorefs-internal" title="            Channel" href="../../api/names/#tangle.names.Channel"><code>tg.Channel</code></a>.</p>
+<h2 id="rules">Rules<a class="headerlink" href="#rules" title="Permanent link">&para;</a></h2>
+<h3 id="appearance-column">From data<a class="headerlink" href="#appearance-column" title="Permanent link">&para;</a></h3>
+<p>Use colours or sizes stored in the data itself.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">FromColumn</span><span class="p">(</span><span class="n">attribute</span><span class="o">=...</span><span class="p">)</span>
+</code></pre></div>
+<p>Reads a column of hex colours (e.g. '#ff8800') or of numbers used directly as sizes. GEXF files saved by Gephi carry these as viz_color and viz_size.</p>
+<p><strong>When to use.</strong> Data that arrives already styled, such as a GEXF exported from Gephi.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>attribute</code></td>
+<td>str</td>
+<td>required</td>
+<td>Column of hex colours, or of sizes.</td>
+</tr>
+<tr>
+<td><code>factor</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>Multiply stored sizes by this (Gephi's sizes are often larger than Tangle's). (min 0, max 100)</td>
+</tr>
+<tr>
+<td><code>missing_color</code></td>
+<td>str</td>
+<td><code>'#969ca8'</code></td>
+<td>Missing colour <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="appearance-from_nodes">From nodes<a class="headerlink" href="#appearance-from_nodes" title="Permanent link">&para;</a></h3>
+<p>Follow the nodes: edges take their endpoints' colour, labels their node's.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">FromNodes</span><span class="p">()</span>
+</code></pre></div>
+<p>Edge colours can come from the source node, the target node, a blend of the two, or a gradient along the edge. Labels can match their node's colour, and label sizes can follow node sizes so big nodes get big labels.</p>
+<p><strong>When to use.</strong> Edges between communities: source colour shows where links come from.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mode</code></td>
+<td><a class="autorefs autorefs-internal" title="            FromNodesMode" href="../../api/names/#tangle.names.FromNodesMode"><code>tg.appearance.FromNodesMode</code></a>: <code>'source'</code> | <code>'target'</code> | <code>'mix'</code> | <code>'gradient'</code> | <code>'node'</code> | <code>'darker'</code> | <code>'lighter'</code></td>
+<td><code>'source'</code></td>
+<td>Edges: <code>source</code>, <code>target</code>, <code>mix</code> (average) or <code>gradient</code> (blends along the edge). Labels: <code>node</code>. Node borders: <code>node</code>, <code>darker</code> or <code>lighter</code> (a shade of the node's own colour, so every border reads against its fill).</td>
+</tr>
+<tr>
+<td><code>min_size</code></td>
+<td>float</td>
+<td><code>9.0</code></td>
+<td>Size given to the smallest node's label (or edge between the smallest nodes). (min 0, max 200)</td>
+</tr>
+<tr>
+<td><code>max_size</code></td>
+<td>float</td>
+<td><code>18.0</code></td>
+<td>Largest (min 0, max 200)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="appearance-image">Image<a class="headerlink" href="#appearance-image" title="Permanent link">&para;</a></h3>
+<p>Draw a picture inside each node: avatars, logos, flags.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">ImageFrom</span><span class="p">(</span><span class="n">attribute</span><span class="o">=...</span><span class="p">)</span>
+</code></pre></div>
+<p>Reads a column of image addresses: web links (https://…), files on this computer, or data: URLs. Tangle fetches each picture once, crops it to a circle and draws it inside the node, leaving a ring of the node's colour around it. Nodes with no address keep their plain shape. Images appear in PNG, SVG, PDF and HTML exports too.</p>
+<p><strong>When to use.</strong> Social media maps (profile pictures), organisations (logos), countries (flags).</p>
+<p><strong>When not to use.</strong> More than 5,000 different pictures: only the first 5,000 are drawn. Tiny nodes: a picture needs about 12 px to be recognisable.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>attribute</code></td>
+<td>str</td>
+<td>required</td>
+<td>Column of image links, file paths or data URLs.</td>
+</tr>
+<tr>
+<td><code>ratio</code></td>
+<td>float</td>
+<td><code>0.86</code></td>
+<td>The picture's size as a share of the node's: below 1 leaves a ring of the node's colour around it. (min 0.2, max 1.5)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="appearance-none">None<a class="headerlink" href="#appearance-none" title="Permanent link">&para;</a></h3>
+<p>No images (or no pie charts): nodes are drawn as plain shapes.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">NoDecoration</span><span class="p">()</span>
+</code></pre></div>
+<p>The default for the image and pie channels.</p>
+<p><strong>When to use.</strong> To switch node images or pie charts off.</p>
+<h3 id="appearance-partition">Partition<a class="headerlink" href="#appearance-partition" title="Permanent link">&para;</a></h3>
+<p>One colour (or shape, or line style) per category (community, type, department…).</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Partition</span><span class="p">(</span><span class="n">attribute</span><span class="o">=...</span><span class="p">)</span>
+</code></pre></div>
+<p>Each distinct value of the attribute gets its own colour, largest groups first, so the biggest communities get the clearest colours. Missing values are grey.</p>
+<p><strong>When to use.</strong> Categorical attributes: communities from Modularity, node types, labels from your data.</p>
+<p><strong>When not to use.</strong> Numbers that vary smoothly (use Ranking). With thousands of groups no palette can keep them apart: colour the largest few and leave the rest grey.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>attribute</code></td>
+<td>str</td>
+<td>required</td>
+<td>The categorical attribute to colour by.</td>
+</tr>
+<tr>
+<td><code>palette</code></td>
+<td>str</td>
+<td><code>'auto'</code></td>
+<td><code>auto</code> uses Tangle's palette for up to 10 groups and generated colours beyond. Okabe-Ito, Dark 2 and the ramps marked colour-blind safe stay distinct for most colour-blind viewers.</td>
+</tr>
+<tr>
+<td><code>colors</code></td>
+<td>map or <code>None</code></td>
+<td><code>None</code></td>
+<td>Colours for particular values, overriding the palette (value → hex colour).</td>
+</tr>
+<tr>
+<td><code>top</code></td>
+<td>int</td>
+<td><code>10</code></td>
+<td>Colour only this many of the largest groups; the rest are grey. Past about ten colours, groups get hard to tell apart. 0 colours every group. (min 0)</td>
+</tr>
+<tr>
+<td><code>other_color</code></td>
+<td>str</td>
+<td><code>'#969ca8'</code></td>
+<td>Colour for missing values and for groups beyond <code>Colour largest</code>. <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="appearance-pie">Pie chart<a class="headerlink" href="#appearance-pie" title="Permanent link">&para;</a></h3>
+<p>Draw each node as a pie chart: its mix of groups or of several numbers.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Pie</span><span class="p">()</span>
+</code></pre></div>
+<p>Two ways to fill the slices. 'Mix of neighbours' counts each node's neighbours in every category of an attribute (its community, party, country…), so bridging nodes show several colours and core members one. 'Several numbers' gives one slice per numeric column (votes per party, time per activity, how much a node belongs to each audience group). Slices use the same colours as colouring nodes by that attribute. Pies appear in every export.</p>
+<p><strong>When to use.</strong> Overlapping or mixed membership: accounts that bridge communities, people in several teams, shares of a whole.</p>
+<p><strong>When not to use.</strong> More than 8 categories: the smaller ones merge into 'Other'. Very small nodes: slices under a few pixels can't be told apart.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neighbours</code></td>
+<td>str or <code>None</code></td>
+<td><code>None</code></td>
+<td>A categorical column: each slice is the share of the node's neighbours in one category.</td>
+</tr>
+<tr>
+<td><code>attributes</code></td>
+<td>list</td>
+<td><code>[]</code></td>
+<td>Numeric columns: one slice per column, sized by its value. A name ending in * means every column starting with it, such as one per audience group.</td>
+</tr>
+<tr>
+<td><code>weighted</code></td>
+<td>bool</td>
+<td><code>False</code></td>
+<td>With <code>Mix of neighbours</code>: count each neighbour by the weight of the edge to it. <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>palette</code></td>
+<td>str</td>
+<td><code>'auto'</code></td>
+<td>Colours for the slices. <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="appearance-ranking">Ranking<a class="headerlink" href="#appearance-ranking" title="Permanent link">&para;</a></h3>
+<p>Map a number to a colour ramp or a size range.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Ranking</span><span class="p">(</span><span class="n">attribute</span><span class="o">=...</span><span class="p">)</span>
+</code></pre></div>
+<p>Low values get the start of the ramp (or the smallest size), high values the end. The scale decides how values spread along it: linear, logarithmic (for heavy-tailed measures like degree or PageRank, where a few hubs would otherwise squash everyone else into one colour), or quantile (equal numbers of nodes per colour step). The curve then bends the mapping, e.g. 'sqrt' makes node <em>area</em> rather than diameter proportional to the value.</p>
+<p><strong>When to use.</strong> Numeric attributes and statistics: centralities, degree, years, budgets.</p>
+<p><strong>When not to use.</strong> Categories, even when stored as numbers (use Partition).</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>attribute</code></td>
+<td>str</td>
+<td>required</td>
+<td>The numeric attribute to map.</td>
+</tr>
+<tr>
+<td><code>palette</code></td>
+<td>str</td>
+<td><code>'tangle'</code></td>
+<td>Named ramp (viridis, magma, …). Diverging ramps suit values with a meaningful middle such as 0; set <code>Midpoint</code>.</td>
+</tr>
+<tr>
+<td><code>colors</code></td>
+<td>list or <code>None</code></td>
+<td><code>None</code></td>
+<td>Your own colour stops, low to high (overrides the ramp): two colours, or three with a middle colour that sits at <code>Midpoint</code>.</td>
+</tr>
+<tr>
+<td><code>reverse</code></td>
+<td>bool</td>
+<td><code>False</code></td>
+<td>Swap the low and high ends.</td>
+</tr>
+<tr>
+<td><code>min_size</code></td>
+<td>float</td>
+<td><code>2.0</code></td>
+<td>Size for the lowest value (pixels: node diameter, font size, or edge width). (min 0, max 200)</td>
+</tr>
+<tr>
+<td><code>max_size</code></td>
+<td>float</td>
+<td><code>14.0</code></td>
+<td>Size for the highest value. (min 0, max 200)</td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td><a class="autorefs autorefs-internal" title="            Scale" href="../../api/names/#tangle.names.Scale"><code>tg.appearance.Scale</code></a>: <code>'auto'</code> | <code>'linear'</code> | <code>'log'</code> | <code>'quantile'</code></td>
+<td><code>'auto'</code></td>
+<td><code>auto</code> picks <code>log</code> when positive values span more than 100×, else <code>linear</code>. <code>quantile</code> spreads nodes evenly along the ramp whatever the distribution.</td>
+</tr>
+<tr>
+<td><code>curve</code></td>
+<td><a class="autorefs autorefs-internal" title="            Curve" href="../../api/names/#tangle.names.Curve"><code>tg.appearance.Curve</code></a>: <code>'linear'</code> | <code>'sqrt'</code> | <code>'ease_in'</code> | <code>'ease_out'</code> | <code>'ease_in_out'</code></td>
+<td><code>'linear'</code></td>
+<td>Bends the mapping after scaling. <code>sqrt</code> makes node area proportional to the value; <code>ease in</code> keeps most nodes low and lets only the top stand out.</td>
+</tr>
+<tr>
+<td><code>clip_high</code></td>
+<td>float</td>
+<td><code>99.9</code></td>
+<td>Values above this percentile all get the top colour/size, so one extreme outlier doesn't squash the rest. 100 = no clipping. (min 50, max 100) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>clip_low</code></td>
+<td>float</td>
+<td><code>0.0</code></td>
+<td>Values below this percentile all get the bottom colour/size. (min 0, max 50) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>midpoint</code></td>
+<td>float or <code>None</code></td>
+<td><code>None</code></td>
+<td>Value that maps to the middle of the ramp (e.g. 0 for a diverging ramp). <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>missing_color</code></td>
+<td>str</td>
+<td><code>'#969ca8'</code></td>
+<td>Colour for nodes without a value. <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="appearance-unique">Unique<a class="headerlink" href="#appearance-unique" title="Permanent link">&para;</a></h3>
+<p>The same colour, size, shape or line style for everything.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">appearance</span><span class="o">.</span><span class="n">Unique</span><span class="p">()</span>
+</code></pre></div>
+<p>Every node (or edge, or label) in scope gets one value. Use it as a calm baseline, or per type to tell kinds of node apart.</p>
+<p><strong>When to use.</strong> To de-emphasise: grey out one node type so another stands out.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>color</code></td>
+<td>str</td>
+<td><code>'#56b4e9'</code></td>
+<td>Hex colour, e.g. #56b4e9.</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>float</td>
+<td><code>6.0</code></td>
+<td>Nodes: diameter in pixels. Labels: font size in pixels. Edges: width in pixels. (min 0, max 200)</td>
+</tr>
+<tr>
+<td><code>shape</code></td>
+<td><a class="autorefs autorefs-internal" title="            Shape" href="../../api/names/#tangle.names.Shape"><code>tg.appearance.Shape</code></a>: <code>'circle'</code> | <code>'square'</code> | <code>'triangle'</code> | <code>'diamond'</code> | <code>'pentagon'</code> | <code>'hexagon'</code> | <code>'star'</code> | <code>'cross'</code></td>
+<td><code>'circle'</code></td>
+<td>Node shape.</td>
+</tr>
+<tr>
+<td><code>dash</code></td>
+<td><a class="autorefs autorefs-internal" title="            Dash" href="../../api/names/#tangle.names.Dash"><code>tg.appearance.Dash</code></a>: <code>'solid'</code> | <code>'dashed'</code> | <code>'dotted'</code></td>
+<td><code>'solid'</code></td>
+<td>Edge line: solid, dashed or dotted.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../filter/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Filters">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Filters
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../generator/" class="md-footer__link md-footer__link--next" aria-label="Next: Generators">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Generators
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.9e76c64c.min.js"></script>
+      
+      
+    
+  </body>
+</html>
