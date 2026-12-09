@@ -1,0 +1,3727 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Python-first network analysis and layout for large graphs.">
+      
+      
+      
+      
+      
+      
+        <link rel="prev" href="../statistic/">
+      
+      
+        <link rel="next" href="../filter/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/tangle-icon.svg">
+      <meta name="generator" content="zensical-0.1.3">
+    
+    
+      
+        <title>Layouts - Tangle 0.25.0 Python docs</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.e2cf241e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/tangle.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Tangle 0.25.0 Python docs" class="md-header__button md-logo" aria-label="Tangle 0.25.0 Python docs" data-md-component="logo">
+      
+  <img src="../../assets/tangle-icon.svg" alt="Tangle 0.25.0 Python docs">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Tangle 0.25.0 Python docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Layouts
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Tangle 0.25.0 Python docs" class="md-nav__button md-logo" aria-label="Tangle 0.25.0 Python docs" data-md-component="logo">
+      
+  <img src="../../assets/tangle-icon.svg" alt="Tangle 0.25.0 Python docs">
+
+    </a>
+    Tangle 0.25.0 Python docs
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting started
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Install
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basic-examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Basic examples
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo-examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Demo examples
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notebooks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operations
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Operations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statistic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Layouts
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Layouts
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#distance-based" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Distance-based
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Distance-based">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#layout-by_values" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        By shared values
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-maxent_stress" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        MaxentStress
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-pivot_mds" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        PivotMDS
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-spectral" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Spectral
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#force-directed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Force-directed
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Force-directed">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#layout-forceatlas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ForceAtlas
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-forceatlas2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ForceAtlas2
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-fruchterman_reingold" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fruchterman-Reingold
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-yifan_hu" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Yifan Hu
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#geometric" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Geometric
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Geometric">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#layout-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Columns as X and Y
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-geo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Geographic
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-mirror" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mirror
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-random" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Random
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-rotate" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rotate
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-scale" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scale
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overlap-removal" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Overlap removal
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Overlap removal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#layout-label_adjust" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Label Adjust
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-noverlap" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Noverlap
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#structured" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Structured
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Structured">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#layout-anchor_by_type" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Anchor by type
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-audience_map" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Audience map
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-circular" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Circular
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-group_by" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Group by attribute
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-group_in_a_box" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Group-in-a-Box
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-hive_plot" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Hive plot
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Layers
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-rings" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rings
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tree
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Filters
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appearance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Appearance rules
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../generator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Generators
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../links/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Create links
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../api/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  API reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/tangle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/names/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.names
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/io/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.io
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.stats
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.layout
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/filters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.filters
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/appearance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.appearance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/recipes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.recipes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/coordination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.coordination
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/bibliometrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.bibliometrics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/temporal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.temporal
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/links/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.links
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/points/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.points
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.animation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/notebook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.notebook
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/publish/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.publish
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/generators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.generators
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/demos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.demos
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.backends
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/ops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  tangle.ops
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#distance-based" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Distance-based
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Distance-based">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#layout-by_values" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        By shared values
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-maxent_stress" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        MaxentStress
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-pivot_mds" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        PivotMDS
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-spectral" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Spectral
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#force-directed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Force-directed
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Force-directed">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#layout-forceatlas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ForceAtlas
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-forceatlas2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ForceAtlas2
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-fruchterman_reingold" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fruchterman-Reingold
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-yifan_hu" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Yifan Hu
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#geometric" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Geometric
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Geometric">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#layout-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Columns as X and Y
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-geo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Geographic
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-mirror" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mirror
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-random" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Random
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-rotate" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rotate
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-scale" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scale
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overlap-removal" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Overlap removal
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Overlap removal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#layout-label_adjust" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Label Adjust
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-noverlap" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Noverlap
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#structured" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Structured
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Structured">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#layout-anchor_by_type" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Anchor by type
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-audience_map" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Audience map
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-circular" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Circular
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-group_by" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Group by attribute
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-group_in_a_box" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Group-in-a-Box
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-hive_plot" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Hive plot
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Layers
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-rings" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rings
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layout-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tree
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Getting started
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Operations
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="layouts">Layouts<a class="headerlink" href="#layouts" title="Permanent link">&para;</a></h1>
+<p>Each layout writes <code>g.positions</code>. Force-directed layouts can also stream: <code>tg.layout.ForceAtlas2().start(g)</code> (see <a href="../../api/layout/"><code>tangle.layout</code></a>).</p>
+<h2 id="distance-based">Distance-based<a class="headerlink" href="#distance-based" title="Permanent link">&para;</a></h2>
+<h3 id="layout-by_values">By shared values<a class="headerlink" href="#layout-by_values" title="Permanent link">&para;</a></h3>
+<p>Places nodes closer the more their chosen columns agree: PivotMDS applied to column values instead of network distances.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">by_values</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Each chosen column scores every pair of nodes from 0 to 1. Numeric columns score how far apart the values are, as a share of the column's range; categorical columns score 0 if they match and 1 if not. A pair's distance is the average over the columns both nodes have filled in (Gower distance). PivotMDS then finds the 2D picture whose distances best match its square root, the form of the distance that can be drawn as ordinary distances between points. Nodes with identical values share a point, so they are spread in a small disc around it, bigger for bigger groups. A node sharing too few filled columns with the others can't be compared and sits in the middle. Links play no part: they are drawn where their nodes land.</p>
+<p><strong>When to use.</strong> Seeing who is alike, whoever they are linked to. Do accounts that share a party, region and posting rate sit together? Do edges join alike nodes (short edges) or cross between profiles (long edges)?</p>
+<p><strong>When not to use.</strong> Finding communities in the links: use ForceAtlas2. Crisp clusters in many number columns, such as pixels. With many columns, 2D can't keep every distance, so some different groups are drawn closer than they really are.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>categorical</code></td>
+<td>list</td>
+<td><code>[]</code></td>
+<td>Columns compared as match or no match: text, yes/no and groups, including groups stored as numbers, such as a team or community id.</td>
+</tr>
+<tr>
+<td><code>numeric</code></td>
+<td>list</td>
+<td><code>[]</code></td>
+<td>Columns compared by how far apart their values are, so 3 is closer to 4 than to 10. Counts, rates, scores and dates.</td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td><code>'range'</code> | <code>'rank'</code></td>
+<td><code>'range'</code></td>
+<td><code>range</code> compares numbers as a share of the column's span. Use <code>rank</code> when a few huge values, such as follower counts, would squash the rest.</td>
+</tr>
+<tr>
+<td><code>min_shared</code></td>
+<td>int</td>
+<td><code>2</code></td>
+<td>Two nodes are compared only on columns both have filled in. Raise this so nodes with many gaps don't look alike on just one column. (min 1, max 1000)</td>
+</tr>
+<tr>
+<td><code>spread</code></td>
+<td>float</td>
+<td><code>0.4</code></td>
+<td>How far apart nodes with exactly the same values are spread around their shared point. At 0 they stack on one spot. (min 0, max 3)</td>
+</tr>
+<tr>
+<td><code>pivots</code></td>
+<td>int</td>
+<td><code>50</code></td>
+<td>More pivots draw distances more faithfully but take longer. (min 3, max 1000) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>42</code></td>
+<td>Seed for choosing pivots. (min 0) <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Gower%2C%20J.%20C.%20%281971%29.%20A%20general%20coefficient%20of%20similarity%20and%20some%20of%20its%20properties.%20Biometrics%2027%284%29%2C%20857-871.">Gower, J. C. (1971). A general coefficient of similarity and some of its properties. Biometrics 27(4), 857-871.</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Brandes%2C%20U.%20%26%20Pich%2C%20C.%20%282007%29.%20Eigensolver%20methods%20for%20progressive%20multidimensional%20scaling%20of%20large%20data.%20Graph%20Drawing%202006%2C%20LNCS%204372.">Brandes, U. &amp; Pich, C. (2007). Eigensolver methods for progressive multidimensional scaling of large data. Graph Drawing 2006, LNCS 4372.</a></li>
+</ul>
+<h3 id="layout-maxent_stress">MaxentStress<a class="headerlink" href="#layout-maxent_stress" title="Permanent link">&para;</a></h3>
+<p>Distance layout: tries to put nearby nodes at their network distance and spread everything else out evenly.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">maxent_stress</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Keeps the shortest-path distance between each node and its neighbours up to 'Neighbourhood' hops (stress), and pushes all other pairs apart as evenly as possible (maximum entropy), solving a sparse linear system at each step. Starts from PivotMDS, so the overall shape is the same, but local detail is usually clearer. Each connected piece is laid out on its own and the pieces are packed side by side. Uses NetworKit's implementation on one thread with a fixed seed, so the same settings always give the same picture. Edge weights are ignored: every edge has the same length.</p>
+<p><strong>When to use.</strong> Graphs up to tens of thousands of nodes where distances should mean something: meshes, road and infrastructure networks, trees, sparse graphs with long paths. A good polish after PivotMDS.</p>
+<p><strong>When not to use.</strong> Very large or hub-heavy graphs (a few seconds per thousand nodes when a few nodes have most of the edges); ForceAtlas2 shows clusters in those better.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neighbourhood</code></td>
+<td>int</td>
+<td><code>1</code></td>
+<td>Distances kept exactly for pairs up to this many hops apart. Higher = more faithful, slower. (min 1, max 5)</td>
+</tr>
+<tr>
+<td><code>edge_length</code></td>
+<td>float</td>
+<td><code>10.0</code></td>
+<td>Drawn length of an edge. (min 0.0001)</td>
+</tr>
+<tr>
+<td><code>refine</code></td>
+<td>bool</td>
+<td><code>False</code></td>
+<td>Start from the current drawing instead of a fresh PivotMDS sketch.</td>
+</tr>
+<tr>
+<td><code>fast</code></td>
+<td>bool</td>
+<td><code>False</code></td>
+<td>Slightly faster, slightly rougher. <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>42</code></td>
+<td>Seed for the solver. (min 0) <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Gansner%2C%20E.%20R.%2C%20Hu%2C%20Y.%20%26%20North%2C%20S.%20%282013%29.%20A%20maxent-stress%20model%20for%20graph%20layout.%20IEEE%20Transactions%20on%20Visualization%20and%20Computer%20Graphics%2019%286%29.">Gansner, E. R., Hu, Y. &amp; North, S. (2013). A maxent-stress model for graph layout. IEEE Transactions on Visualization and Computer Graphics 19(6).</a></li>
+</ul>
+<h3 id="layout-pivot_mds">PivotMDS<a class="headerlink" href="#layout-pivot_mds" title="Permanent link">&para;</a></h3>
+<p>Fast global sketch: places nodes so that drawn distances follow network distances.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">pivot_mds</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Measures shortest-path distances from a few dozen 'pivot' nodes to every node and finds the 2D picture that best preserves them. It captures the overall shape; local detail is rough. Each connected piece is laid out on its own and the pieces are packed side by side, biggest first.</p>
+<p><strong>When to use.</strong> A first look at very large graphs (seconds for millions of nodes), and as a starting point for ForceAtlas2, which then needs far fewer iterations.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pivots</code></td>
+<td>int</td>
+<td><code>50</code></td>
+<td>More pivots = more faithful, slower. (min 3, max 1000)</td>
+</tr>
+<tr>
+<td><code>edge_length</code></td>
+<td>float</td>
+<td><code>10.0</code></td>
+<td>Average drawn length of an edge. (min 0.0001)</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>42</code></td>
+<td>Seed for choosing pivots. (min 0) <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Brandes%2C%20U.%20%26%20Pich%2C%20C.%20%282007%29.%20Eigensolver%20methods%20for%20progressive%20multidimensional%20scaling%20of%20large%20data.%20Graph%20Drawing%202006%2C%20LNCS%204372.">Brandes, U. &amp; Pich, C. (2007). Eigensolver methods for progressive multidimensional scaling of large data. Graph Drawing 2006, LNCS 4372.</a></li>
+</ul>
+<h3 id="layout-spectral">Spectral<a class="headerlink" href="#layout-spectral" title="Permanent link">&para;</a></h3>
+<p>Shows the graph's overall shape in one step, from two eigenvectors of its links.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">spectral</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Finds the two smoothest ways to spread the nodes along a line, so linked nodes get similar values, and uses them as X and Y. Meshes, grids and rings usually come out clearly; graphs with communities tend to show them as arms. Each connected piece is laid out on its own and the pieces are packed side by side. Also available as a <code>Starting positions</code> choice for the force layouts.</p>
+<p><strong>When to use.</strong> A quick global picture, and a start for ForceAtlas2 on big graphs so it settles in fewer steps. Best on meshes, road networks and graphs with long paths.</p>
+<p><strong>When not to use.</strong> As a final picture of hub-heavy social networks: hubs and long chains bunch into a few spikes. Run ForceAtlas2 from it instead.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>normalise</code></td>
+<td>bool</td>
+<td><code>True</code></td>
+<td>Stops hubs from squashing everything else into a dot. Leave on for social networks.</td>
+</tr>
+<tr>
+<td><code>use_weights</code></td>
+<td>bool</td>
+<td><code>True</code></td>
+<td>Heavier links pull their ends closer.</td>
+</tr>
+<tr>
+<td><code>edge_length</code></td>
+<td>float</td>
+<td><code>10.0</code></td>
+<td>Average drawn length of an edge. (min 0.0001)</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>42</code></td>
+<td>Seed for the eigenvector solver. (min 0) <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Hall%2C%20K.%20M.%20%281970%29.%20An%20r-dimensional%20quadratic%20placement%20algorithm.%20Management%20Science%2017%283%29.">Hall, K. M. (1970). An r-dimensional quadratic placement algorithm. Management Science 17(3).</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Koren%2C%20Y.%20%282005%29.%20Drawing%20graphs%20by%20eigenvectors%3A%20theory%20and%20practice.%20Computers%20%26%20Mathematics%20with%20Applications%2049%2811%E2%80%9312%29.">Koren, Y. (2005). Drawing graphs by eigenvectors: theory and practice. Computers &amp; Mathematics with Applications 49(11–12).</a></li>
+</ul>
+<h2 id="force-directed">Force-directed<a class="headerlink" href="#force-directed" title="Permanent link">&para;</a></h2>
+<h3 id="layout-forceatlas">ForceAtlas<a class="headerlink" href="#layout-forceatlas" title="Permanent link">&para;</a></h3>
+<p>The original ForceAtlas: hubs push hard, edges pull like springs.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">forceatlas</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Each node repels the others in proportion to both nodes' degrees, edges act as springs, and a weak gravity holds the picture together. 'Freeze balance' calms nodes that keep oscillating. It runs until you stop it. It follows Gephi's ForceAtlas, which the paper below describes as the predecessor of ForceAtlas2.</p>
+<p><strong>When to use.</strong> Matching older figures drawn with ForceAtlas, or small and medium graphs where you want the classic look. Its successor ForceAtlas2 is faster and usually reads better.</p>
+<p><strong>When not to use.</strong> Large graphs: ForceAtlas2 or Yifan Hu converge much faster.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>iterations</code></td>
+<td>int</td>
+<td><code>1000</code></td>
+<td>Most steps to run. In the app the layout runs until you stop it (or it settles). (min 0, max 1e+06)</td>
+</tr>
+<tr>
+<td><code>repulsion</code></td>
+<td>float</td>
+<td><code>200.0</code></td>
+<td>How hard nodes push apart. Higher = a sparser picture. (min 0)</td>
+</tr>
+<tr>
+<td><code>attraction</code></td>
+<td>float</td>
+<td><code>10.0</code></td>
+<td>How hard edges pull their ends together. (min 0)</td>
+</tr>
+<tr>
+<td><code>gravity</code></td>
+<td>float</td>
+<td><code>30.0</code></td>
+<td>Pulls every node towards the centre, keeping pieces together. (min 0)</td>
+</tr>
+<tr>
+<td><code>speed</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>Step size. Higher moves faster but jitters more. (min 0.01)</td>
+</tr>
+<tr>
+<td><code>inertia</code></td>
+<td>float</td>
+<td><code>0.1</code></td>
+<td>Share of each step's movement carried into the next. (min 0, max 1) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>max_displacement</code></td>
+<td>float</td>
+<td><code>10.0</code></td>
+<td>Largest move of a node in one step. (min 0.01) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>freeze_balance</code></td>
+<td>bool</td>
+<td><code>True</code></td>
+<td>Slow down nodes that oscillate, so the layout settles.</td>
+</tr>
+<tr>
+<td><code>freeze_strength</code></td>
+<td>float</td>
+<td><code>80.0</code></td>
+<td>With <code>Freeze balance</code> on: how strongly oscillating nodes slow. (min 0) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>freeze_inertia</code></td>
+<td>float</td>
+<td><code>0.2</code></td>
+<td>With <code>Freeze balance</code> on: how long a node stays slowed after it oscillated. (min 0, max 1) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>outbound_attraction_distribution</code></td>
+<td>bool</td>
+<td><code>False</code></td>
+<td>Weaken the pull on high-degree nodes so hubs move to the edges.</td>
+</tr>
+<tr>
+<td><code>cooling</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>Divides every move; above 1 slows down. (min 0.01) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>theta</code></td>
+<td>float</td>
+<td><code>1.2</code></td>
+<td>Barnes-Hut accuracy. Lower = more exact and slower; higher = faster and coarser. 1.2 is a good balance; 0.5 is near-exact. (min 0.1, max 5) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>initial</code></td>
+<td><code>'auto'</code> | <code>'existing'</code> | <code>'pivot_mds'</code> | <code>'spectral'</code> | <code>'random'</code></td>
+<td><code>'auto'</code></td>
+<td><code>auto</code> keeps existing positions, otherwise PivotMDS for 1,000+ nodes and random positions for small graphs. <code>spectral</code> shows the overall shape fast, so big graphs settle sooner.</td>
+</tr>
+<tr>
+<td><code>threads</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>CPU threads to use. 0 = all cores. (min 0, max 1024) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>42</code></td>
+<td>Seed for random starting positions. (min 0) <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Jacomy%2C%20M.%2C%20Venturini%2C%20T.%2C%20Heymann%2C%20S.%20%26%20Bastian%2C%20M.%20%282014%29.%20ForceAtlas2%2C%20a%20continuous%20graph%20layout%20algorithm%20for%20handy%20network%20visualization%20designed%20for%20the%20Gephi%20software.%20PLoS%20ONE%209%286%29.">Jacomy, M., Venturini, T., Heymann, S. &amp; Bastian, M. (2014). ForceAtlas2, a continuous graph layout algorithm for handy network visualization designed for the Gephi software. PLoS ONE 9(6).</a></li>
+</ul>
+<h3 id="layout-forceatlas2">ForceAtlas2<a class="headerlink" href="#layout-forceatlas2" title="Permanent link">&para;</a></h3>
+<p>Connected nodes attract and all nodes repel, so communities tend to pull apart into visible clusters.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">forceatlas2</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Every node pushes every other node away (more strongly for well-connected nodes), every edge pulls its two ends together, and gravity keeps disconnected pieces from drifting off. The layout runs continuously: watch it and stop when it looks settled. Distances are only meaningful locally: nodes close together tend to share connections, but the absolute position and the angle of the picture mean nothing.</p>
+<p><strong>When to use.</strong> A good first choice for exploring most networks: social networks, co-occurrence, citations, web graphs. Try LinLog mode to make communities stand out more.</p>
+<p><strong>When not to use.</strong> Trees and strict hierarchies (use Tree), graphs where positions should reflect geography (use the geographic layout), or when you need distances to approximate shortest paths (use stress-based layouts).</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>iterations</code></td>
+<td>int</td>
+<td><code>500</code></td>
+<td>Most steps to run. In the app the layout runs until you stop it (or it settles). (min 0, max 1e+06)</td>
+</tr>
+<tr>
+<td><code>scaling</code></td>
+<td>float or <code>None</code></td>
+<td><code>None</code></td>
+<td>How strongly nodes push each other apart. Higher = a larger, sparser picture with more space between clusters. Auto (an empty box) uses the standard value for the graph's size: 10 under 100 nodes, otherwise 2. This sets the picture's overall size more than its shape; <code>Tighter clusters</code> and <code>Pull to centre</code> change the shape. (min 0.001)</td>
+</tr>
+<tr>
+<td><code>gravity</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>Pulls every node towards the centre. Raise it if parts of the graph drift away; lower it to let clusters spread out. Typical: 0.5-5. (min 0)</td>
+</tr>
+<tr>
+<td><code>strong_gravity</code></td>
+<td>bool</td>
+<td><code>False</code></td>
+<td>Makes <code>Pull to centre</code> keep its strength however far a node is, giving a rounder, more compact picture. Useful for graphs with many disconnected pieces.</td>
+</tr>
+<tr>
+<td><code>dissuade_hubs</code></td>
+<td>bool</td>
+<td><code>False</code></td>
+<td>Weakens the pull on highly connected nodes so hubs move to the edges and the nodes that point to them gather in the middle. Good for spotting 'authorities' in directed graphs.</td>
+</tr>
+<tr>
+<td><code>lin_log</code></td>
+<td>bool</td>
+<td><code>False</code></td>
+<td>Logarithmic attraction (Gephi's LinLog mode): makes clusters tighter and more clearly separated. Often the most readable choice for community structure. You may need to lower <code>Spread</code> afterwards.</td>
+</tr>
+<tr>
+<td><code>prevent_overlap</code></td>
+<td>bool</td>
+<td><code>False</code></td>
+<td>Keeps nodes apart by the size they're drawn at, as if one pixel were one layout unit. The gaps show on the canvas when nodes grow with zoom (Size with zoom, in the canvas's Nodes menu). Switch on only at the end, once the layout has settled: it slows convergence a lot.</td>
+</tr>
+<tr>
+<td><code>size_column</code></td>
+<td>str or <code>None</code></td>
+<td><code>None</code></td>
+<td>Node column giving each node's diameter for <code>Prevent overlap</code>. Empty = the size each node is drawn at. <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>edge_weight_influence</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>How much edge weights matter. 0 = ignore weights, 1 = proportional, above 1 exaggerates strong ties. (min 0)</td>
+</tr>
+<tr>
+<td><code>normalize_edge_weights</code></td>
+<td>bool</td>
+<td><code>False</code></td>
+<td>Rescale weights to 0-1 before <code>Follow edge weights</code> applies, so very large weights don't overwhelm everything. <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>invert_edge_weights</code></td>
+<td>bool</td>
+<td><code>False</code></td>
+<td>Use 1/weight. Turn on when weights are distances or costs (bigger = further apart) rather than strengths. <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>tolerance</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>How much jitter is tolerated. Higher = faster but jittery and less precise; lower = slower but steadier. Try 0.1 for small graphs and up to 10 for very large ones. (min 0.01)</td>
+</tr>
+<tr>
+<td><code>barnes_hut</code></td>
+<td>bool or <code>None</code></td>
+<td><code>None</code></td>
+<td>Approximates the push from distant groups of nodes, making each step O(n log n) instead of O(n²). Auto switches it on for graphs of 1,000 nodes or more.</td>
+</tr>
+<tr>
+<td><code>barnes_hut_theta</code></td>
+<td>float</td>
+<td><code>1.2</code></td>
+<td>How rough <code>Approximate repulsion (Barnes-Hut)</code> may be. Lower = more exact and slower; higher = faster and coarser. The default 1.2 is a good balance; 0.5 is near-exact. (min 0.1, max 5) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>temporal_anchoring</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>Dynamic graphs: while the timeline moves, pull each node back towards where it was, so the picture changes only where the graph does. 0 lets the layout drift freely; 1 is about as strong as a node's own edges. No effect on graphs without time. (min 0, max 10)</td>
+</tr>
+<tr>
+<td><code>x_column</code></td>
+<td>str or <code>None</code></td>
+<td><code>None</code></td>
+<td>Puts each node's left-right place at this column's value, e.g. a date for a timeline. The layout then only arranges up and down.</td>
+</tr>
+<tr>
+<td><code>y_column</code></td>
+<td>str or <code>None</code></td>
+<td><code>None</code></td>
+<td>Puts each node's up-down place at this column's value, e.g. 'type' for one band per kind of node. Categories become bands, biggest first.</td>
+</tr>
+<tr>
+<td><code>hold_exactly</code></td>
+<td>bool</td>
+<td><code>True</code></td>
+<td>On: nodes sit exactly on their <code>Fix X to</code> / <code>Fix Y to</code> value. Off: they may drift a little to untangle crowded spots.</td>
+</tr>
+<tr>
+<td><code>hold_strength</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>With <code>Hold exactly</code> off: how firmly nodes are pulled back to their value. Higher keeps them closer. (min 0.01, max 100) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>axis_length</code></td>
+<td>float or <code>None</code></td>
+<td><code>None</code></td>
+<td>How long a fixed axis is drawn. Lengthen it if nodes along it are cramped. Empty = scaled to the number of nodes. (min 0.001)</td>
+</tr>
+<tr>
+<td><code>gpu</code></td>
+<td>bool or <code>None</code></td>
+<td><code>None</code></td>
+<td>Run on the graphics card. Auto uses it when it's faster on this graph and this computer: graphs under 5,000 nodes stay on the CPU, and for bigger ones the first few steps run on both and the faster carries on. Switched on, it uses the GPU whenever there is one; switched off, always the CPU. If the GPU fails mid-run, the layout carries on on the CPU. <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>initial</code></td>
+<td><code>'auto'</code> | <code>'existing'</code> | <code>'pivot_mds'</code> | <code>'spectral'</code> | <code>'random'</code></td>
+<td><code>'auto'</code></td>
+<td><code>auto</code> keeps existing positions, otherwise PivotMDS for 1,000+ nodes and random positions for small graphs. <code>spectral</code> shows the overall shape fast, so big graphs settle sooner.</td>
+</tr>
+<tr>
+<td><code>threads</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>CPU threads to use. 0 = all cores. (min 0, max 1024) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>42</code></td>
+<td>Seed for random starting positions. (min 0) <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Jacomy%2C%20M.%2C%20Venturini%2C%20T.%2C%20Heymann%2C%20S.%20%26%20Bastian%2C%20M.%20%282014%29.%20ForceAtlas2%2C%20a%20continuous%20graph%20layout%20algorithm%20for%20handy%20network%20visualization%20designed%20for%20the%20Gephi%20software.%20PLoS%20ONE%209%286%29.">Jacomy, M., Venturini, T., Heymann, S. &amp; Bastian, M. (2014). ForceAtlas2, a continuous graph layout algorithm for handy network visualization designed for the Gephi software. PLoS ONE 9(6).</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Noack%2C%20A.%20%282007%29.%20Energy%20models%20for%20graph%20clustering.%20Journal%20of%20Graph%20Algorithms%20and%20Applications%2011%282%29.">Noack, A. (2007). Energy models for graph clustering. Journal of Graph Algorithms and Applications 11(2).</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Barnes%2C%20J.%20%26%20Hut%2C%20P.%20%281986%29.%20A%20hierarchical%20O%28N%20log%20N%29%20force-calculation%20algorithm.%20Nature%20324.">Barnes, J. &amp; Hut, P. (1986). A hierarchical O(N log N) force-calculation algorithm. Nature 324.</a></li>
+</ul>
+<h3 id="layout-fruchterman_reingold">Fruchterman-Reingold<a class="headerlink" href="#layout-fruchterman_reingold" title="Permanent link">&para;</a></h3>
+<p>Evenly spread layout: nodes keep an even distance, filling a round area.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">fruchterman_reingold</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Every pair of nodes repels and every edge attracts, balanced so that connected nodes sit about one 'natural length' apart, with the length set by the area and the number of nodes. This is Gephi's version of the method: gravity keeps the drawing round, where the original paper used a frame and a cooling schedule. It aims for an even, tidy drawing; clusters separate less than with ForceAtlas2.</p>
+<p><strong>When to use.</strong> Small to medium graphs where an even, uncluttered drawing matters more than showing communities: diagrams, meshes, sparse networks.</p>
+<p><strong>When not to use.</strong> Graphs with strong community structure (ForceAtlas2 LinLog separates them better) or very large graphs where it needs many iterations.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>iterations</code></td>
+<td>int</td>
+<td><code>1000</code></td>
+<td>Most steps to run. In the app the layout runs until you stop it (or it settles). (min 0, max 1e+06)</td>
+</tr>
+<tr>
+<td><code>area</code></td>
+<td>float</td>
+<td><code>10000.0</code></td>
+<td>How much room the drawing gets. Larger = more space between nodes. (min 1)</td>
+</tr>
+<tr>
+<td><code>gravity</code></td>
+<td>float</td>
+<td><code>10.0</code></td>
+<td>Pulls every node towards the centre. Higher = a rounder, tighter disc. (min 0)</td>
+</tr>
+<tr>
+<td><code>speed</code></td>
+<td>float</td>
+<td><code>10.0</code></td>
+<td>Step size. 1 is very slow; 10 settles in a few hundred steps. (min 0.01)</td>
+</tr>
+<tr>
+<td><code>theta</code></td>
+<td>float</td>
+<td><code>1.2</code></td>
+<td>Barnes-Hut accuracy. Lower = more exact and slower; higher = faster and coarser. 1.2 is a good balance; 0.5 is near-exact. (min 0.1, max 5) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>initial</code></td>
+<td><code>'auto'</code> | <code>'existing'</code> | <code>'pivot_mds'</code> | <code>'spectral'</code> | <code>'random'</code></td>
+<td><code>'auto'</code></td>
+<td><code>auto</code> keeps existing positions, otherwise PivotMDS for 1,000+ nodes and random positions for small graphs. <code>spectral</code> shows the overall shape fast, so big graphs settle sooner.</td>
+</tr>
+<tr>
+<td><code>threads</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>CPU threads to use. 0 = all cores. (min 0, max 1024) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>42</code></td>
+<td>Seed for random starting positions. (min 0) <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Fruchterman%2C%20T.%20M.%20J.%20%26%20Reingold%2C%20E.%20M.%20%281991%29.%20Graph%20drawing%20by%20force-directed%20placement.%20Software%3A%20Practice%20and%20Experience%2021%2811%29.">Fruchterman, T. M. J. &amp; Reingold, E. M. (1991). Graph drawing by force-directed placement. Software: Practice and Experience 21(11).</a></li>
+</ul>
+<h3 id="layout-yifan_hu">Yifan Hu<a class="headerlink" href="#layout-yifan_hu" title="Permanent link">&para;</a></h3>
+<p>Fast, settling force layout that lays out a simplified graph first, then refines it.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">yifan_hu</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>A spring-electrical model: nodes repel, edges pull to a natural length. With 'Multilevel' on, the graph is first shrunk by repeatedly merging neighbouring nodes; the smallest version is laid out, then each larger version starts from the previous layout and is refined. This helps avoid the tangles a single-level layout can get stuck in, and makes it fast. The step size adapts automatically and the layout stops by itself once nodes barely move.</p>
+<p><strong>When to use.</strong> An overall layout of medium and large graphs that finishes on its own: meshes, infrastructure, sparse networks, and as a starting point for ForceAtlas2.</p>
+<p><strong>When not to use.</strong> When community separation is the point (ForceAtlas2 LinLog is clearer), or for trees (use Tree).</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>iterations</code></td>
+<td>int</td>
+<td><code>3000</code></td>
+<td>Most steps to run. In the app the layout runs until you stop it (or it settles). (min 0, max 1e+06)</td>
+</tr>
+<tr>
+<td><code>optimal_distance</code></td>
+<td>float</td>
+<td><code>100.0</code></td>
+<td>Natural edge length. Scales the whole drawing. (min 0.01)</td>
+</tr>
+<tr>
+<td><code>relative_strength</code></td>
+<td>float</td>
+<td><code>0.2</code></td>
+<td>How hard nodes push apart compared with how hard edges pull. Higher = clusters spread further apart. (min 0.001)</td>
+</tr>
+<tr>
+<td><code>multilevel</code></td>
+<td>bool</td>
+<td><code>True</code></td>
+<td>Lay out simplified versions of the graph first, then refine. Faster and avoids tangles; switch off to refine an existing layout.</td>
+</tr>
+<tr>
+<td><code>proportional</code></td>
+<td>bool</td>
+<td><code>False</code></td>
+<td>Move nodes in proportion to their force (the strongest moves a full step) rather than all by the same step, as Gephi's Yifan Hu Proportional does: calmer, slower refinement.</td>
+</tr>
+<tr>
+<td><code>step_ratio</code></td>
+<td>float</td>
+<td><code>0.95</code></td>
+<td>How fast the step shrinks when the layout stops improving. Closer to 1 = slower, more careful. (min 0.5, max 0.999) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>adaptive_cooling</code></td>
+<td>bool</td>
+<td><code>True</code></td>
+<td>Grow the step again while the layout keeps improving (Hu's adaptive scheme). <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>convergence</code></td>
+<td>float</td>
+<td><code>0.0001</code></td>
+<td>Stop once nodes move less than this fraction of <code>Edge length</code> per step. (min 0) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>theta</code></td>
+<td>float</td>
+<td><code>1.2</code></td>
+<td>Barnes-Hut accuracy. Lower = more exact and slower; higher = faster and coarser. 1.2 is a good balance; 0.5 is near-exact. (min 0.1, max 5) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>initial</code></td>
+<td><code>'auto'</code> | <code>'existing'</code> | <code>'pivot_mds'</code> | <code>'spectral'</code> | <code>'random'</code></td>
+<td><code>'auto'</code></td>
+<td><code>auto</code> keeps existing positions, otherwise PivotMDS for 1,000+ nodes and random positions for small graphs. <code>spectral</code> shows the overall shape fast, so big graphs settle sooner.</td>
+</tr>
+<tr>
+<td><code>threads</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>CPU threads to use. 0 = all cores. (min 0, max 1024) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>42</code></td>
+<td>Seed for random starting positions and jitter. (min 0) <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Hu%2C%20Y.%20%282005%29.%20Efficient%2C%20high-quality%20force-directed%20graph%20drawing.%20The%20Mathematica%20Journal%2010%281%29.">Hu, Y. (2005). Efficient, high-quality force-directed graph drawing. The Mathematica Journal 10(1).</a></li>
+</ul>
+<h2 id="geometric">Geometric<a class="headerlink" href="#geometric" title="Permanent link">&para;</a></h2>
+<h3 id="layout-columns">Columns as X and Y<a class="headerlink" href="#layout-columns" title="Permanent link">&para;</a></h3>
+<p>Places nodes by two numeric columns: one across, one up.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">columns</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Each node goes where its two values put it, like a scatter plot: the first column across, the second up. Both use the same scale, so distances keep their meaning. Nodes missing either value are lined up below the points. A table of points with coordinates and no links (a UMAP, t-SNE or PCA embedding, or two survey scores) opens this way straight away.</p>
+<p><strong>When to use.</strong> Embeddings and projections computed elsewhere, positions from another tool, or any two measures you want to read the network against.</p>
+<p><strong>When not to use.</strong> Latitude and longitude: use Geographic, which projects them.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>x</code></td>
+<td>str or <code>None</code></td>
+<td><code>None</code></td>
+<td>Numeric column for the horizontal position. Empty looks for a coordinate pair by name, such as umap_1 and umap_2 or PC1 and PC2.</td>
+</tr>
+<tr>
+<td><code>y</code></td>
+<td>str or <code>None</code></td>
+<td><code>None</code></td>
+<td>Numeric column for the vertical position (larger values higher up). Empty takes the partner of <code>Across</code>.</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>float or <code>None</code></td>
+<td><code>None</code></td>
+<td>Width or height of the points, whichever is larger, in layout units. Empty keeps the drawing about its current size; 0 uses the values as they are. (min 0)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="layout-geo">Geographic<a class="headerlink" href="#layout-geo" title="Permanent link">&para;</a></h3>
+<p>Places nodes on a map from latitude and longitude attributes.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">geo</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Longitude becomes x and latitude y (north up), using the Mercator projection (the familiar web map) or a plain latitude/longitude grid. Nodes without coordinates are lined up below the map.</p>
+<p><strong>When to use.</strong> Airports, cities, sensors, offices: anything where place matters.</p>
+<p><strong>When not to use.</strong> Data without reliable coordinates.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>latitude</code></td>
+<td>str or <code>None</code></td>
+<td><code>None</code></td>
+<td>Column holding latitude in degrees. Empty looks for a column named lat or latitude.</td>
+</tr>
+<tr>
+<td><code>longitude</code></td>
+<td>str or <code>None</code></td>
+<td><code>None</code></td>
+<td>Column holding longitude in degrees. Empty looks for a column named lon, lng or longitude.</td>
+</tr>
+<tr>
+<td><code>projection</code></td>
+<td><code>'mercator'</code> | <code>'equirectangular'</code></td>
+<td><code>'mercator'</code></td>
+<td><code>mercator</code> preserves shapes (stretches near the poles); <code>equirectangular</code> plots degrees directly.</td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td>float</td>
+<td><code>10.0</code></td>
+<td>Layout units per degree of longitude. (min 0.0001)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="layout-mirror">Mirror<a class="headerlink" href="#layout-mirror" title="Permanent link">&para;</a></h3>
+<p>Flips the drawing left-right or top-bottom.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">mirror</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>When to use.</strong> Matching the orientation of another figure.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>axis</code></td>
+<td><code>'horizontal'</code> | <code>'vertical'</code></td>
+<td><code>'horizontal'</code></td>
+<td><code>horizontal</code> swaps left and right; <code>vertical</code> swaps top and bottom.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="layout-random">Random<a class="headerlink" href="#layout-random" title="Permanent link">&para;</a></h3>
+<p>Scatters nodes uniformly at random in a square.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>A neutral starting point: forgets the current layout entirely.</p>
+<p><strong>When to use.</strong> Starting a force layout afresh, or checking that a pattern isn't an artefact of the previous layout.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>size</code></td>
+<td>float or <code>None</code></td>
+<td><code>None</code></td>
+<td>Side of the square. Empty = about the current drawing's size. (min 0)</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>42</code></td>
+<td>Seed for the random positions. (min 0) <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="layout-rotate">Rotate<a class="headerlink" href="#layout-rotate" title="Permanent link">&para;</a></h3>
+<p>Turns the drawing around its centre.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Force layouts have no 'up': rotating changes nothing but the view.</p>
+<p><strong>When to use.</strong> Putting a long axis horizontal, or matching another figure.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>angle</code></td>
+<td>float</td>
+<td><code>90.0</code></td>
+<td>Degrees anticlockwise (negative = clockwise). (min -360, max 360, °)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="layout-scale">Scale<a class="headerlink" href="#layout-scale" title="Permanent link">&para;</a></h3>
+<p>Spreads the drawing out (or draws it in) around its centre.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Expands or contracts every position about the centre. Since node sizes are in screen pixels, expanding makes room between nodes at the same zoom.</p>
+<p><strong>When to use.</strong> Making room for labels or big nodes, or pulling a sparse drawing in.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>factor</code></td>
+<td>float</td>
+<td><code>1.2</code></td>
+<td>Above 1 expands; below 1 contracts. (min 0.01, max 100)</td>
+</tr>
+</tbody>
+</table>
+<p>API: <a class="autorefs autorefs-internal" title="            Scale" href="../../api/layout/#tangle.layout.Scale"><code>tangle.layout.Scale</code></a></p>
+<h2 id="overlap-removal">Overlap removal<a class="headerlink" href="#overlap-removal" title="Permanent link">&para;</a></h2>
+<h3 id="layout-label_adjust">Label Adjust<a class="headerlink" href="#layout-label_adjust" title="Permanent link">&para;</a></h3>
+<p>Moves nodes so that their labels don't overlap each other or other nodes.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">label_adjust</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Treats each node plus its label (drawn to its right, at its label size) as a box, and pushes overlapping boxes apart a little at a time until none overlap. Label widths are estimated from the text. Stops by itself when done. The same idea as Gephi's Label Adjust layout, by Mathieu Jacomy.</p>
+<p><strong>When to use.</strong> Before exporting a labelled figure, once the layout is final. Works best with a few hundred labelled nodes.</p>
+<p><strong>When not to use.</strong> On large graphs where most labels are hidden anyway: it would spread the whole graph out for labels you never see.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>iterations</code></td>
+<td>int</td>
+<td><code>2000</code></td>
+<td>Most steps to run. In the app the layout runs until you stop it (or it settles). (min 0, max 1e+06)</td>
+</tr>
+<tr>
+<td><code>margin</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>Extra space around every label, in pixels. (min 0, px)</td>
+</tr>
+<tr>
+<td><code>speed</code></td>
+<td>float</td>
+<td><code>0.8</code></td>
+<td>Share of each overlap removed per step. Lower = gentler, slower. (min 0.05, max 1)</td>
+</tr>
+<tr>
+<td><code>ratio</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>Multiplies every label's box. (min 0.1, max 10) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>pixels_per_unit</code></td>
+<td>float or <code>None</code></td>
+<td><code>None</code></td>
+<td>Screen pixels per layout unit: the zoom at which nodes must not overlap. Empty = as if the whole drawing were 1,000 pixels across. The app fills in its current zoom. (min 0) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>initial</code></td>
+<td><code>'auto'</code> | <code>'existing'</code> | <code>'pivot_mds'</code> | <code>'spectral'</code> | <code>'random'</code></td>
+<td><code>'existing'</code></td>
+<td>Usually the current layout. <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>threads</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>CPU threads to use. 0 = all cores. (min 0, max 1024) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>42</code></td>
+<td>Seed for random starting positions. (min 0) <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="layout-noverlap">Noverlap<a class="headerlink" href="#layout-noverlap" title="Permanent link">&para;</a></h3>
+<p>Nudges nodes apart until none overlap, keeping the overall picture.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">noverlap</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Finds every pair of nodes whose circles overlap (using their drawn sizes, scaled by 'Ratio' plus a 'Margin') and pushes them apart a little at a time. Nodes move only as far as needed, so clusters and shapes are largely kept. Stops by itself once nothing overlaps. The same idea as Gephi's Noverlap layout, by Mathieu Jacomy.</p>
+<p><strong>When to use.</strong> The finishing touch after ForceAtlas2 or Yifan Hu, especially when nodes are sized by a measure and big nodes hide small ones.</p>
+<p><strong>When not to use.</strong> To untangle a graph: it only removes overlaps. Run a force layout first.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>iterations</code></td>
+<td>int</td>
+<td><code>2000</code></td>
+<td>Most steps to run. In the app the layout runs until you stop it (or it settles). (min 0, max 1e+06)</td>
+</tr>
+<tr>
+<td><code>ratio</code></td>
+<td>float</td>
+<td><code>1.2</code></td>
+<td>Multiplies node sizes: above 1 leaves more room. (min 0.1, max 10)</td>
+</tr>
+<tr>
+<td><code>margin</code></td>
+<td>float</td>
+<td><code>2.0</code></td>
+<td>Extra space around every node, in pixels. (min 0, px)</td>
+</tr>
+<tr>
+<td><code>speed</code></td>
+<td>float</td>
+<td><code>0.8</code></td>
+<td>Share of each overlap removed per step. Lower = gentler, slower. (min 0.05, max 1)</td>
+</tr>
+<tr>
+<td><code>size_column</code></td>
+<td>str or <code>None</code></td>
+<td><code>None</code></td>
+<td>Node column giving diameters in pixels. Empty = the sizes nodes are drawn at. <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>pixels_per_unit</code></td>
+<td>float or <code>None</code></td>
+<td><code>None</code></td>
+<td>Screen pixels per layout unit: the zoom at which nodes must not overlap. Empty = as if the whole drawing were 1,000 pixels across. The app fills in its current zoom. (min 0) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>initial</code></td>
+<td><code>'auto'</code> | <code>'existing'</code> | <code>'pivot_mds'</code> | <code>'spectral'</code> | <code>'random'</code></td>
+<td><code>'existing'</code></td>
+<td>Usually the current layout. <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>threads</code></td>
+<td>int</td>
+<td><code>0</code></td>
+<td>CPU threads to use. 0 = all cores. (min 0, max 1024) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>42</code></td>
+<td>Seed for random starting positions. (min 0) <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<h2 id="structured">Structured<a class="headerlink" href="#structured" title="Permanent link">&para;</a></h2>
+<h3 id="layout-anchor_by_type">Anchor by type<a class="headerlink" href="#layout-anchor_by_type" title="Permanent link">&para;</a></h3>
+<p>Places one kind of node first (links, topics) and gathers everything else around the anchors it links to.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">anchor_by_type</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>The anchors are the nodes whose <code>Anchor column</code> has the value in <code>Anchors</code>, such as every 'url'. They are placed first; then, in waves outward, every other node goes to the weighted average of its placed neighbours, so an account sits among the links it shared and an account linked to two clusters sits between them. Nodes that never reach an anchor are packed to one side. Uses the same placement as Audience map. Run Noverlap afterwards to separate nodes stacked on the same spot.</p>
+<p><strong>When to use.</strong> Two-kind or many-kind graphs where one kind is small and meaningful: accounts and the links or hashtags they share, papers and venues, people and the groups they join. Handles a million accounts around a few thousand links in seconds, which ForceAtlas2 struggles with.</p>
+<p><strong>When not to use.</strong> Graphs with one kind of node and no natural anchors (use ForceAtlas2), or when the anchor side is the big one: pick the smaller kind as <code>Anchors</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>anchors</code></td>
+<td>str or <code>None</code></td>
+<td><code>None</code></td>
+<td>Which nodes are placed first: those whose <code>Anchor column</code> has this value, such as 'url'. Empty = the least common value, usually the right choice.</td>
+</tr>
+<tr>
+<td><code>anchor_column</code></td>
+<td>str</td>
+<td><code>'type'</code></td>
+<td>The column <code>Anchors</code> looks in. Leave it on 'type' to anchor one kind of node. <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>place_anchors_by</code></td>
+<td><code>'shared_neighbours'</code> | <code>'current_positions'</code> | <code>'circle'</code></td>
+<td><code>'shared_neighbours'</code></td>
+<td><code>shared neighbours</code> puts anchors with a common audience close together. <code>current positions</code> keeps a layout you already like.</td>
+</tr>
+<tr>
+<td><code>use_weights</code></td>
+<td>bool</td>
+<td><code>True</code></td>
+<td>Heavier links count more, so an account sits nearer the link it shared most.</td>
+</tr>
+<tr>
+<td><code>spread</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>How far nodes fan out around their anchors. Raise it to see how many nodes share each anchor. (min 0, max 5)</td>
+</tr>
+<tr>
+<td><code>spacing</code></td>
+<td>float or <code>None</code></td>
+<td><code>None</code></td>
+<td>Distance between nodes. Empty = keeps the drawing its current size. (min 0) <em>Advanced.</em></td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>42</code></td>
+<td>Seed for placing anchors by shared neighbours. (min 0) <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="layout-audience_map">Audience map<a class="headerlink" href="#layout-audience_map" title="Permanent link">&para;</a></h3>
+<p>Pins each audience group in place and puts every node between the groups it belongs to or influences.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">audience_map</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Run 'Audiences and influencers' first. Each audience group gets an anchor, biggest groups first around a circle. A node sits at the weighted average of the anchors: by how much it belongs to each group, or, for nodes nobody influenced (outlets, sources), by where its influence lands. Pure members fill their group's disc; bridges and broad influencers sit between groups.</p>
+<p><strong>When to use.</strong> Reading an audience result: who bridges which audiences, which influencers reach several.</p>
+<p><strong>When not to use.</strong> Before running Audiences and influencers (there is nothing to place by).</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>place_by</code></td>
+<td><code>'belonging'</code> | <code>'influence'</code></td>
+<td><code>'belonging'</code></td>
+<td><code>belonging</code>: place audience members by how much they belong to each group (influencers with no audience data by their influence). <code>influence</code>: place every node by where its influence lands (nodes that influenced nobody by belonging).</td>
+</tr>
+<tr>
+<td><code>spacing</code></td>
+<td>float or <code>None</code></td>
+<td><code>None</code></td>
+<td>Distance between nodes. Empty = keeps about the current size. (min 0)</td>
+</tr>
+<tr>
+<td><code>gap</code></td>
+<td>float</td>
+<td><code>3.0</code></td>
+<td>Space between group discs, as a multiple of the node spacing. More room makes the in-between nodes easier to see. (min 0) <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="layout-circular">Circular<a class="headerlink" href="#layout-circular" title="Permanent link">&para;</a></h3>
+<p>Places nodes evenly around a circle, optionally ordered by an attribute.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">circular</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Edges become chords, so ordering matters: sort by a community to see links within and between groups, or by degree to see whether hubs link to hubs.</p>
+<p><strong>When to use.</strong> Small and medium graphs, ordered comparisons, chord-diagram style views.</p>
+<p><strong>When not to use.</strong> Thousands of nodes with many edges: the chords become a solid disc.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>order_by</code></td>
+<td>str or <code>None</code></td>
+<td><code>None</code></td>
+<td>Node column to sort by. Empty = the nodes' own order.</td>
+</tr>
+<tr>
+<td><code>descending</code></td>
+<td>bool</td>
+<td><code>False</code></td>
+<td>Sort from largest to smallest.</td>
+</tr>
+<tr>
+<td><code>radius</code></td>
+<td>float or <code>None</code></td>
+<td><code>None</code></td>
+<td>Circle radius. Empty = about the current drawing's size. (min 0)</td>
+</tr>
+<tr>
+<td><code>clockwise</code></td>
+<td>bool</td>
+<td><code>False</code></td>
+<td>Go round clockwise.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="layout-group_by">Group by attribute<a class="headerlink" href="#layout-group_by" title="Permanent link">&para;</a></h3>
+<p>Gathers each category (community, type, country) into its own disc.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">group_by</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">attribute</span><span class="o">=...</span><span class="p">)</span>
+</code></pre></div>
+<p>Nodes with the same value are packed into a disc, biggest groups first; with 'Order by' set, the highest values sit at each disc's centre. Edges between discs show how groups connect.</p>
+<p><strong>When to use.</strong> Comparing groups side by side after community detection, or laying out a heterogeneous graph by node type.</p>
+<p><strong>When not to use.</strong> When the groups themselves are what you want to discover.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>attribute</code></td>
+<td>str</td>
+<td>required</td>
+<td>Node column whose values define the groups.</td>
+</tr>
+<tr>
+<td><code>order_by</code></td>
+<td>str or <code>None</code></td>
+<td><code>'@degree'</code></td>
+<td>Within each disc, the highest values go in the middle. Empty = node order.</td>
+</tr>
+<tr>
+<td><code>arrangement</code></td>
+<td><code>'auto'</code> | <code>'circle'</code> | <code>'grid'</code></td>
+<td><code>'auto'</code></td>
+<td>Groups around a circle, or in rows. <code>auto</code> uses a circle for up to 12 groups.</td>
+</tr>
+<tr>
+<td><code>spacing</code></td>
+<td>float or <code>None</code></td>
+<td><code>None</code></td>
+<td>Distance between nodes. Empty = keeps about the current size. (min 0)</td>
+</tr>
+<tr>
+<td><code>gap</code></td>
+<td>float</td>
+<td><code>1.5</code></td>
+<td>Space between groups, as a multiple of <code>Spacing</code>. (min 0) <em>Advanced.</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="layout-group_in_a_box">Group-in-a-Box<a class="headerlink" href="#layout-group_in_a_box" title="Permanent link">&para;</a></h3>
+<p>Gives each group (a community, or any column) its own box, sized by how many nodes it has, and lays the group out inside it.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">group_in_a_box</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Turns one hairball into a set of boxes you can compare side by side. Boxes are a treemap (fills the screen; area shows group size), the largest group in the middle with the rest round it, or placed by the links between groups. Groups under 3 nodes share one 'Small groups' box. Inside, each group gets its own ForceAtlas2 run on its own edges (in parallel), or is packed or put on a circle with its top nodes first. Links between boxes stay drawn: use the Inter-edges and Intra-edges filters to hide or isolate them.</p>
+<p><strong>When to use.</strong> After community detection, to see every community's inner structure at once and compare them; on big graphs where one ForceAtlas2 picture is a hairball.</p>
+<p><strong>When not to use.</strong> When the links between groups are the story: they become long lines across the boxes. Use ForceAtlas2 or Group by attribute instead.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>group_by</code></td>
+<td>str</td>
+<td><code>'modularity_class'</code></td>
+<td>One box per value. Run Modularity first to box its communities, or pick any column.</td>
+</tr>
+<tr>
+<td><code>arrange</code></td>
+<td><code>'treemap'</code> | <code>'around_largest'</code> | <code>'by_links'</code></td>
+<td><code>'treemap'</code></td>
+<td><code>treemap</code> fills the screen and shows group sizes. <code>by links</code> puts groups that link to each other side by side.</td>
+</tr>
+<tr>
+<td><code>inside</code></td>
+<td><code>'forceatlas2'</code> | <code>'packed'</code> | <code>'circle'</code></td>
+<td><code>'forceatlas2'</code></td>
+<td><code>forceatlas2</code> shows each group's inner structure. <code>packed</code> is instant, with key nodes in the middle.</td>
+</tr>
+<tr>
+<td><code>order_by</code></td>
+<td>str or <code>None</code></td>
+<td><code>'@degree'</code></td>
+<td>With <code>packed</code> or <code>circle</code>: the top nodes go first, in the middle of the box or at the top of the circle.</td>
+</tr>
+<tr>
+<td><code>box_gap</code></td>
+<td>float</td>
+<td><code>1.5</code></td>
+<td>Space between boxes, room for box outlines and their names. Raise it if edges between boxes hide where one box ends. (min 0, max 3)</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>int</td>
+<td><code>42</code></td>
+<td>Random seed: the same seed gives the same layout.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Rodrigues%2C%20E.%20M.%2C%20Milic-Frayling%2C%20N.%2C%20Smith%2C%20M.%2C%20Shneiderman%2C%20B.%20%26%20Hansen%2C%20D.%20%282011%29.%20Group-in-a-Box%20layout%20for%20multi-faceted%20analysis%20of%20communities.%20IEEE%20SocialCom%202011.">Rodrigues, E. M., Milic-Frayling, N., Smith, M., Shneiderman, B. &amp; Hansen, D. (2011). Group-in-a-Box layout for multi-faceted analysis of communities. IEEE SocialCom 2011.</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Chaturvedi%2C%20S.%2C%20Dunne%2C%20C.%2C%20Ashktorab%2C%20Z.%20et%20al.%20%282014%29.%20Group-in-a-Box%20meta-layouts%20for%20topological%20clusters%20and%20attribute-based%20groups%3A%20space-efficient%20visualizations%20of%20network%20communities%20and%20their%20ties.%20Computer%20Graphics%20Forum%2033%288%29.">Chaturvedi, S., Dunne, C., Ashktorab, Z. et al. (2014). Group-in-a-Box meta-layouts for topological clusters and attribute-based groups: space-efficient visualizations of network communities and their ties. Computer Graphics Forum 33(8).</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Bruls%2C%20M.%2C%20Huizing%2C%20K.%20%26%20van%20Wijk%2C%20J.%20J.%20%282000%29.%20Squarified%20treemaps.%20Data%20Visualization%202000.">Bruls, M., Huizing, K. &amp; van Wijk, J. J. (2000). Squarified treemaps. Data Visualization 2000.</a></li>
+</ul>
+<h3 id="layout-hive_plot">Hive plot<a class="headerlink" href="#layout-hive_plot" title="Permanent link">&para;</a></h3>
+<p>Puts each node type on its own axis from the centre, with distance along the axis from a number such as degree, to compare how the types connect.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">hive_plot</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>One axis per value of <code>Axes from</code>, evenly spaced round the centre, biggest first; past 8 values the smallest share an 'Other' axis. Distance along an axis comes from <code>Position by</code>: by rank by default, so a few hubs don't squash everyone else near the centre, or by value. Positions are rules, not forces, so two graphs drawn this way can be compared directly. Turn on Curved edges (command palette) for the classic look.</p>
+<p><strong>When to use.</strong> Graphs with a few node or account types (people, teams, projects; accounts, posts, links) where the question is which types link to which, and how busy the linking nodes are.</p>
+<p><strong>When not to use.</strong> Graphs of one type, or thousands of edges between the same two axes: filter first. Links within a type run along its axis and are hard to see.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>axes_from</code></td>
+<td>str</td>
+<td><code>'type'</code></td>
+<td>One axis per value. Compare how each node type connects to the others.</td>
+</tr>
+<tr>
+<td><code>position_by</code></td>
+<td>str</td>
+<td><code>'@degree'</code></td>
+<td>Distance along the axis. Busy nodes sit far out, quiet ones near the centre.</td>
+</tr>
+<tr>
+<td><code>by_rank</code></td>
+<td>bool</td>
+<td><code>True</code></td>
+<td>Space nodes by their rank on the axis, so a few hubs don't squash the rest. Turn off to use the values themselves.</td>
+</tr>
+<tr>
+<td><code>axis_length</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>Lengthens the axes when nodes crowd along them. (min 0.2, max 5)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Krzywinski%2C%20M.%2C%20Birol%2C%20I.%2C%20Jones%2C%20S.%20J.%20M.%20%26%20Marra%2C%20M.%20A.%20%282012%29.%20Hive%20plots%3A%20rational%20approach%20to%20visualizing%20networks.%20Briefings%20in%20Bioinformatics%2013%285%29.">Krzywinski, M., Birol, I., Jones, S. J. M. &amp; Marra, M. A. (2012). Hive plots: rational approach to visualizing networks. Briefings in Bioinformatics 13(5).</a></li>
+</ul>
+<h3 id="layout-layers">Layers<a class="headerlink" href="#layout-layers" title="Permanent link">&para;</a></h3>
+<p>Puts each node type (or any category) on its own line and orders the lines so edges between them cross as little as possible.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">layers</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>One straight line per value of <code>Layer by</code>. Along each line, nodes are ordered to reduce crossings with the neighbouring lines: each node moves to the average place of its neighbours on the next line, sweeping down and up, then single nodes are moved and swapped while that removes crossings. Accounts that share links line up opposite those links, so groups tend to show as blocks. Only edges between neighbouring lines count; edges that skip a line are drawn as they fall.</p>
+<p><strong>When to use.</strong> Clear diagrams of two- or three-kind graphs (accounts and links; authors, papers and venues) for papers and slides, on a filtered selection.</p>
+<p><strong>When not to use.</strong> More than a few thousand nodes per line (over 5,000 the lines are too crowded to read: filter first, or use Anchor by type, which covers the same data at full scale).</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>layer_by</code></td>
+<td>str</td>
+<td><code>'type'</code></td>
+<td>One line per value of this column. Leave it on 'type' to see which kinds of node link to which.</td>
+</tr>
+<tr>
+<td><code>layer_order</code></td>
+<td>str or <code>None</code></td>
+<td><code>None</code></td>
+<td>The lines' order, values separated by commas, e.g. 'author, paper, venue'. Put the kind you care about in the middle. Empty = biggest first.</td>
+</tr>
+<tr>
+<td><code>direction</code></td>
+<td><code>'rows'</code> | <code>'columns'</code></td>
+<td><code>'rows'</code></td>
+<td><code>rows</code> runs the lines across; <code>columns</code> runs them down, which suits long labels.</td>
+</tr>
+<tr>
+<td><code>order_within</code></td>
+<td><code>'fewest_crossings'</code> | <code>'by_column'</code> | <code>'node_order'</code></td>
+<td><code>'fewest_crossings'</code></td>
+<td><code>fewest crossings</code> lines up linked nodes, so groups that share links show as blocks. <code>by column</code> sorts by <code>Order by</code>.</td>
+</tr>
+<tr>
+<td><code>order_by</code></td>
+<td>str or <code>None</code></td>
+<td><code>None</code></td>
+<td>With <code>by column</code>: sorts the lines that have this column, e.g. by time; the other lines are arranged to match.</td>
+</tr>
+<tr>
+<td><code>layer_gap</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>Space between lines. Raise it to make edges between lines easier to follow. (min 0.2, max 5)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Sugiyama%2C%20K.%2C%20Tagawa%2C%20S.%20%26%20Toda%2C%20M.%20%281981%29.%20Methods%20for%20visual%20understanding%20of%20hierarchical%20system%20structures.%20IEEE%20Transactions%20on%20Systems%2C%20Man%2C%20and%20Cybernetics%2011%282%29.">Sugiyama, K., Tagawa, S. &amp; Toda, M. (1981). Methods for visual understanding of hierarchical system structures. IEEE Transactions on Systems, Man, and Cybernetics 11(2).</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Eades%2C%20P.%20%26%20Wormald%2C%20N.%20C.%20%281994%29.%20Edge%20crossings%20in%20drawings%20of%20bipartite%20graphs.%20Algorithmica%2011%284%29.">Eades, P. &amp; Wormald, N. C. (1994). Edge crossings in drawings of bipartite graphs. Algorithmica 11(4).</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Barth%2C%20W.%2C%20J%C3%BCnger%2C%20M.%20%26%20Mutzel%2C%20P.%20%282002%29.%20Simple%20and%20efficient%20bilayer%20cross%20counting.%20Graph%20Drawing%202002%2C%20LNCS%202528.">Barth, W., Jünger, M. &amp; Mutzel, P. (2002). Simple and efficient bilayer cross counting. Graph Drawing 2002, LNCS 2528.</a></li>
+</ul>
+<h3 id="layout-rings">Rings<a class="headerlink" href="#layout-rings" title="Permanent link">&para;</a></h3>
+<p>Puts nodes on concentric circles, one per value or band of a column, like a target: the core in the middle, the periphery on the rim.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">rings</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Each value of <code>Ring by</code> gets a ring; numbers with many values are split into <code>Rings</code> bands of about equal size, the highest in the middle. Around each ring, nodes are ordered so linked nodes sit at similar angles (the same crossing reduction as Layers, with rings for lines), which keeps edges between rings short. Rings are spaced so their nodes fit.</p>
+<p><strong>When to use.</strong> Showing core and periphery (Ring by k-core), a ranking (PageRank, degree) or node types as a target that reads the same on every dataset.</p>
+<p><strong>When not to use.</strong> Thousands of nodes with many edges: the edges between rings fill the disc. Filter first, to one community or the top nodes.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ring_by</code></td>
+<td>str</td>
+<td><code>'@degree'</code></td>
+<td>One ring per value, or per band of a number. Use k-core's 'kcore' to see the tightly knit core in the middle.</td>
+</tr>
+<tr>
+<td><code>rings</code></td>
+<td>int</td>
+<td><code>10</code></td>
+<td>How many bands a number with many values is split into. (min 2, max 20)</td>
+</tr>
+<tr>
+<td><code>highest_in_middle</code></td>
+<td>bool</td>
+<td><code>True</code></td>
+<td>Top values at the centre, like a target. Turn off to put them on the rim.</td>
+</tr>
+<tr>
+<td><code>order_within</code></td>
+<td><code>'fewest_crossings'</code> | <code>'by_column'</code> | <code>'node_order'</code></td>
+<td><code>'fewest_crossings'</code></td>
+<td><code>fewest crossings</code> puts linked nodes at similar angles, so edges between rings stay short. <code>by column</code> sorts by <code>Order by</code>.</td>
+</tr>
+<tr>
+<td><code>order_by</code></td>
+<td>str or <code>None</code></td>
+<td><code>None</code></td>
+<td>With <code>by column</code>: sorts each ring by this column, e.g. by time or community.</td>
+</tr>
+<tr>
+<td><code>ring_gap</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>Space between rings. Raise it when edges between rings get crowded. (min 0.5, max 5)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Brandes%2C%20U.%2C%20Kenis%2C%20P.%20%26%20Wagner%2C%20D.%20%282003%29.%20Communicating%20centrality%20in%20policy%20network%20drawings.%20IEEE%20Transactions%20on%20Visualization%20and%20Computer%20Graphics%209%282%29.">Brandes, U., Kenis, P. &amp; Wagner, D. (2003). Communicating centrality in policy network drawings. IEEE Transactions on Visualization and Computer Graphics 9(2).</a></li>
+</ul>
+<h3 id="layout-tree">Tree<a class="headerlink" href="#layout-tree" title="Permanent link">&para;</a></h3>
+<p>Draws the graph as a tidy tree from a root: top down, left to right, or radial with each level a ring. Made for reply threads and cascades.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="n">tg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">tree</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</code></pre></div>
+<p>Each connected piece becomes one tree. With <code>Follow</code> on 'edge direction', a node's parent is the node it points to (a reply points at what it answers), so every thread is its own tree; with 'any direction' the tree grows breadth first from the <code>Root</code>, so a node's level is its distance from it. Parents sit centred over their children and subtrees pack as tightly as they can (the Reingold–Tilford method in Buchheim's linear-time form). Edges that aren't part of the tree stay drawn.</p>
+<p><strong>When to use.</strong> Reply threads, retweet cascades, org charts and taxonomies; or an ego view of any graph, set out by distance from one node.</p>
+<p><strong>When not to use.</strong> Graphs with many cycles where no tree is meaningful: most edges end up outside the tree, crossing it.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shape</code></td>
+<td><code>'top_down'</code> | <code>'left_to_right'</code> | <code>'radial'</code></td>
+<td><code>'top_down'</code></td>
+<td><code>radial</code> fits big trees on screen; <code>top down</code> reads best for one thread; <code>left to right</code> suits long labels.</td>
+</tr>
+<tr>
+<td><code>follow</code></td>
+<td><code>'edge_direction'</code> | <code>'any_direction'</code></td>
+<td><code>'any_direction'</code></td>
+<td><code>edge direction</code> follows replies back to the post they answer, giving the true threads. <code>any direction</code> grows the tree outward from the <code>Root</code>.</td>
+</tr>
+<tr>
+<td><code>root</code></td>
+<td><code>'centre'</code> | <code>'highest_degree'</code> | <code>'earliest'</code> | <code>'node_ids'</code></td>
+<td><code>'centre'</code></td>
+<td>Where each tree starts: <code>centre</code> keeps it shallow. Use <code>earliest</code> with a time column to start each thread at its first post, <code>node ids</code> for an ego view.</td>
+</tr>
+<tr>
+<td><code>earliest_by</code></td>
+<td>str or <code>None</code></td>
+<td><code>None</code></td>
+<td>With <code>earliest</code>: the time column that picks each tree's first node.</td>
+</tr>
+<tr>
+<td><code>root_ids</code></td>
+<td>list</td>
+<td><code>[]</code></td>
+<td>With <code>node ids</code>: the node(s) to start from, by id.</td>
+</tr>
+<tr>
+<td><code>order_children</code></td>
+<td>str or <code>None</code></td>
+<td><code>None</code></td>
+<td>Sorts each node's children, e.g. by time so a thread reads in order. Empty = biggest branch first.</td>
+</tr>
+<tr>
+<td><code>level_gap</code></td>
+<td>float</td>
+<td><code>1.0</code></td>
+<td>Space between levels. Raise it for deep threads. (min 0.2, max 5)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>References</strong></p>
+<ul>
+<li><a href="https://scholar.google.com/scholar?q=Reingold%2C%20E.%20M.%20%26%20Tilford%2C%20J.%20S.%20%281981%29.%20Tidier%20drawings%20of%20trees.%20IEEE%20Transactions%20on%20Software%20Engineering%20SE-7%282%29.">Reingold, E. M. &amp; Tilford, J. S. (1981). Tidier drawings of trees. IEEE Transactions on Software Engineering SE-7(2).</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Walker%2C%20J.%20Q.%20%281990%29.%20A%20node-positioning%20algorithm%20for%20general%20trees.%20Software%3A%20Practice%20and%20Experience%2020%287%29.">Walker, J. Q. (1990). A node-positioning algorithm for general trees. Software: Practice and Experience 20(7).</a></li>
+<li><a href="https://scholar.google.com/scholar?q=Buchheim%2C%20C.%2C%20J%C3%BCnger%2C%20M.%20%26%20Leipert%2C%20S.%20%282002%29.%20Improving%20Walker%27s%20algorithm%20to%20run%20in%20linear%20time.%20Graph%20Drawing%202002%2C%20LNCS%202528.">Buchheim, C., Jünger, M. &amp; Leipert, S. (2002). Improving Walker's algorithm to run in linear time. Graph Drawing 2002, LNCS 2528.</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../statistic/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Statistics">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Statistics
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../filter/" class="md-footer__link md-footer__link--next" aria-label="Next: Filters">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Filters
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","navigation.footer","navigation.indexes","navigation.instant","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.9e76c64c.min.js"></script>
+      
+      
+    
+  </body>
+</html>

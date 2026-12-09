@@ -1,0 +1,18 @@
+/* Tangle's own colours (app/src/styles.css): teal accents on a warm paper ground. */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #30474a;
+  --md-primary-fg-color--light: #789aa0;
+  --md-primary-fg-color--dark: #1d2526;
+  --md-accent-fg-color: #2f6b72;
+  --md-typeset-a-color: #2f6b72;
+}
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #789aa0;
+  --md-primary-fg-color--light: #9cc3c8;
+  --md-primary-fg-color--dark: #30474a;
+  --md-accent-fg-color: #9cc3c8;
+  --md-typeset-a-color: #9cc3c8;
+}
+/* Parameter tables: let the description column take the room. */
+.md-typeset table:not([class]) td:last-child { min-width: 18rem; }
+.md-typeset table:not([class]) td:first-child code { white-space: nowrap; }
